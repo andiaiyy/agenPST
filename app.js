@@ -3738,6 +3738,7 @@
       if (closing) return;
       closing = true;
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("hashchange", onRoute);
       vizExpandState = null;
       const finish = () => {
         if (chart) chart.destroy();
@@ -3770,6 +3771,9 @@
       }
     };
     document.addEventListener("keydown", onKey);
+    // Pindah halaman (mis. tombol Kembali di HP) menutup dialog
+    const onRoute = () => close(true);
+    window.addEventListener("hashchange", onRoute);
     wrap.addEventListener("click", (e) => {
       if (e.target === wrap) close();
     });
