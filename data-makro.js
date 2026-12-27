@@ -1754,8 +1754,9 @@ window.PST_MAKRO_DATA = {
           "decimals": 2,
           "kind": "line",
           "style": "minimal",
+          "zoom": true,
           "span": 4,
-          "height": 360,
+          "height": 420,
           "valueLabels": "none",
           "labels": ["2020","2021","2022","2023","2024*","2025**"],
           "datasets": [

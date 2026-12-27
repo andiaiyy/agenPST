@@ -1190,9 +1190,42 @@
       return best;
     };
 
+    // Saat diperbesar, garis terbesar bisa keluar layar: pilih yang terbesar di antara yang tampak
+    const visibleDefault = (chart) => {
+      const area = chart.chartArea;
+      if (!area) return defaultIdx;
+      let best = -1;
+      chart.data.datasets.forEach((d, i) => {
+        if (!chart.isDatasetVisible(i)) return;
+        const pts = chart.getDatasetMeta(i).data;
+        let k = -1;
+        d.data.forEach((v, j) => {
+          if (v != null) k = j;
+        });
+        const el = pts[k];
+        if (!el || el.y < area.top - 1 || el.y > area.bottom + 1) return;
+        if (best < 0 || d.data[k] > chart.data.datasets[best].data[lastIdxOf(chart.data.datasets[best].data)]) best = i;
+      });
+      return best < 0 ? defaultIdx : best;
+    };
+    const lastIdxOf = (data) => {
+      let k = -1;
+      data.forEach((v, j) => {
+        if (v != null) k = j;
+      });
+      return k;
+    };
+    const resetActive = (chart) => {
+      const next = visibleDefault(chart);
+      if (next !== state.active) {
+        state.active = next;
+        chart.update("none");
+      }
+    };
+
     const onHover = (evt, _els, chart) => {
       const area = chart.chartArea;
-      let next = defaultIdx;
+      let next = visibleDefault(chart);
       if (evt.type !== "mouseout" && area && evt.x >= area.left && evt.x <= area.right && evt.y >= area.top - 12 && evt.y <= area.bottom + 12) {
         const found = nearestAt(chart, Math.min(Math.max(evt.x, area.left), area.right), evt.y);
         if (found >= 0) next = found;
@@ -1225,7 +1258,7 @@
           if (v != null) k = j;
         });
         const el = pts[k];
-        if (!el) return;
+        if (!el || el.y < area.top - 1 || el.y > area.bottom + 1) return;
         const name = chart.data.datasets[i].label;
         const val = formatNumberId(chart.data.datasets[i].data[k], 0);
         ctx.save();
@@ -1249,7 +1282,7 @@
       },
     };
 
-    return { state, datasetStyle, onHover, plugin, grey };
+    return { state, datasetStyle, onHover, plugin, grey, resetActive };
   }
 
   // Skala bersama untuk small-multiples (mis. m-to-m tiap tahun)
@@ -1489,8 +1522,50 @@
         },
       };
 
+      const zoomable = Boolean(spec.zoom && window.Chart.registry.plugins.get("zoom"));
+      const zoomChanged = (chart) => {
+        const btn = document.querySelector(`[data-zoom-reset="${spec.id}"]`);
+        if (btn) btn.hidden = !chart.isZoomedOrPanned();
+        if (minimal) minimal.resetActive(chart);
+      };
+      if (zoomable) {
+        scales[valueAxis].min = 0;
+        scales[valueAxis].ticks.includeBounds = false;
+        scales[valueAxis].ticks.maxTicksLimit = 7;
+        config.options.plugins.zoom = {
+          limits: {
+            [valueAxis]: { min: 0, max: "original", minRange: 5 },
+            [catAxis]: { min: "original", max: "original", minRange: 1 },
+          },
+          zoom: {
+            mode: "xy",
+            drag: { enabled: true, threshold: 8, backgroundColor: hexAlpha(pal.a, 0.12), borderColor: hexAlpha(pal.a, 0.6), borderWidth: 1 },
+            pinch: { enabled: true },
+            wheel: { enabled: true, modifierKey: "ctrl", speed: 0.15 },
+            onZoomComplete: ({ chart }) => zoomChanged(chart),
+          },
+        };
+      }
+
       const chartInstance = new window.Chart(canvas.getContext("2d"), config);
       activeCharts.push({ id: spec.id, chart: chartInstance, spec, canvas });
+      if (zoomable) {
+        // Hammer memblokir gulir halaman di atas kanvas; geser satu jari tetap menggulir,
+        // cubit dua jari untuk memperbesar
+        canvas.style.touchAction = "pan-y";
+        canvas.addEventListener("dblclick", () => {
+          chartInstance.resetZoom("none");
+          zoomChanged(chartInstance);
+        });
+        const btn = document.querySelector(`[data-zoom-reset="${spec.id}"]`);
+        if (btn) {
+          btn.hidden = true;
+          btn.onclick = () => {
+            chartInstance.resetZoom("none");
+            zoomChanged(chartInstance);
+          };
+        }
+      }
     };
     scheduleMakroCharts(topic.charts, buildChart);
 
@@ -3522,11 +3597,13 @@
                       <figcaption class="viz-head">
                         <h3 class="viz-title">${escapeHtml(ch.title)}</h3>
                         ${ch.unit ? `<span class="viz-unit">${escapeHtml(ch.unit)}</span>` : ""}
+                        ${ch.zoom ? `<button type="button" class="viz-zoom-reset" data-zoom-reset="${ch.id}" hidden>Reset zoom</button>` : ""}
                         <button type="button" class="viz-dl" data-download-chart="${ch.id}" title="Unduh data angka (Excel)" aria-label="Unduh data angka grafik ${escapeHtml(ch.title)} sebagai Excel">
                           <span class="ico-stack" aria-hidden="true"><span class="ico ico-a"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span class="ico ico-b"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span></span>
                         </button>
                       </figcaption>
                       <div class="viz-canvas"><canvas id="${ch.id}" role="img" aria-label="${escapeHtml(ch.title)}"></canvas></div>
+                      ${ch.zoom ? `<p class="viz-note viz-zoom-hint">Perbesar: seret kotak di area grafik atau Ctrl + scroll; di HP cubit dua jari. Klik dua kali untuk kembali.</p>` : ""}
                       ${ch.note ? `<p class="viz-note">${escapeHtml(ch.note)}</p>` : ""}
                     </figure>`
                     )
