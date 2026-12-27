@@ -1,0 +1,125 @@
+/**
+ * Keputusan tampilan grafik Cheat Sheet (tanpa DOM): bentuk grafik per jenis data,
+ * seri utama, angka utama + perubahan, rata-rata, dan urutan baris.
+ * Dipakai app.js lewat window.PSTViz; diuji dengan `node --test tests/`.
+ */
+(function (root) {
+  "use strict";
+
+  const MAIN_LABEL = /^(total|gabungan|umum)$/i;
+  const PINNED_LABEL = /^(PDRB|Umum)$/;
+  const POIN_UNITS = new Set(["", "%", "persen poin", "indeks"]);
+  const OWN_UNITS = new Set(["tahun", "hari"]);
+
+  function form(spec) {
+    const n = (spec.datasets || []).length;
+    switch (spec.kind) {
+      case "tile":
+        return "tile";
+      case "pyramid":
+        return "pyramid";
+      case "line":
+        return "lines";
+      case "hbar":
+        return spec.signed ? "hdiverging" : "ranked";
+      default:
+        if (spec.signed) return "diverging";
+        if (spec.stacked) return "stacked";
+        return n > 1 ? "compare" : "columns";
+    }
+  }
+
+  function mainIndex(spec) {
+    const i = (spec.datasets || []).findIndex((d) => MAIN_LABEL.test(String(d.label).trim()));
+    return i < 0 ? 0 : i;
+  }
+
+  // Seri yang dibaca angka utamanya: jumlah semua seri untuk batang bertumpuk
+  function mainValues(spec) {
+    const ds = spec.datasets || [];
+    if (spec.stacked) {
+      return (spec.labels || []).map((_, j) => {
+        let sum = 0;
+        let any = false;
+        ds.forEach((d) => {
+          const v = d.data[j];
+          if (typeof v === "number") {
+            sum += v;
+            any = true;
+          }
+        });
+        return any ? sum : null;
+      });
+    }
+    return (ds[mainIndex(spec)] || { data: [] }).data;
+  }
+
+  function headline(spec) {
+    if (spec.headline === false) return null;
+    const f = form(spec);
+    if (f === "ranked" || f === "hdiverging" || f === "pyramid") return null;
+    if (f === "lines" && (spec.datasets || []).length > 6) return null;
+
+    const values = mainValues(spec);
+    const idx = [];
+    values.forEach((v, j) => {
+      if (typeof v === "number") idx.push(j);
+    });
+    if (!idx.length) return null;
+    const j = idx[idx.length - 1];
+    const k = idx.length > 1 ? idx[idx.length - 2] : -1;
+    const unit = spec.unit || "";
+    const deltaKind = POIN_UNITS.has(unit) ? "poin" : OWN_UNITS.has(unit) ? "unit" : "pct";
+
+    const out = {
+      value: values[j],
+      prevValue: k < 0 ? null : values[k],
+      label: spec.labels[j],
+      prevLabel: k < 0 ? null : spec.labels[k],
+      delta: null,
+      deltaKind,
+      dir: "flat",
+      tone: "neutral",
+    };
+    if (k < 0) return out;
+    const prev = values[k];
+    if (deltaKind === "pct") {
+      if (prev === 0) return out;
+      out.delta = ((values[j] - prev) / Math.abs(prev)) * 100;
+    } else {
+      out.delta = values[j] - prev;
+    }
+    if (Math.abs(out.delta) < 1e-9) return out;
+    out.dir = out.delta > 0 ? "up" : "down";
+    if (spec.better === "up" || spec.better === "down") out.tone = out.dir === spec.better ? "good" : "bad";
+    return out;
+  }
+
+  function average(values) {
+    const nums = (values || []).filter((v) => typeof v === "number");
+    return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null;
+  }
+
+  // Urutan tampil (indeks label), tanpa mengubah data asli
+  function order(spec, byDataset) {
+    const labels = spec.labels || [];
+    const all = labels.map((_, j) => j);
+    if (spec.sort === false) return all;
+    const data = ((spec.datasets || [])[byDataset] || { data: [] }).data;
+    const pinned = labels.length && PINNED_LABEL.test(String(labels[0]).trim()) ? [0] : [];
+    const rest = all.filter((j) => !pinned.includes(j));
+    rest.sort((a, b) => {
+      const va = data[a];
+      const vb = data[b];
+      const na = typeof va !== "number";
+      const nb = typeof vb !== "number";
+      if (na || nb) return na === nb ? a - b : na ? 1 : -1;
+      return vb - va || a - b;
+    });
+    return pinned.concat(rest);
+  }
+
+  const api = { form, mainIndex, headline, average, order };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root) root.PSTViz = api;
+})(typeof window !== "undefined" ? window : null);
