@@ -1626,7 +1626,7 @@ window.PST_MAKRO_DATA = {
           "kind": "hbar",
           "span": 2,
           "height": 360,
-          "labels": ["A Pertanian, Kehutanan & Perikanan", "B Pertambangan & Penggalian", "C Industri Pengolahan", "D Listrik & Gas", "E Air, Sampah, Limbah & Daur Ulang", "F Konstruksi", "G Perdagangan Besar & Eceran; Reparasi", "H Transportasi & Pergudangan", "I Akomodasi & Makan Minum", "J Informasi & Komunikasi", "K Jasa Keuangan & Asuransi", "L Real Estat", "M,N Jasa Perusahaan", "O Adm. Pemerintahan & Jaminan Sosial", "P Jasa Pendidikan", "Q Jasa Kesehatan & Kegiatan Sosial", "R,S,T,U Jasa Lainnya"],
+          "labels": ["Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
           "datasets": [
             {
               "label": "Distribusi 2025",
@@ -1645,7 +1645,7 @@ window.PST_MAKRO_DATA = {
           "signed": true,
           "span": 2,
           "height": 360,
-          "labels": ["A Pertanian, Kehutanan & Perikanan", "B Pertambangan & Penggalian", "C Industri Pengolahan", "D Listrik & Gas", "E Air, Sampah, Limbah & Daur Ulang", "F Konstruksi", "G Perdagangan Besar & Eceran; Reparasi", "H Transportasi & Pergudangan", "I Akomodasi & Makan Minum", "J Informasi & Komunikasi", "K Jasa Keuangan & Asuransi", "L Real Estat", "M,N Jasa Perusahaan", "O Adm. Pemerintahan & Jaminan Sosial", "P Jasa Pendidikan", "Q Jasa Kesehatan & Kegiatan Sosial", "R,S,T,U Jasa Lainnya"],
+          "labels": ["Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
           "datasets": [
             {
               "label": "Pertumbuhan 2025",
@@ -1657,7 +1657,7 @@ window.PST_MAKRO_DATA = {
         {
           "id": "ch-05-006",
           "group": "Tabel 5.2–5.3 · PDRB menurut lapangan usaha",
-          "title": "A Pertanian, Kehutanan & Perikanan",
+          "title": "Pertanian, Kehutanan & Perikanan",
           "unit": "miliar Rp",
           "decimals": 2,
           "labelDecimals": 0,
@@ -1680,7 +1680,7 @@ window.PST_MAKRO_DATA = {
         {
           "id": "ch-05-007",
           "group": "Tabel 5.2–5.3 · PDRB menurut lapangan usaha",
-          "title": "G Perdagangan Besar & Eceran; Reparasi",
+          "title": "Perdagangan Besar & Eceran; Reparasi",
           "unit": "miliar Rp",
           "decimals": 2,
           "labelDecimals": 0,
@@ -1703,7 +1703,7 @@ window.PST_MAKRO_DATA = {
         {
           "id": "ch-05-008",
           "group": "Tabel 5.2–5.3 · PDRB menurut lapangan usaha",
-          "title": "F Konstruksi",
+          "title": "Konstruksi",
           "unit": "miliar Rp",
           "decimals": 2,
           "labelDecimals": 0,
@@ -1726,7 +1726,7 @@ window.PST_MAKRO_DATA = {
         {
           "id": "ch-05-009",
           "group": "Tabel 5.2–5.3 · PDRB menurut lapangan usaha",
-          "title": "C Industri Pengolahan",
+          "title": "Industri Pengolahan",
           "unit": "miliar Rp",
           "decimals": 2,
           "labelDecimals": 0,
@@ -1757,7 +1757,7 @@ window.PST_MAKRO_DATA = {
           "span": 4,
           "height": 520,
           "valueLabels": "none",
-          "labels": ["A Pertanian, Kehutanan & Perikanan", "B Pertambangan & Penggalian", "C Industri Pengolahan", "D Listrik & Gas", "E Air, Sampah, Limbah & Daur Ulang", "F Konstruksi", "G Perdagangan Besar & Eceran; Reparasi", "H Transportasi & Pergudangan", "I Akomodasi & Makan Minum", "J Informasi & Komunikasi", "K Jasa Keuangan & Asuransi", "L Real Estat", "M,N Jasa Perusahaan", "O Adm. Pemerintahan & Jaminan Sosial", "P Jasa Pendidikan", "Q Jasa Kesehatan & Kegiatan Sosial", "R,S,T,U Jasa Lainnya"],
+          "labels": ["Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
           "datasets": [
             {
               "label": "2020",
@@ -2851,7 +2851,7 @@ window.PST_MAKRO_DATA = {
           "group": "17 kategori lapangan usaha, TW I–III 2026",
           "title": "PDRB ADHB per kategori",
           "unit": "miliar Rp",
-          "labels": ["A Pertanian, Kehutanan & Perikanan", "B Pertambangan & Penggalian", "C Industri Pengolahan", "D Listrik & Gas", "E Air, Sampah, Limbah & Daur Ulang", "F Konstruksi", "G Perdagangan Besar & Eceran; Reparasi", "H Transportasi & Pergudangan", "I Akomodasi & Makan Minum", "J Informasi & Komunikasi", "K Jasa Keuangan & Asuransi", "L Real Estat", "M,N Jasa Perusahaan", "O Adm. Pemerintahan & Jaminan Sosial", "P Jasa Pendidikan", "Q Jasa Kesehatan & Kegiatan Sosial", "R,S,T,U Jasa Lainnya"],
+          "labels": ["Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
           "datasets": [
             {
               "label": "TW I",
@@ -2880,7 +2880,7 @@ window.PST_MAKRO_DATA = {
           "group": "17 kategori lapangan usaha, TW I–III 2026",
           "title": "PDRB ADHK per kategori",
           "unit": "miliar Rp",
-          "labels": ["A Pertanian, Kehutanan & Perikanan", "B Pertambangan & Penggalian", "C Industri Pengolahan", "D Listrik & Gas", "E Air, Sampah, Limbah & Daur Ulang", "F Konstruksi", "G Perdagangan Besar & Eceran; Reparasi", "H Transportasi & Pergudangan", "I Akomodasi & Makan Minum", "J Informasi & Komunikasi", "K Jasa Keuangan & Asuransi", "L Real Estat", "M,N Jasa Perusahaan", "O Adm. Pemerintahan & Jaminan Sosial", "P Jasa Pendidikan", "Q Jasa Kesehatan & Kegiatan Sosial", "R,S,T,U Jasa Lainnya"],
+          "labels": ["Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
           "datasets": [
             {
               "label": "TW I",
@@ -2909,7 +2909,7 @@ window.PST_MAKRO_DATA = {
           "group": "17 kategori lapangan usaha, TW I–III 2026",
           "title": "Distribusi ADHB per kategori",
           "unit": "%",
-          "labels": ["A Pertanian, Kehutanan & Perikanan", "B Pertambangan & Penggalian", "C Industri Pengolahan", "D Listrik & Gas", "E Air, Sampah, Limbah & Daur Ulang", "F Konstruksi", "G Perdagangan Besar & Eceran; Reparasi", "H Transportasi & Pergudangan", "I Akomodasi & Makan Minum", "J Informasi & Komunikasi", "K Jasa Keuangan & Asuransi", "L Real Estat", "M,N Jasa Perusahaan", "O Adm. Pemerintahan & Jaminan Sosial", "P Jasa Pendidikan", "Q Jasa Kesehatan & Kegiatan Sosial", "R,S,T,U Jasa Lainnya"],
+          "labels": ["Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
           "datasets": [
             {
               "label": "TW I",
@@ -2939,7 +2939,7 @@ window.PST_MAKRO_DATA = {
           "title": "Pertumbuhan q-to-q",
           "unit": "%",
           "signed": true,
-          "labels": ["PDRB", "A Pertanian, Kehutanan & Perikanan", "B Pertambangan & Penggalian", "C Industri Pengolahan", "D Listrik & Gas", "E Air, Sampah, Limbah & Daur Ulang", "F Konstruksi", "G Perdagangan Besar & Eceran; Reparasi", "H Transportasi & Pergudangan", "I Akomodasi & Makan Minum", "J Informasi & Komunikasi", "K Jasa Keuangan & Asuransi", "L Real Estat", "M,N Jasa Perusahaan", "O Adm. Pemerintahan & Jaminan Sosial", "P Jasa Pendidikan", "Q Jasa Kesehatan & Kegiatan Sosial", "R,S,T,U Jasa Lainnya"],
+          "labels": ["PDRB", "Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
           "datasets": [
             {
               "label": "TW I",
@@ -2969,7 +2969,7 @@ window.PST_MAKRO_DATA = {
           "title": "Pertumbuhan y-on-y",
           "unit": "%",
           "signed": true,
-          "labels": ["PDRB", "A Pertanian, Kehutanan & Perikanan", "B Pertambangan & Penggalian", "C Industri Pengolahan", "D Listrik & Gas", "E Air, Sampah, Limbah & Daur Ulang", "F Konstruksi", "G Perdagangan Besar & Eceran; Reparasi", "H Transportasi & Pergudangan", "I Akomodasi & Makan Minum", "J Informasi & Komunikasi", "K Jasa Keuangan & Asuransi", "L Real Estat", "M,N Jasa Perusahaan", "O Adm. Pemerintahan & Jaminan Sosial", "P Jasa Pendidikan", "Q Jasa Kesehatan & Kegiatan Sosial", "R,S,T,U Jasa Lainnya"],
+          "labels": ["PDRB", "Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
           "datasets": [
             {
               "label": "TW I",
@@ -2999,7 +2999,7 @@ window.PST_MAKRO_DATA = {
           "title": "Pertumbuhan c-to-c",
           "unit": "%",
           "signed": true,
-          "labels": ["PDRB", "A Pertanian, Kehutanan & Perikanan", "B Pertambangan & Penggalian", "C Industri Pengolahan", "D Listrik & Gas", "E Air, Sampah, Limbah & Daur Ulang", "F Konstruksi", "G Perdagangan Besar & Eceran; Reparasi", "H Transportasi & Pergudangan", "I Akomodasi & Makan Minum", "J Informasi & Komunikasi", "K Jasa Keuangan & Asuransi", "L Real Estat", "M,N Jasa Perusahaan", "O Adm. Pemerintahan & Jaminan Sosial", "P Jasa Pendidikan", "Q Jasa Kesehatan & Kegiatan Sosial", "R,S,T,U Jasa Lainnya"],
+          "labels": ["PDRB", "Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
           "datasets": [
             {
               "label": "TW I",
@@ -3029,7 +3029,7 @@ window.PST_MAKRO_DATA = {
           "title": "Sumber pertumbuhan y-on-y",
           "unit": "persen poin",
           "signed": true,
-          "labels": ["PDRB", "A Pertanian, Kehutanan & Perikanan", "B Pertambangan & Penggalian", "C Industri Pengolahan", "D Listrik & Gas", "E Air, Sampah, Limbah & Daur Ulang", "F Konstruksi", "G Perdagangan Besar & Eceran; Reparasi", "H Transportasi & Pergudangan", "I Akomodasi & Makan Minum", "J Informasi & Komunikasi", "K Jasa Keuangan & Asuransi", "L Real Estat", "M,N Jasa Perusahaan", "O Adm. Pemerintahan & Jaminan Sosial", "P Jasa Pendidikan", "Q Jasa Kesehatan & Kegiatan Sosial", "R,S,T,U Jasa Lainnya"],
+          "labels": ["PDRB", "Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
           "datasets": [
             {
               "label": "TW I",
@@ -3059,7 +3059,7 @@ window.PST_MAKRO_DATA = {
           "title": "Sumber pertumbuhan c-to-c",
           "unit": "persen poin",
           "signed": true,
-          "labels": ["PDRB", "A Pertanian, Kehutanan & Perikanan", "B Pertambangan & Penggalian", "C Industri Pengolahan", "D Listrik & Gas", "E Air, Sampah, Limbah & Daur Ulang", "F Konstruksi", "G Perdagangan Besar & Eceran; Reparasi", "H Transportasi & Pergudangan", "I Akomodasi & Makan Minum", "J Informasi & Komunikasi", "K Jasa Keuangan & Asuransi", "L Real Estat", "M,N Jasa Perusahaan", "O Adm. Pemerintahan & Jaminan Sosial", "P Jasa Pendidikan", "Q Jasa Kesehatan & Kegiatan Sosial", "R,S,T,U Jasa Lainnya"],
+          "labels": ["PDRB", "Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
           "datasets": [
             {
               "label": "TW I",
