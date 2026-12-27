@@ -1747,48 +1747,35 @@ window.PST_MAKRO_DATA = {
           ]
         },
         {
-          "id": "ch-05-010",
+          "id": "ch-05-010g",
           "group": "Tabel 5.2–5.3 · PDRB menurut lapangan usaha",
           "title": "PDRB ADHB 2020–2025 · 17 kategori",
           "unit": "miliar Rp",
           "decimals": 2,
-          "labelDecimals": 0,
-          "kind": "hbar",
+          "kind": "line",
+          "style": "minimal",
           "span": 4,
-          "height": 520,
+          "height": 360,
           "valueLabels": "none",
-          "labels": ["Pertanian, Kehutanan & Perikanan", "Pertambangan & Penggalian", "Industri Pengolahan", "Listrik & Gas", "Air, Sampah, Limbah & Daur Ulang", "Konstruksi", "Perdagangan Besar & Eceran; Reparasi", "Transportasi & Pergudangan", "Akomodasi & Makan Minum", "Informasi & Komunikasi", "Jasa Keuangan & Asuransi", "Real Estat", "Jasa Perusahaan", "Adm. Pemerintahan & Jaminan Sosial", "Jasa Pendidikan", "Jasa Kesehatan & Kegiatan Sosial", "Jasa Lainnya"],
+          "labels": ["2020","2021","2022","2023","2024*","2025**"],
           "datasets": [
-            {
-              "label": "2020",
-              "data": [17207.35, 1364.42, 2509.9, 28.52, 11.95, 3958.63, 4463.79, 755.52, 177.78, 613.89, 1099.06, 1275.79, 21.59, 1684.56, 898.18, 371.51, 118.22],
-              "tone": "mute"
-            },
-            {
-              "label": "2021",
-              "data": [18911.23, 1385.06, 2708.03, 33.67, 12.41, 4316.79, 4598.15, 817.42, 185.34, 680.01, 1202.47, 1292.67, 22.78, 1773.56, 911.2, 392.54, 126.64],
-              "tone": "a3"
-            },
-            {
-              "label": "2022",
-              "data": [21215, 1474.14, 3052.28, 39.15, 13, 4855.79, 5006.31, 957.85, 212.09, 782.53, 1327.74, 1345.82, 25.98, 1865.91, 903.94, 410.87, 152.44],
-              "tone": "a3"
-            },
-            {
-              "label": "2023",
-              "data": [22697.24, 1650.1, 3306.83, 41.5, 12.88, 5164.78, 5374.22, 1222.04, 232.18, 815.25, 1360.52, 1490.01, 32.52, 1900.08, 1021.1, 418.91, 195.01],
-              "tone": "a2"
-            },
-            {
-              "label": "2024*",
-              "data": [24206.32, 1653.26, 3581.52, 43.52, 12.81, 5310.95, 5786.26, 1344.11, 246.82, 848.8, 1463.17, 1601.44, 34.56, 2081.42, 1114.79, 465.61, 228.16],
-              "tone": "a2"
-            },
-            {
-              "label": "2025**",
-              "data": [26724.24, 1679.47, 3956.61, 48.11, 12.98, 5511.07, 6204.37, 1443.47, 266.6, 896.88, 1629.2, 1701.77, 36.98, 2162.37, 1181.17, 497.42, 256.57],
-              "tone": "a"
-            }
+            { "label": "Pertanian, Kehutanan & Perikanan", "data": [17207.35,18911.23,21215,22697.24,24206.32,26724.24] },
+            { "label": "Pertambangan & Penggalian", "data": [1364.42,1385.06,1474.14,1650.1,1653.26,1679.47] },
+            { "label": "Industri Pengolahan", "data": [2509.9,2708.03,3052.28,3306.83,3581.52,3956.61] },
+            { "label": "Listrik & Gas", "data": [28.52,33.67,39.15,41.5,43.52,48.11] },
+            { "label": "Air, Sampah, Limbah & Daur Ulang", "data": [11.95,12.41,13,12.88,12.81,12.98] },
+            { "label": "Konstruksi", "data": [3958.63,4316.79,4855.79,5164.78,5310.95,5511.07] },
+            { "label": "Perdagangan Besar & Eceran; Reparasi", "data": [4463.79,4598.15,5006.31,5374.22,5786.26,6204.37] },
+            { "label": "Transportasi & Pergudangan", "data": [755.52,817.42,957.85,1222.04,1344.11,1443.47] },
+            { "label": "Akomodasi & Makan Minum", "data": [177.78,185.34,212.09,232.18,246.82,266.6] },
+            { "label": "Informasi & Komunikasi", "data": [613.89,680.01,782.53,815.25,848.8,896.88] },
+            { "label": "Jasa Keuangan & Asuransi", "data": [1099.06,1202.47,1327.74,1360.52,1463.17,1629.2] },
+            { "label": "Real Estat", "data": [1275.79,1292.67,1345.82,1490.01,1601.44,1701.77] },
+            { "label": "Jasa Perusahaan", "data": [21.59,22.78,25.98,32.52,34.56,36.98] },
+            { "label": "Adm. Pemerintahan & Jaminan Sosial", "data": [1684.56,1773.56,1865.91,1900.08,2081.42,2162.37] },
+            { "label": "Jasa Pendidikan", "data": [898.18,911.2,903.94,1021.1,1114.79,1181.17] },
+            { "label": "Jasa Kesehatan & Kegiatan Sosial", "data": [371.51,392.54,410.87,418.91,465.61,497.42] },
+            { "label": "Jasa Lainnya", "data": [118.22,126.64,152.44,195.01,228.16,256.57] }
           ]
         },
         {

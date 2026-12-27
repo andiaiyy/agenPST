@@ -991,7 +991,7 @@
       id: "makroValueLabels",
       // Garis pandu putus-putus dari titik terakhir ke sumbu (garis)
       beforeDatasetsDraw(chart) {
-        if (spec.kind !== "line" || !chart.isDatasetVisible(0)) return;
+        if (spec.kind !== "line" || spec.style === "minimal" || !chart.isDatasetVisible(0)) return;
         const k = lastIndexOf(chart.data.datasets[0].data);
         const el = chart.getDatasetMeta(0).data[k];
         if (!el) return;
@@ -1010,6 +1010,7 @@
         ctx.restore();
       },
       afterDatasetsDraw(chart) {
+        if (spec.style === "minimal") return;
         const mode = spec.valueLabels || "auto";
         if (mode === "none") return;
         const ctx = chart.ctx;
@@ -1130,6 +1131,127 @@
     };
   }
 
+  // Garis "minimal" (style: "minimal"): semua seri abu-abu tipis, satu seri aktif berwarna
+  // tinta. Seri aktif = garis terdekat dengan kursor/sentuhan; tanpa hover kembali ke seri
+  // dengan nilai terakhir terbesar.
+  function makroMinimalLine(spec, pal, isDark) {
+    const lastVal = (d) => {
+      for (let j = d.data.length - 1; j >= 0; j--) if (d.data[j] != null) return d.data[j];
+      return -Infinity;
+    };
+    let defaultIdx = 0;
+    spec.datasets.forEach((d, i) => {
+      if (lastVal(d) > lastVal(spec.datasets[defaultIdx])) defaultIdx = i;
+    });
+    const state = { active: defaultIdx };
+    const ink = pal.ink;
+    const grey = isDark ? "#4a5366" : "#c9ced8";
+    const isActive = (c) => c.datasetIndex === state.active;
+
+    const datasetStyle = (d) => ({
+      label: d.label,
+      data: d.data,
+      borderColor: (c) => (isActive(c) ? ink : grey),
+      backgroundColor: (c) => (isActive(c) ? ink : grey),
+      borderWidth: (c) => (isActive(c) ? 2.2 : 1.4),
+      borderCapStyle: "round",
+      borderJoinStyle: "round",
+      fill: false,
+      pointRadius: 0,
+      pointHitRadius: 0,
+      pointHoverRadius: (c) => (isActive(c) ? 4.5 : 0),
+      pointHoverBackgroundColor: ink,
+      pointHoverBorderColor: pal.card,
+      pointHoverBorderWidth: 2,
+      tension: 0.4,
+      spanGaps: false,
+    });
+
+    // Seri yang garisnya paling dekat dengan titik (x, y), diinterpolasi antar titik data
+    const nearestAt = (chart, x, y) => {
+      let best = -1;
+      let bestDist = Infinity;
+      chart.data.datasets.forEach((_, i) => {
+        if (!chart.isDatasetVisible(i)) return;
+        const pts = chart.getDatasetMeta(i).data.filter((p) => p && !p.skip);
+        for (let k = 0; k < pts.length - 1; k++) {
+          const a = pts[k];
+          const b = pts[k + 1];
+          if (x < a.x || x > b.x) continue;
+          const t = b.x === a.x ? 0 : (x - a.x) / (b.x - a.x);
+          const dist = Math.abs(a.y + (b.y - a.y) * t - y);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+          break;
+        }
+      });
+      return best;
+    };
+
+    const onHover = (evt, _els, chart) => {
+      const area = chart.chartArea;
+      let next = defaultIdx;
+      if (evt.type !== "mouseout" && area && evt.x >= area.left && evt.x <= area.right && evt.y >= area.top - 12 && evt.y <= area.bottom + 12) {
+        const found = nearestAt(chart, Math.min(Math.max(evt.x, area.left), area.right), evt.y);
+        if (found >= 0) next = found;
+      }
+      if (next !== state.active) {
+        state.active = next;
+        chart.update("none");
+      }
+    };
+
+    // Garis aktif digambar ulang di atas garis abu-abu, lalu namanya + nilai terakhir
+    const plugin = {
+      id: "makroMinimalLine",
+      afterDatasetsDraw(chart) {
+        const i = state.active;
+        if (!chart.isDatasetVisible(i)) return;
+        const meta = chart.getDatasetMeta(i);
+        const ctx = chart.ctx;
+        const area = chart.chartArea;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(area.left, area.top - 6, area.right - area.left, area.bottom - area.top + 12);
+        ctx.clip();
+        meta.dataset.draw(ctx, area);
+        ctx.restore();
+
+        const pts = meta.data;
+        let k = -1;
+        chart.data.datasets[i].data.forEach((v, j) => {
+          if (v != null) k = j;
+        });
+        const el = pts[k];
+        if (!el) return;
+        const name = chart.data.datasets[i].label;
+        const val = formatNumberId(chart.data.datasets[i].data[k], 0);
+        ctx.save();
+        ctx.textBaseline = "bottom";
+        ctx.textAlign = "right";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = pal.card;
+        ctx.font = '700 11px "Inter", "Segoe UI", sans-serif';
+        const valW = ctx.measureText(val).width;
+        const y = el.y - 9;
+        ctx.strokeText(val, el.x, y);
+        ctx.fillStyle = ink;
+        ctx.fillText(val, el.x, y);
+        ctx.font = '500 11px "Inter", "Segoe UI", sans-serif';
+        const nameX = el.x - valW - 6;
+        ctx.strokeText(name, nameX, y);
+        ctx.fillStyle = pal.text;
+        ctx.fillText(name, nameX, y);
+        ctx.restore();
+      },
+    };
+
+    return { state, datasetStyle, onHover, plugin, grey };
+  }
+
   // Skala bersama untuk small-multiples (mis. m-to-m tiap tahun)
   function makroSharedRange(topic, key) {
     let min = 0;
@@ -1195,7 +1317,9 @@
         g.addColorStop(1, from);
         return g;
       };
+      const minimal = isLine && spec.style === "minimal" ? makroMinimalLine(spec, pal, isDark) : null;
       const datasets = spec.datasets.map((d, i) => {
+        if (minimal) return minimal.datasetStyle(d);
         const color = toneOf(d.tone);
         const data = spec.kind === "pyramid" && i === 0 ? d.data.map((v) => (v == null ? v : -v)) : d.data;
         if (isLine) {
@@ -1266,7 +1390,7 @@
         color: pal.soft,
         font: { size: 9.5 },
         maxTicksLimit: 5,
-        callback: (v) => formatNumberId(spec.kind === "pyramid" ? Math.abs(v) : v, Math.abs(v) >= 100 || spec.decimals === 0 ? 0 : 1),
+        callback: (v) => formatNumberId(spec.kind === "pyramid" ? Math.abs(v) : v, v === 0 || Math.abs(v) >= 100 || spec.decimals === 0 ? 0 : 1),
       };
       const scales = {
         [catAxis]: {
@@ -1288,10 +1412,10 @@
         },
         [valueAxis]: {
           stacked: Boolean(spec.stacked),
-          beginAtZero: !isLine,
-          grace: isLine ? "12%" : "8%",
+          beginAtZero: !isLine || Boolean(minimal),
+          grace: isLine && !minimal ? "12%" : "8%",
           grid: { color: pal.grid, drawTicks: false, lineWidth: 1 },
-          border: { display: false, dash: [3, 4] },
+          border: { display: false, dash: minimal ? [2, 4] : [3, 4] },
           ticks: valueTicks,
         },
       };
@@ -1312,17 +1436,18 @@
       const config = {
         type: isLine ? "line" : "bar",
         data: { labels: spec.labels, datasets },
-        plugins: [makroValueLabelPlugin(spec, pal)],
+        plugins: minimal ? [makroValueLabelPlugin(spec, pal), minimal.plugin] : [makroValueLabelPlugin(spec, pal)],
         options: {
           indexAxis: horizontal ? "y" : "x",
           responsive: true,
           maintainAspectRatio: false,
           animation: noAnim || chartsPrinting ? false : { duration: 420, easing: "easeOutQuart" },
           interaction: { mode: "index", intersect: false, axis: horizontal ? "y" : "x" },
-          layout: { padding: { top: labelsOn && !horizontal ? 26 : 4, right: horizontal || (isLine && multi) ? 34 : 6, left: horizontal ? 2 : 0, bottom: 0 } },
+          onHover: minimal ? minimal.onHover : undefined,
+          layout: { padding: { top: (labelsOn && !horizontal) || minimal ? 26 : 4, right: minimal ? 8 : horizontal || (isLine && multi) ? 34 : 6, left: horizontal ? 2 : 0, bottom: 0 } },
           plugins: {
             legend: {
-              display: multi,
+              display: multi && !minimal,
               position: "top",
               align: "start",
               labels: {
@@ -1349,6 +1474,7 @@
               boxPadding: 5,
               titleFont: { size: 10.5, weight: "600" },
               bodyFont: { size: 12, weight: "700" },
+              filter: minimal ? (item) => item.datasetIndex === minimal.state.active : undefined,
               callbacks: {
                 label(c) {
                   const raw = horizontal ? c.parsed.x : c.parsed.y;
