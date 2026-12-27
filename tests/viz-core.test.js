@@ -130,3 +130,20 @@ test("order: sort false keeps the natural order", () => {
   const spec = { sort: false, labels: ["75+", "70-74", "65-69"], datasets: [series("x", [1, 9, 3])] };
   assert.deepEqual(V.order(spec, 0), [0, 1, 2]);
 });
+
+test("deltaText: poin uses the chart decimals and Indonesian comma", () => {
+  assert.equal(V.deltaText({ delta: -0.35, deltaKind: "poin", dir: "down" }, { decimals: 2 }), "↓ 0,35 poin");
+});
+test("deltaText: relative change has one decimal and a percent sign", () => {
+  assert.equal(V.deltaText({ delta: 13.4317, deltaKind: "pct", dir: "up" }, { decimals: 0 }), "↑ 13,4%");
+});
+test("deltaText: own unit is spelled out", () => {
+  assert.equal(V.deltaText({ delta: 0.21, deltaKind: "unit", dir: "up" }, { decimals: 2, unit: "tahun" }), "↑ 0,21 tahun");
+});
+test("deltaText: flat says tetap, missing delta gives empty text", () => {
+  assert.equal(V.deltaText({ delta: 0, deltaKind: "poin", dir: "flat" }, { decimals: 2 }), "→ tetap");
+  assert.equal(V.deltaText({ delta: null, deltaKind: "pct", dir: "flat" }, { decimals: 2 }), "");
+});
+test("deltaText: thousands use a dot", () => {
+  assert.equal(V.deltaText({ delta: 1234.5, deltaKind: "unit", dir: "up" }, { decimals: 1, unit: "hari" }), "↑ 1.234,5 hari");
+});

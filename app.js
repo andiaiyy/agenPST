@@ -3546,6 +3546,72 @@
     playMakroDashboardIntro();
   }
 
+  // =========================================================================
+  // Kartu grafik: angka utama, daftar peringkat, dan tile (HTML, tanpa kanvas)
+  // =========================================================================
+  const vizUnitSuffix = (spec) => (spec.unit === "%" ? "%" : "");
+
+  function vizHeadlineHtml(spec, big) {
+    const h = window.PSTViz ? window.PSTViz.headline(spec) : null;
+    if (!h) return "";
+    const delta = window.PSTViz.deltaText(h, spec);
+    const toneWord = h.tone === "good" ? " (membaik)" : h.tone === "bad" ? " (memburuk)" : "";
+    return `
+      <div class="viz-hl${big ? " is-big" : ""}">
+        <span class="viz-hl-val">${formatNumberId(h.value, spec.decimals)}${vizUnitSuffix(spec)}</span>
+        <span class="viz-hl-period">${escapeHtml(h.label)}</span>
+        ${
+          delta
+            ? `<span class="viz-hl-delta is-${h.tone}" title="Perubahan dari ${escapeHtml(h.prevLabel)}${toneWord}">${delta}</span><span class="viz-hl-vs">vs ${escapeHtml(h.prevLabel)}</span>`
+            : ""
+        }
+      </div>`;
+  }
+
+  // Daftar peringkat: nama + angka di atas batang tipis; periode sebelumnya batang abu-abu
+  function vizRankedHtml(spec) {
+    const ds = spec.datasets || [];
+    if (!ds.length) return "";
+    const last = ds.length - 1;
+    const prev = ds.length > 1 ? last - 1 : -1;
+    const isNum = (v) => typeof v === "number";
+    const values = ds[last].data.concat(prev >= 0 ? ds[prev].data : []).filter(isNum);
+    const max = Math.max(0, ...values) || 1;
+    const sfx = vizUnitSuffix(spec);
+    const fmt = (v) => (isNum(v) ? `${formatNumberId(v, spec.decimals)}${sfx}` : "–");
+    const pct = (v) => (isNum(v) && v > 0 ? Math.max(0.6, (v / max) * 100) : 0);
+    const legend =
+      prev >= 0
+        ? `<p class="viz-rank-legend"><span class="is-cur">${escapeHtml(ds[last].label)}</span><span class="is-prev">${escapeHtml(ds[prev].label)}</span></p>`
+        : "";
+    const rows = window.PSTViz.order(spec, last)
+      .map((j) => {
+        const all = ds.map((d) => `${d.label}: ${fmt(d.data[j])}`).join(" · ");
+        return `
+          <li class="viz-rank-row" title="${escapeHtml(all)}">
+            <div class="viz-rank-top">
+              <span class="viz-rank-name">${escapeHtml(spec.labels[j])}</span>
+              <span class="viz-rank-val">${fmt(ds[last].data[j])}</span>
+            </div>
+            <div class="viz-rank-bar"><span style="width:${pct(ds[last].data[j]).toFixed(2)}%"></span></div>
+            ${prev >= 0 ? `<div class="viz-rank-bar is-prev"><span style="width:${pct(ds[prev].data[j]).toFixed(2)}%"></span></div>` : ""}
+          </li>`;
+      })
+      .join("");
+    return `${legend}<ol class="viz-rank" aria-label="${escapeHtml(spec.title)}">${rows}</ol>`;
+  }
+
+  // Tile: dua angka saja (mis. lahan sawah 2019 vs 2024): angka utama + angka pembanding
+  function vizTileHtml(spec) {
+    const h = window.PSTViz.headline(spec);
+    if (!h) return "";
+    return `
+      <div class="viz-tile">
+        ${vizHeadlineHtml(spec, true)}
+        ${h.prevLabel ? `<p class="viz-tile-prev">${escapeHtml(h.prevLabel)}: ${formatNumberId(h.prevValue, spec.decimals)}${vizUnitSuffix(spec)}${spec.unit && spec.unit !== "%" ? ` ${escapeHtml(spec.unit)}` : ""}</p>` : ""}
+      </div>`;
+  }
+
   // Isi lengkap satu bagian makro (dipakai halaman topik dan dashboard ringkasan)
   function makroTopicBodyHtml(topic, highlightQuery) {
     const topicColor = topic.color || "#005A9C";
@@ -3593,7 +3659,7 @@
                   ${g.items
                     .map(
                       (ch) => `
-                    <figure class="viz-card span-${ch.span || 1}" style="--h:${vizDefaultHeight(ch)}px;">
+                    <figure class="viz-card span-${ch.span || 1} viz-form-${window.PSTViz.form(ch)}" style="--h:${vizDefaultHeight(ch)}px;">
                       <figcaption class="viz-head">
                         <h3 class="viz-title">${escapeHtml(ch.title)}</h3>
                         ${ch.unit ? `<span class="viz-unit">${escapeHtml(ch.unit)}</span>` : ""}
@@ -3602,7 +3668,13 @@
                           <span class="ico-stack" aria-hidden="true"><span class="ico ico-a"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span class="ico ico-b"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span></span>
                         </button>
                       </figcaption>
-                      <div class="viz-canvas"><canvas id="${ch.id}" role="img" aria-label="${escapeHtml(ch.title)}"></canvas></div>
+                      ${
+                        window.PSTViz.form(ch) === "tile"
+                          ? vizTileHtml(ch)
+                          : window.PSTViz.form(ch) === "ranked"
+                            ? vizRankedHtml(ch)
+                            : `${vizHeadlineHtml(ch)}<div class="viz-canvas"><canvas id="${ch.id}" role="img" aria-label="${escapeHtml(ch.title)}"></canvas></div>`
+                      }
                       ${ch.zoom ? `<p class="viz-note viz-zoom-hint">Perbesar: seret kotak di area grafik atau Ctrl + scroll; di HP cubit dua jari. Klik dua kali untuk kembali.</p>` : ""}
                       ${ch.note ? `<p class="viz-note">${escapeHtml(ch.note)}</p>` : ""}
                     </figure>`

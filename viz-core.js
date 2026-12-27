@@ -119,7 +119,20 @@
     return pinned.concat(rest);
   }
 
-  const api = { form, mainIndex, headline, average, order };
+  const ARROWS = { up: "↑", down: "↓", flat: "→" };
+
+  // "↑ 0,35 poin", "↓ 2,4%", "↑ 0,21 tahun", "→ tetap"; kosong bila tidak ada pembanding
+  function deltaText(h, spec) {
+    if (!h || h.delta === null || h.delta === undefined) return "";
+    if (h.dir === "flat") return `${ARROWS.flat} tetap`;
+    const pct = h.deltaKind === "pct";
+    const d = pct ? 1 : typeof spec.decimals === "number" ? spec.decimals : 2;
+    const num = Math.abs(h.delta).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const suffix = pct ? "%" : h.deltaKind === "poin" ? " poin" : ` ${spec.unit}`;
+    return `${ARROWS[h.dir]} ${num}${suffix}`;
+  }
+
+  const api = { form, mainIndex, headline, average, order, deltaText };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.PSTViz = api;
 })(typeof window !== "undefined" ? window : null);
