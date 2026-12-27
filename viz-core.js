@@ -10,6 +10,8 @@
   const PINNED_LABEL = /^(PDRB|Umum)$/;
   const POIN_UNITS = new Set(["", "%", "persen poin", "indeks"]);
   const OWN_UNITS = new Set(["tahun", "hari"]);
+  const QUARTER_YY = /^(I|II|III|IV)\s*·\s*(\d{2})$/;
+  const QUARTER_ANY = /^(?:(?:I|II|III|IV)\s*·\s*\d{2}|TW\s+(?:I|II|III|IV))$/;
 
   function form(spec) {
     const n = (spec.datasets || []).length;
@@ -67,7 +69,17 @@
     });
     if (!idx.length) return null;
     const j = idx[idx.length - 1];
-    const k = idx.length > 1 ? idx[idx.length - 2] : -1;
+    let k = idx.length > 1 ? idx[idx.length - 2] : -1;
+    // Level triwulanan bermusim: bandingkan dengan triwulan yang sama tahun lalu; bila tidak
+    // ada, pakai triwulan sebelumnya tanpa penilaian baik/buruk
+    let seasonal = false;
+    if (!spec.signed && QUARTER_ANY.test(String(spec.labels[j]).trim())) {
+      const m = String(spec.labels[j]).trim().match(QUARTER_YY);
+      const target = m ? `${m[1]}·${String(Number(m[2]) - 1).padStart(2, "0")}` : null;
+      const ya = target ? spec.labels.findIndex((l) => String(l).trim() === target) : -1;
+      if (ya >= 0 && typeof values[ya] === "number") k = ya;
+      else seasonal = true;
+    }
     const unit = spec.unit || "";
     const deltaKind = POIN_UNITS.has(unit) ? "poin" : OWN_UNITS.has(unit) ? "unit" : "pct";
 
@@ -91,7 +103,7 @@
     }
     if (Math.abs(out.delta) < 1e-9) return out;
     out.dir = out.delta > 0 ? "up" : "down";
-    if (spec.better === "up" || spec.better === "down") out.tone = out.dir === spec.better ? "good" : "bad";
+    if (!seasonal && (spec.better === "up" || spec.better === "down")) out.tone = out.dir === spec.better ? "good" : "bad";
     return out;
   }
 

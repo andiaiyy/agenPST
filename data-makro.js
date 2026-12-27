@@ -1779,6 +1779,7 @@ window.PST_MAKRO_DATA = {
           "title": "PDRB ADHB 2020–2025 · 17 kategori",
           "unit": "miliar Rp",
           "decimals": 2,
+          "labelDecimals": 0,
           "kind": "line",
           "style": "minimal",
           "zoom": true,

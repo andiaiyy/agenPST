@@ -147,3 +147,23 @@ test("deltaText: flat says tetap, missing delta gives empty text", () => {
 test("deltaText: thousands use a dot", () => {
   assert.equal(V.deltaText({ delta: 1234.5, deltaKind: "unit", dir: "up" }, { decimals: 1, unit: "hari" }), "↑ 1.234,5 hari");
 });
+
+test("headline: quarterly series compares with the same quarter a year earlier", () => {
+  const labels = ["I·24", "II·24", "III·24", "IV·24", "I·25", "II·25", "III·25", "IV·25"];
+  const h = V.headline({ kind: "bar", unit: "miliar Rp", better: "up", labels, datasets: [series("a", [10, 11, 12, 11, 11, 12, 14, 12])] });
+  assert.equal(h.prevLabel, "IV·24");
+  assert.equal(h.prevValue, 11);
+  assert.equal(h.dir, "up");
+  assert.equal(h.tone, "good");
+});
+test("headline: quarterly series without a year-ago quarter compares with the previous one, neutral", () => {
+  const h = V.headline({ kind: "bar", unit: "miliar Rp", better: "up", labels: ["TW I", "TW II", "TW III"], datasets: [series("a", [10, 12, 11])] });
+  assert.equal(h.prevLabel, "TW II");
+  assert.equal(h.dir, "down");
+  assert.equal(h.tone, "neutral");
+});
+test("headline: quarterly growth rates (signed) still compare with the previous period", () => {
+  const labels = ["I·24", "II·24", "III·24", "IV·24", "I·25"];
+  const h = V.headline({ kind: "bar", signed: true, unit: "%", better: "up", labels, datasets: [series("q", [1, 2, 3, -1, 2])] });
+  assert.equal(h.prevLabel, "IV·24");
+});

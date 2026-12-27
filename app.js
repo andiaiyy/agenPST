@@ -989,28 +989,39 @@
     };
     return {
       id: "makroValueLabels",
-      // Garis pandu putus-putus dari titik terakhir ke sumbu (garis)
-      beforeDatasetsDraw(chart) {
-        if (spec.kind !== "line" || spec.style === "minimal" || !chart.isDatasetVisible(0)) return;
-        const k = lastIndexOf(chart.data.datasets[0].data);
-        const el = chart.getDatasetMeta(0).data[k];
-        if (!el) return;
+      // Garis rata-rata bertitik + tag "Rerata" di tepi kiri (kolom satu seri, >= 4 periode)
+      afterDraw(chart) {
+        if (spec._avg == null || !chart.isDatasetVisible(0)) return;
+        const area = chart.chartArea;
+        const y = chart.scales.y.getPixelForValue(spec._avg);
+        if (!area || y < area.top || y > area.bottom) return;
         const ctx = chart.ctx;
-        const g = ctx.createLinearGradient(0, el.y, 0, chart.chartArea.bottom);
-        g.addColorStop(0, hexAlpha(pal.a, 0.55));
-        g.addColorStop(1, hexAlpha(pal.a, 0));
         ctx.save();
-        ctx.strokeStyle = g;
-        ctx.lineWidth = 1.2;
-        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = hexAlpha(pal.ink, 0.5);
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 3]);
         ctx.beginPath();
-        ctx.moveTo(el.x, el.y);
-        ctx.lineTo(el.x, chart.chartArea.bottom);
+        ctx.moveTo(area.left, y);
+        ctx.lineTo(area.right, y);
         ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = '700 9px "Inter", "Segoe UI", sans-serif';
+        const txt = "Rerata";
+        const w = ctx.measureText(txt).width + 10;
+        const h = 15;
+        const x = Math.max(1, area.left - w - 4);
+        ctx.fillStyle = pal.ink;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y - h / 2, w, h, 4);
+        else ctx.rect(x, y - h / 2, w, h);
+        ctx.fill();
+        ctx.fillStyle = pal.card;
+        ctx.textBaseline = "middle";
+        ctx.fillText(txt, x + 5, y + 0.5);
         ctx.restore();
       },
       afterDatasetsDraw(chart) {
-        if (spec.style === "minimal") return;
+        if (spec.kind === "line") return;
         const mode = spec.valueLabels || "auto";
         if (mode === "none") return;
         const ctx = chart.ctx;
@@ -1019,7 +1030,7 @@
         const horizontal = spec.kind === "hbar" || spec.kind === "pyramid";
         const visible = chart.data.datasets
           .map((d, i) => i)
-          .filter((i) => chart.isDatasetVisible(i));
+          .filter((i) => chart.isDatasetVisible(i) && (spec._labelOnly == null || i === spec._labelOnly));
         const nPoints = (chart.data.labels || []).length;
         ctx.save();
         ctx.font = '600 9.5px "Inter", "Segoe UI", sans-serif';
@@ -1044,7 +1055,7 @@
             tops.push({ j, top, val, x: chart.getDatasetMeta(visible[0]).data[j].x });
           }
           tops.forEach((t, n) => {
-            if (n === tops.length - 1) {
+            if (n === tops.length - 1 && !spec._noPill) {
               ctx.restore();
               drawValuePill(chart, fmt(t.val), t.x, t.top, pal, true);
               ctx.save();
@@ -1054,6 +1065,8 @@
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             ctx.fillStyle = pal.soft;
+            const gap = tops.length > 1 ? Math.abs(tops[1].x - tops[0].x) : Infinity;
+            if (ctx.measureText(fmt(t.val)).width + 6 > gap) return;
             ctx.fillText(fmt(t.val), t.x, t.top - 8);
           });
           ctx.restore();
@@ -1107,7 +1120,7 @@
               const neg = el.y > el.base;
               const txt = fmt(v);
               // Batang terakhir dataset utama: pil aksen
-              if (visible.length === 1 && j === lastIdx && !neg) {
+              if (visible.length === 1 && j === lastIdx && !neg && !spec._noPill) {
                 pills.push({ txt, x: el.x, y: el.y, strong: true });
                 return;
               }
@@ -1115,7 +1128,7 @@
               const fits = ctx.measureText(txt).width <= (el.width || 0) * (visible.length > 1 ? 1.05 : 1.6) + 4;
               if (!fits && j !== lastIdx) return;
               if (!fits && visible.length > 1) {
-                if (vi === 0 && !neg) pills.push({ txt, x: el.x, y: el.y, strong: true });
+                if (vi === 0 && !neg && !spec._noPill) pills.push({ txt, x: el.x, y: el.y, strong: true });
                 return;
               }
               ctx.textAlign = !fits && j === lastIdx ? "right" : "center";
@@ -1131,41 +1144,78 @@
     };
   }
 
-  // Garis "minimal" (style: "minimal"): semua seri abu-abu tipis, satu seri aktif berwarna
-  // tinta. Seri aktif = garis terdekat dengan kursor/sentuhan; tanpa hover kembali ke seri
-  // dengan nilai terakhir terbesar.
+  // Garis bergaya minimal (semua grafik garis): seri aktif berwarna tinta, sisanya abu-abu
+  // tipis, kurva halus tanpa titik. Seri aktif = garis terdekat dengan kursor/sentuhan.
+  // <= 6 seri: seri utama aktif saat diam, setiap garis diberi label ujung (nama + angka),
+  // chip legenda, dan tooltip memuat semua seri. > 6 seri (mis. PDRB 17 kategori): hanya
+  // garis aktif yang diberi label; saat diam aktif = nilai terakhir terbesar yang tampak.
   function makroMinimalLine(spec, pal, isDark) {
-    const lastVal = (d) => {
-      for (let j = d.data.length - 1; j >= 0; j--) if (d.data[j] != null) return d.data[j];
-      return -Infinity;
+    const n = spec.datasets.length;
+    const few = n <= 6;
+    const lastIdxOf = (data) => {
+      let k = -1;
+      data.forEach((v, j) => {
+        if (v != null) k = j;
+      });
+      return k;
     };
-    let defaultIdx = 0;
+    const lastVal = (d) => {
+      const k = lastIdxOf(d.data);
+      return k < 0 ? -Infinity : d.data[k];
+    };
+    let largest = 0;
     spec.datasets.forEach((d, i) => {
-      if (lastVal(d) > lastVal(spec.datasets[defaultIdx])) defaultIdx = i;
+      if (lastVal(d) > lastVal(spec.datasets[largest])) largest = i;
     });
+    const defaultIdx = few ? window.PSTViz.mainIndex(spec) : largest;
     const state = { active: defaultIdx };
     const ink = pal.ink;
     const grey = isDark ? "#4a5366" : "#c9ced8";
+    const greyText = pal.soft;
     const isActive = (c) => c.datasetIndex === state.active;
+    const fmt = (v) => `${formatNumberId(v, typeof spec.labelDecimals === "number" ? spec.labelDecimals : spec.decimals)}${spec.unit === "%" ? "%" : ""}`;
 
     const datasetStyle = (d) => ({
       label: d.label,
       data: d.data,
       borderColor: (c) => (isActive(c) ? ink : grey),
       backgroundColor: (c) => (isActive(c) ? ink : grey),
-      borderWidth: (c) => (isActive(c) ? 2.2 : 1.4),
+      borderWidth: (c) => (isActive(c) ? 2.2 : 1.5),
       borderCapStyle: "round",
       borderJoinStyle: "round",
       fill: false,
       pointRadius: 0,
       pointHitRadius: 0,
-      pointHoverRadius: (c) => (isActive(c) ? 4.5 : 0),
-      pointHoverBackgroundColor: ink,
-      pointHoverBorderColor: pal.card,
+      pointHoverRadius: (c) => (isActive(c) || few ? 4 : 0),
+      pointHoverBackgroundColor: (c) => (isActive(c) ? ink : pal.card),
+      pointHoverBorderColor: (c) => (isActive(c) ? pal.card : grey),
       pointHoverBorderWidth: 2,
       tension: 0.4,
       spanGaps: false,
     });
+
+    // Default saat diam; bila diperbesar dan seri itu keluar layar, pakai yang terbesar yang tampak
+    const visibleDefault = (chart) => {
+      const area = chart.chartArea;
+      const inView = (i) => {
+        const el = chart.getDatasetMeta(i).data[lastIdxOf(chart.data.datasets[i].data)];
+        return el && area && el.y >= area.top - 1 && el.y <= area.bottom + 1;
+      };
+      if (!area || inView(defaultIdx)) return defaultIdx;
+      let best = -1;
+      chart.data.datasets.forEach((d, i) => {
+        if (!chart.isDatasetVisible(i) || !inView(i)) return;
+        if (best < 0 || lastVal(d) > lastVal(chart.data.datasets[best])) best = i;
+      });
+      return best < 0 ? defaultIdx : best;
+    };
+    const setActive = (chart, next) => {
+      if (next !== state.active) {
+        state.active = next;
+        chart.update("none");
+      }
+    };
+    const resetActive = (chart) => setActive(chart, visibleDefault(chart));
 
     // Seri yang garisnya paling dekat dengan titik (x, y), diinterpolasi antar titik data
     const nearestAt = (chart, x, y) => {
@@ -1190,99 +1240,104 @@
       return best;
     };
 
-    // Saat diperbesar, garis terbesar bisa keluar layar: pilih yang terbesar di antara yang tampak
-    const visibleDefault = (chart) => {
-      const area = chart.chartArea;
-      if (!area) return defaultIdx;
-      let best = -1;
-      chart.data.datasets.forEach((d, i) => {
-        if (!chart.isDatasetVisible(i)) return;
-        const pts = chart.getDatasetMeta(i).data;
-        let k = -1;
-        d.data.forEach((v, j) => {
-          if (v != null) k = j;
-        });
-        const el = pts[k];
-        if (!el || el.y < area.top - 1 || el.y > area.bottom + 1) return;
-        if (best < 0 || d.data[k] > chart.data.datasets[best].data[lastIdxOf(chart.data.datasets[best].data)]) best = i;
-      });
-      return best < 0 ? defaultIdx : best;
-    };
-    const lastIdxOf = (data) => {
-      let k = -1;
-      data.forEach((v, j) => {
-        if (v != null) k = j;
-      });
-      return k;
-    };
-    const resetActive = (chart) => {
-      const next = visibleDefault(chart);
-      if (next !== state.active) {
-        state.active = next;
-        chart.update("none");
-      }
-    };
-
     const onHover = (evt, _els, chart) => {
+      if (n === 1) return;
       const area = chart.chartArea;
       let next = visibleDefault(chart);
       if (evt.type !== "mouseout" && area && evt.x >= area.left && evt.x <= area.right && evt.y >= area.top - 12 && evt.y <= area.bottom + 12) {
         const found = nearestAt(chart, Math.min(Math.max(evt.x, area.left), area.right), evt.y);
         if (found >= 0) next = found;
       }
-      if (next !== state.active) {
-        state.active = next;
-        chart.update("none");
-      }
+      setActive(chart, next);
     };
 
-    // Garis aktif digambar ulang di atas garis abu-abu, lalu namanya + nilai terakhir
+    // Chip legenda: seri aktif bulat penuh tinta, lainnya lingkaran kosong abu-abu
+    const legend = {
+      display: few && n > 1,
+      position: "top",
+      align: "start",
+      onHover: (_e, item, l) => setActive(l.chart, item.datasetIndex),
+      onLeave: (_e, _item, l) => resetActive(l.chart),
+      labels: {
+        color: pal.text,
+        boxWidth: 7,
+        boxHeight: 7,
+        usePointStyle: true,
+        pointStyle: "circle",
+        padding: 12,
+        font: { size: 10, weight: "600" },
+        generateLabels(chart) {
+          return window.Chart.defaults.plugins.legend.labels.generateLabels(chart).map((it) => {
+            const on = it.datasetIndex === state.active;
+            return Object.assign(it, { fillStyle: on ? ink : "transparent", strokeStyle: on ? ink : grey, lineWidth: 1.6 });
+          });
+        },
+      },
+    };
+
+    // Garis aktif digambar ulang di atas garis abu-abu, lalu label ujung (nama + angka)
     const plugin = {
       id: "makroMinimalLine",
       afterDatasetsDraw(chart) {
-        const i = state.active;
-        if (!chart.isDatasetVisible(i)) return;
-        const meta = chart.getDatasetMeta(i);
         const ctx = chart.ctx;
         const area = chart.chartArea;
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(area.left, area.top - 6, area.right - area.left, area.bottom - area.top + 12);
-        ctx.clip();
-        meta.dataset.draw(ctx, area);
-        ctx.restore();
+        const act = state.active;
+        if (chart.isDatasetVisible(act)) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(area.left, area.top - 6, area.right - area.left, area.bottom - area.top + 12);
+          ctx.clip();
+          chart.getDatasetMeta(act).dataset.draw(ctx, area);
+          ctx.restore();
+        }
 
-        const pts = meta.data;
-        let k = -1;
-        chart.data.datasets[i].data.forEach((v, j) => {
-          if (v != null) k = j;
+        const labels = [];
+        chart.data.datasets.forEach((d, i) => {
+          if (!chart.isDatasetVisible(i) || (!few && i !== act)) return;
+          const k = lastIdxOf(d.data);
+          const el = chart.getDatasetMeta(i).data[k];
+          if (!el || el.y < area.top - 1 || el.y > area.bottom + 1) return;
+          const named = n > 1 && (n <= 3 || i === act);
+          labels.push({ i, x: el.x, y: el.y, ly: el.y - 9, name: named ? d.label : "", val: fmt(d.data[k]), on: i === act });
         });
-        const el = pts[k];
-        if (!el || el.y < area.top - 1 || el.y > area.bottom + 1) return;
-        const name = chart.data.datasets[i].label;
-        const val = formatNumberId(chart.data.datasets[i].data[k], 0);
+        // Label tidak saling tumpuk: urut dari atas, jarak minimal 13 px
+        labels.sort((a, b) => a.ly - b.ly);
+        for (let k = 1; k < labels.length; k++) labels[k].ly = Math.max(labels[k].ly, labels[k - 1].ly + 13);
+
         ctx.save();
         ctx.textBaseline = "bottom";
         ctx.textAlign = "right";
         ctx.lineJoin = "round";
         ctx.lineWidth = 4;
         ctx.strokeStyle = pal.card;
-        ctx.font = '700 11px "Inter", "Segoe UI", sans-serif';
-        const valW = ctx.measureText(val).width;
-        const y = el.y - 9;
-        ctx.strokeText(val, el.x, y);
-        ctx.fillStyle = ink;
-        ctx.fillText(val, el.x, y);
-        ctx.font = '500 11px "Inter", "Segoe UI", sans-serif';
-        const nameX = el.x - valW - 6;
-        ctx.strokeText(name, nameX, y);
-        ctx.fillStyle = pal.text;
-        ctx.fillText(name, nameX, y);
+        labels.forEach((l) => {
+          ctx.font = `${l.on ? 700 : 600} ${l.on ? 11 : 10}px "Inter", "Segoe UI", sans-serif`;
+          const valW = ctx.measureText(l.val).width;
+          ctx.strokeText(l.val, l.x, l.ly);
+          ctx.fillStyle = l.on ? ink : greyText;
+          ctx.fillText(l.val, l.x, l.ly);
+          if (!l.name) return;
+          ctx.font = `500 ${l.on ? 11 : 10}px "Inter", "Segoe UI", sans-serif`;
+          const nameX = l.x - valW - 6;
+          ctx.strokeText(l.name, nameX, l.ly);
+          ctx.fillStyle = l.on ? pal.text : greyText;
+          ctx.fillText(l.name, nameX, l.ly);
+        });
+        // Titik ujung garis aktif digambar terakhir agar tidak terpotong halo label lain
+        labels
+          .filter((l) => l.on)
+          .forEach((l) => {
+            ctx.beginPath();
+            ctx.arc(l.x, l.y, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = ink;
+            ctx.fill();
+          });
         ctx.restore();
       },
     };
 
-    return { state, datasetStyle, onHover, plugin, grey, resetActive };
+    const tooltipFilter = few ? undefined : (item) => item.datasetIndex === state.active;
+    return { state, datasetStyle, onHover, plugin, legend, tooltipFilter, resetActive };
   }
 
   // Skala bersama untuk small-multiples (mis. m-to-m tiap tahun)
@@ -1303,269 +1358,255 @@
     return { min, max };
   }
 
+  // Satu grafik Chart.js dari spesifikasinya. Bentuknya mengikuti PSTViz.form(spec);
+  // dipakai kartu grafik dan tampilan perbesar (opts.expanded, opts.resetBtn).
+  function createMakroChart(spec, canvas, topic, opts) {
+    opts = opts || {};
+    if (typeof window.Chart === "undefined") {
+      const wrap = canvas.parentElement;
+      if (wrap) {
+        wrap.innerHTML = `<div class="chart-offline-fallback">Pustaka grafik (vendor/chart.umd.js) gagal dimuat. Coba muat ulang halaman.</div>`;
+      }
+      return null;
+    }
+    const expanded = Boolean(opts.expanded);
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const pal = makroChartPalette(isDark);
+    const noAnim = prefersReducedMotion() || skipChartAnimOnce || chartsPrinting;
+    const F = window.PSTViz.form(spec);
+    const horizontal = spec.kind === "hbar" || spec.kind === "pyramid";
+    const isLine = spec.kind === "line";
+    const valueAxis = horizontal ? "x" : "y";
+    const catAxis = horizontal ? "y" : "x";
+    const multi = spec.datasets.length > 1;
+    const toneOf = (t) => (t === "ink" ? pal.inkLine : pal[t] || pal.a);
+    const mainIdx = window.PSTViz.mainIndex(spec);
+
+    // Tampilan: urutan baris diverging menurut periode terakhir (data asli tidak diubah)
+    let view = Object.assign({}, spec, { _noPill: Boolean(window.PSTViz.headline(spec)) });
+    if (F === "hdiverging") {
+      const last = spec.datasets.length - 1;
+      const idx = window.PSTViz.order(spec, last);
+      view = Object.assign(view, {
+        labels: idx.map((j) => spec.labels[j]),
+        datasets: spec.datasets.map((d) => Object.assign({}, d, { data: idx.map((j) => d.data[j]) })),
+        _labelOnly: multi ? last : null,
+      });
+    } else if (F === "columns" && spec.labels.length >= 4) {
+      view._avg = window.PSTViz.average(spec.datasets[0].data);
+    }
+
+    const barGrad = (from, to) => (c) => {
+      const area = c.chart.chartArea;
+      if (!area) return from;
+      const g = horizontal
+        ? c.chart.ctx.createLinearGradient(area.left, 0, area.right, 0)
+        : c.chart.ctx.createLinearGradient(0, area.bottom, 0, area.top);
+      g.addColorStop(0, to);
+      g.addColorStop(1, from);
+      return g;
+    };
+    const minimal = isLine ? makroMinimalLine(spec, pal, isDark) : null;
+    const context = hexAlpha(isDark ? "#8792a8" : "#9aa3b5", isDark ? 0.4 : 0.45);
+    const datasets = view.datasets.map((d, i) => {
+      if (minimal) return minimal.datasetStyle(d);
+      let color = toneOf(d.tone);
+      if (F === "compare") color = i === mainIdx ? pal.a : pal.mute;
+      const data = spec.kind === "pyramid" && i === 0 ? d.data.map((v) => (v == null ? v : -v)) : d.data;
+      let lastIdx = -1;
+      data.forEach((v, j) => {
+        if (v != null) lastIdx = j;
+      });
+      let bg = color;
+      if (F === "hdiverging") {
+        const emph = !multi || i === view.datasets.length - 1;
+        bg = emph ? data.map((v) => (v != null && v < 0 ? pal.neg : pal.a)) : context;
+      } else if (!multi && !horizontal && spec.kind !== "pyramid") {
+        // Kolom tunggal: semua lembut, periode terakhir ditonjolkan
+        const signed = Boolean(spec.signed);
+        const soft = barGrad(pal.a2, hexAlpha(pal.a2, 0.35));
+        const strong = barGrad(pal.a, hexAlpha(pal.a, 0.55));
+        bg = (c) => {
+          const v = data[c.dataIndex];
+          if (signed && v != null && v < 0) return pal.neg;
+          return c.dataIndex === lastIdx ? strong(c) : soft(c);
+        };
+      }
+      return {
+        label: d.label,
+        data,
+        backgroundColor: bg,
+        hoverBackgroundColor: F === "hdiverging" ? bg : color,
+        borderWidth: spec.stacked ? 1.5 : 0,
+        borderColor: pal.card,
+        borderRadius: spec.stacked ? 5 : horizontal ? 5 : 7,
+        borderSkipped: spec.stacked ? false : "start",
+        maxBarThickness: horizontal ? 18 : 34,
+        barPercentage: horizontal ? 0.86 : multi && !spec.stacked ? 0.86 : 0.7,
+        categoryPercentage: horizontal ? 0.82 : 0.78,
+      };
+    });
+
+    const labelsOn = spec.valueLabels !== "none";
+    const valueTicks = {
+      display: isLine || !labelsOn || Boolean(spec.stacked) || spec.kind === "pyramid",
+      color: pal.soft,
+      font: { size: expanded ? 11 : 9.5 },
+      maxTicksLimit: 5,
+      callback: (v) => formatNumberId(spec.kind === "pyramid" ? Math.abs(v) : v, v === 0 || Math.abs(v) >= 100 || spec.decimals === 0 ? 0 : 1),
+    };
+    const scales = {
+      [catAxis]: {
+        stacked: Boolean(spec.stacked),
+        grid: { display: false },
+        border: { display: false },
+        ticks: {
+          color: pal.soft,
+          font: { size: expanded ? 11 : horizontal ? 10 : 9.5 },
+          autoSkip: !horizontal,
+          maxRotation: 0,
+          padding: horizontal ? 6 : 3,
+          callback(value) {
+            const lbl = this.getLabelForValue(value);
+            // Batas karakter ikut lebar grafik (HP sempit), maksimal sesuai lebar kartu
+            const byWidth = Math.floor((this.chart.width * 0.38) / 5.6);
+            const max = Math.max(10, Math.min(byWidth, expanded ? 60 : (spec.span || 1) >= 3 ? 40 : (spec.span || 1) === 2 ? 30 : 16));
+            return horizontal && lbl.length > max ? lbl.slice(0, max - 1) + "…" : lbl;
+          },
+        },
+      },
+      [valueAxis]: {
+        stacked: Boolean(spec.stacked),
+        beginAtZero: !isLine,
+        grace: isLine ? "15%" : "8%",
+        grid: { color: pal.grid, drawTicks: false, lineWidth: 1 },
+        border: { display: false, dash: isLine ? [2, 4] : [3, 4] },
+        ticks: valueTicks,
+      },
+    };
+    if (spec.sameScale && topic) {
+      const r = makroSharedRange(topic, spec.sameScale);
+      scales[valueAxis].min = Math.floor(r.min * 2) / 2;
+      scales[valueAxis].max = Math.ceil(r.max * 2) / 2;
+    }
+    if (spec.kind === "pyramid") {
+      const m = Math.max(...spec.datasets.flatMap((d) => d.data.map((v) => Math.abs(v || 0))));
+      scales.x.min = -m * 1.22;
+      scales.x.max = m * 1.22;
+      scales.y.stacked = true;
+      scales.x.stacked = true;
+    }
+
+    const unitSuffix = spec.unit ? (spec.unit === "%" ? "%" : ` ${spec.unit}`) : "";
+    const config = {
+      type: isLine ? "line" : "bar",
+      data: { labels: view.labels, datasets },
+      plugins: minimal ? [makroValueLabelPlugin(view, pal), minimal.plugin] : [makroValueLabelPlugin(view, pal)],
+      options: {
+        indexAxis: horizontal ? "y" : "x",
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: noAnim ? false : { duration: 420, easing: "easeOutQuart" },
+        interaction: { mode: "index", intersect: false, axis: horizontal ? "y" : "x" },
+        onHover: minimal ? minimal.onHover : undefined,
+        layout: { padding: { top: (labelsOn && !horizontal) || isLine ? 26 : 4, right: isLine ? 8 : horizontal ? 34 : 6, left: view._avg != null ? 44 : horizontal ? 2 : 0, bottom: 0 } },
+        plugins: {
+          legend: minimal
+            ? minimal.legend
+            : {
+                display: multi,
+                position: "top",
+                align: "start",
+                labels: { color: pal.text, boxWidth: 7, boxHeight: 7, usePointStyle: true, pointStyle: "circle", padding: 10, font: { size: 10, weight: "600" } },
+              },
+          tooltip: {
+            backgroundColor: pal.card,
+            titleColor: pal.soft,
+            bodyColor: pal.ink,
+            borderColor: pal.grid,
+            borderWidth: 1,
+            padding: { x: 12, y: 10 },
+            cornerRadius: 12,
+            caretSize: 0,
+            usePointStyle: true,
+            boxWidth: 7,
+            boxHeight: 7,
+            boxPadding: 5,
+            titleFont: { size: 10.5, weight: "600" },
+            bodyFont: { size: 12, weight: "700" },
+            filter: minimal ? minimal.tooltipFilter : undefined,
+            itemSort: isLine ? (a, b) => (b.parsed.y ?? -Infinity) - (a.parsed.y ?? -Infinity) : undefined,
+            footerColor: pal.soft,
+            footerFont: { size: 10, weight: "600" },
+            callbacks: {
+              footer: () => (view._avg != null ? `Rerata: ${formatNumberId(view._avg, spec.decimals)}${unitSuffix}` : ""),
+              label(c) {
+                const raw = horizontal ? c.parsed.x : c.parsed.y;
+                if (raw === null || raw === undefined) return ` ${c.dataset.label}: belum tersedia`;
+                const v = spec.kind === "pyramid" ? Math.abs(raw) : raw;
+                return ` ${c.dataset.label}: ${formatNumberId(v, spec.decimals)}${unitSuffix}`;
+              },
+            },
+          },
+        },
+        scales,
+      },
+    };
+
+    const zoomable = Boolean((spec.zoom || (expanded && F !== "pyramid")) && window.Chart.registry.plugins.get("zoom"));
+    const resetBtn = opts.resetBtn || document.querySelector(`[data-zoom-reset="${spec.id}"]`);
+    const zoomChanged = (chart) => {
+      if (resetBtn) resetBtn.hidden = !chart.isZoomedOrPanned();
+      if (minimal) minimal.resetActive(chart);
+    };
+    if (zoomable) {
+      if (spec.zoom) scales[valueAxis].min = 0;
+      scales[valueAxis].ticks.includeBounds = false;
+      scales[valueAxis].ticks.maxTicksLimit = 7;
+      config.options.plugins.zoom = {
+        limits: {
+          [valueAxis]: { min: spec.zoom ? 0 : "original", max: "original", minRange: spec.zoom ? 5 : 0.01 },
+          [catAxis]: { min: "original", max: "original", minRange: 1 },
+        },
+        zoom: {
+          mode: "xy",
+          drag: { enabled: true, threshold: 8, backgroundColor: hexAlpha(pal.a, 0.12), borderColor: hexAlpha(pal.a, 0.6), borderWidth: 1 },
+          pinch: { enabled: true },
+          wheel: { enabled: true, modifierKey: "ctrl", speed: 0.15 },
+          onZoomComplete: ({ chart }) => zoomChanged(chart),
+        },
+      };
+    }
+
+    const chartInstance = new window.Chart(canvas.getContext("2d"), config);
+    if (zoomable) {
+      // Hammer memblokir gulir halaman di atas kanvas; geser satu jari tetap menggulir,
+      // cubit dua jari untuk memperbesar
+      canvas.style.touchAction = "pan-y";
+      canvas.addEventListener("dblclick", () => {
+        chartInstance.resetZoom("none");
+        zoomChanged(chartInstance);
+      });
+      if (resetBtn) {
+        resetBtn.hidden = true;
+        resetBtn.onclick = () => {
+          chartInstance.resetZoom("none");
+          zoomChanged(chartInstance);
+        };
+      }
+    }
+    return chartInstance;
+  }
+
   function renderMakroCharts(topic) {
     destroyActiveCharts();
     if (!topic || !Array.isArray(topic.charts) || !topic.charts.length) return;
 
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const pal = makroChartPalette(isDark);
-    const reduce = prefersReducedMotion();
-    const noAnim = reduce || skipChartAnimOnce;
-
     const buildChart = (spec) => {
       const canvas = document.getElementById(spec.id);
       if (!canvas || !canvas.isConnected) return;
-
-      if (typeof window.Chart === "undefined") {
-        const wrap = canvas.parentElement;
-        if (wrap) {
-          wrap.innerHTML = `<div class="chart-offline-fallback">Pustaka grafik (vendor/chart.umd.js) gagal dimuat. Coba muat ulang halaman.</div>`;
-        }
-        return;
-      }
-
-      const horizontal = spec.kind === "hbar" || spec.kind === "pyramid";
-      const isLine = spec.kind === "line";
-      const valueAxis = horizontal ? "x" : "y";
-      const catAxis = horizontal ? "y" : "x";
-      const multi = spec.datasets.length > 1;
-      const toneOf = (t) => (t === "ink" ? pal.inkLine : pal[t] || pal.a);
-
-      // Gradien mengikuti area grafik (dibuat saat render)
-      const areaGrad = (color, top, bottom) => (c) => {
-        const area = c.chart.chartArea;
-        if (!area) return hexAlpha(color, top);
-        const g = c.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
-        g.addColorStop(0, hexAlpha(color, top));
-        g.addColorStop(1, hexAlpha(color, bottom));
-        return g;
-      };
-      const barGrad = (from, to) => (c) => {
-        const area = c.chart.chartArea;
-        if (!area) return from;
-        const g = horizontal
-          ? c.chart.ctx.createLinearGradient(area.left, 0, area.right, 0)
-          : c.chart.ctx.createLinearGradient(0, area.bottom, 0, area.top);
-        g.addColorStop(0, to);
-        g.addColorStop(1, from);
-        return g;
-      };
-      const minimal = isLine && spec.style === "minimal" ? makroMinimalLine(spec, pal, isDark) : null;
-      const datasets = spec.datasets.map((d, i) => {
-        if (minimal) return minimal.datasetStyle(d);
-        const color = toneOf(d.tone);
-        const data = spec.kind === "pyramid" && i === 0 ? d.data.map((v) => (v == null ? v : -v)) : d.data;
-        if (isLine) {
-          let lastIdx = -1;
-          data.forEach((v, j) => {
-            if (v != null) lastIdx = j;
-          });
-          const few = data.length <= 12;
-          const main = i === 0;
-          return {
-            label: d.label,
-            data,
-            borderColor: color,
-            backgroundColor: main ? areaGrad(color, isDark ? 0.32 : 0.26, 0) : color,
-            fill: main && spec.datasets.length <= 3 ? "start" : false,
-            borderWidth: main ? 2.6 : 1.8,
-            borderCapStyle: "round",
-            borderJoinStyle: "round",
-            pointRadius: (c) => (c.dataIndex === lastIdx && main ? 4.5 : few ? 2.8 : 0),
-            pointHoverRadius: 5.5,
-            pointBackgroundColor: (c) => (c.dataIndex === lastIdx && main ? color : pal.card),
-            pointBorderColor: (c) => (c.dataIndex === lastIdx && main ? pal.card : color),
-            pointBorderWidth: (c) => (c.dataIndex === lastIdx && main ? 2.5 : 1.6),
-            pointHoverBackgroundColor: color,
-            pointHoverBorderColor: pal.card,
-            pointHoverBorderWidth: 2.5,
-            tension: 0.42,
-            cubicInterpolationMode: "monotone",
-            spanGaps: false,
-          };
-        }
-        const signed = spec.signed && !multi;
-        let lastIdx = -1;
-        data.forEach((v, j) => {
-          if (v != null) lastIdx = j;
-        });
-        let bg = color;
-        if (signed && horizontal) {
-          bg = data.map((v) => (v != null && v < 0 ? pal.neg : color));
-        } else if (!multi && !horizontal && spec.kind !== "pyramid") {
-          // Batang tunggal: semua lembut, periode terakhir ditonjolkan
-          const soft = barGrad(pal.a2, hexAlpha(pal.a2, 0.35));
-          const strong = barGrad(pal.a, hexAlpha(pal.a, 0.55));
-          bg = (c) => {
-            const v = data[c.dataIndex];
-            if (signed && v != null && v < 0) return pal.neg;
-            return c.dataIndex === lastIdx ? strong(c) : soft(c);
-          };
-        }
-        return {
-          label: d.label,
-          data,
-          backgroundColor: bg,
-          hoverBackgroundColor: signed && horizontal ? bg : color,
-          borderWidth: spec.stacked ? 1.5 : 0,
-          borderColor: pal.card,
-          borderRadius: spec.stacked ? 5 : horizontal ? 5 : 7,
-          borderSkipped: spec.stacked ? false : "start",
-          maxBarThickness: horizontal ? 18 : 34,
-          barPercentage: horizontal ? 0.86 : multi && !spec.stacked ? 0.86 : 0.7,
-          categoryPercentage: horizontal ? 0.82 : 0.78,
-        };
-      });
-
-      const labelsOn = spec.valueLabels !== "none";
-      const valueTicks = {
-        display: !labelsOn || spec.stacked || spec.kind === "pyramid" || (isLine && (spec.valueLabels === "last" || spec.labels.length > 12)),
-        color: pal.soft,
-        font: { size: 9.5 },
-        maxTicksLimit: 5,
-        callback: (v) => formatNumberId(spec.kind === "pyramid" ? Math.abs(v) : v, v === 0 || Math.abs(v) >= 100 || spec.decimals === 0 ? 0 : 1),
-      };
-      const scales = {
-        [catAxis]: {
-          stacked: Boolean(spec.stacked),
-          grid: { display: false },
-          border: { display: false },
-          ticks: {
-            color: pal.soft,
-            font: { size: horizontal ? 10 : 9.5 },
-            autoSkip: !horizontal,
-            maxRotation: 0,
-            padding: horizontal ? 6 : 3,
-            callback(value) {
-              const lbl = this.getLabelForValue(value);
-              const max = (spec.span || 1) >= 3 ? 40 : (spec.span || 1) === 2 ? 30 : 16;
-              return horizontal && lbl.length > max ? lbl.slice(0, max - 1) + "…" : lbl;
-            },
-          },
-        },
-        [valueAxis]: {
-          stacked: Boolean(spec.stacked),
-          beginAtZero: !isLine || Boolean(minimal),
-          grace: isLine && !minimal ? "12%" : "8%",
-          grid: { color: pal.grid, drawTicks: false, lineWidth: 1 },
-          border: { display: false, dash: minimal ? [2, 4] : [3, 4] },
-          ticks: valueTicks,
-        },
-      };
-      if (spec.sameScale) {
-        const r = makroSharedRange(topic, spec.sameScale);
-        scales[valueAxis].min = Math.floor(r.min * 2) / 2;
-        scales[valueAxis].max = Math.ceil(r.max * 2) / 2;
-      }
-      if (spec.kind === "pyramid") {
-        const m = Math.max(...spec.datasets.flatMap((d) => d.data.map((v) => Math.abs(v || 0))));
-        scales.x.min = -m * 1.22;
-        scales.x.max = m * 1.22;
-        scales.y.stacked = true;
-        scales.x.stacked = true;
-      }
-
-      const unitSuffix = spec.unit ? (spec.unit === "%" ? "%" : ` ${spec.unit}`) : "";
-      const config = {
-        type: isLine ? "line" : "bar",
-        data: { labels: spec.labels, datasets },
-        plugins: minimal ? [makroValueLabelPlugin(spec, pal), minimal.plugin] : [makroValueLabelPlugin(spec, pal)],
-        options: {
-          indexAxis: horizontal ? "y" : "x",
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: noAnim || chartsPrinting ? false : { duration: 420, easing: "easeOutQuart" },
-          interaction: { mode: "index", intersect: false, axis: horizontal ? "y" : "x" },
-          onHover: minimal ? minimal.onHover : undefined,
-          layout: { padding: { top: (labelsOn && !horizontal) || minimal ? 26 : 4, right: minimal ? 8 : horizontal || (isLine && multi) ? 34 : 6, left: horizontal ? 2 : 0, bottom: 0 } },
-          plugins: {
-            legend: {
-              display: multi && !minimal,
-              position: "top",
-              align: "start",
-              labels: {
-                color: pal.text, boxWidth: 7, boxHeight: 7, usePointStyle: true, pointStyle: "circle", padding: 10, font: { size: 10, weight: "600" },
-                generateLabels(chart) {
-                  const items = window.Chart.defaults.plugins.legend.labels.generateLabels(chart);
-                  if (isLine) items.forEach((it) => { it.fillStyle = it.strokeStyle; });
-                  return items;
-                },
-              },
-            },
-            tooltip: {
-              backgroundColor: pal.card,
-              titleColor: pal.soft,
-              bodyColor: pal.ink,
-              borderColor: pal.grid,
-              borderWidth: 1,
-              padding: { x: 12, y: 10 },
-              cornerRadius: 12,
-              caretSize: 0,
-              usePointStyle: true,
-              boxWidth: 7,
-              boxHeight: 7,
-              boxPadding: 5,
-              titleFont: { size: 10.5, weight: "600" },
-              bodyFont: { size: 12, weight: "700" },
-              filter: minimal ? (item) => item.datasetIndex === minimal.state.active : undefined,
-              callbacks: {
-                label(c) {
-                  const raw = horizontal ? c.parsed.x : c.parsed.y;
-                  if (raw === null || raw === undefined) return ` ${c.dataset.label}: belum tersedia`;
-                  const v = spec.kind === "pyramid" ? Math.abs(raw) : raw;
-                  return ` ${c.dataset.label}: ${formatNumberId(v, spec.decimals)}${unitSuffix}`;
-                },
-              },
-            },
-          },
-          scales,
-        },
-      };
-
-      const zoomable = Boolean(spec.zoom && window.Chart.registry.plugins.get("zoom"));
-      const zoomChanged = (chart) => {
-        const btn = document.querySelector(`[data-zoom-reset="${spec.id}"]`);
-        if (btn) btn.hidden = !chart.isZoomedOrPanned();
-        if (minimal) minimal.resetActive(chart);
-      };
-      if (zoomable) {
-        scales[valueAxis].min = 0;
-        scales[valueAxis].ticks.includeBounds = false;
-        scales[valueAxis].ticks.maxTicksLimit = 7;
-        config.options.plugins.zoom = {
-          limits: {
-            [valueAxis]: { min: 0, max: "original", minRange: 5 },
-            [catAxis]: { min: "original", max: "original", minRange: 1 },
-          },
-          zoom: {
-            mode: "xy",
-            drag: { enabled: true, threshold: 8, backgroundColor: hexAlpha(pal.a, 0.12), borderColor: hexAlpha(pal.a, 0.6), borderWidth: 1 },
-            pinch: { enabled: true },
-            wheel: { enabled: true, modifierKey: "ctrl", speed: 0.15 },
-            onZoomComplete: ({ chart }) => zoomChanged(chart),
-          },
-        };
-      }
-
-      const chartInstance = new window.Chart(canvas.getContext("2d"), config);
-      activeCharts.push({ id: spec.id, chart: chartInstance, spec, canvas });
-      if (zoomable) {
-        // Hammer memblokir gulir halaman di atas kanvas; geser satu jari tetap menggulir,
-        // cubit dua jari untuk memperbesar
-        canvas.style.touchAction = "pan-y";
-        canvas.addEventListener("dblclick", () => {
-          chartInstance.resetZoom("none");
-          zoomChanged(chartInstance);
-        });
-        const btn = document.querySelector(`[data-zoom-reset="${spec.id}"]`);
-        if (btn) {
-          btn.hidden = true;
-          btn.onclick = () => {
-            chartInstance.resetZoom("none");
-            zoomChanged(chartInstance);
-          };
-        }
-      }
+      const chart = createMakroChart(spec, canvas, topic);
+      if (chart) activeCharts.push({ id: spec.id, chart, spec, canvas });
     };
     scheduleMakroCharts(topic.charts, buildChart);
 
@@ -3354,8 +3395,7 @@
       <button type="button" class="btn-outline btn-sm dash-pick-edit" data-edit-makro="${mt.id}" title="Perbarui atau edit angka grafik bagian ini">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span>Edit Data</span>
       </button>
-      <span class="dash-pick-num">Bagian ${mt.nomor}</span>
-      <h2 class="dash-pick-title">${escapeHtml(mt.judul)}</h2>
+      <h2 class="sr-only">Bagian ${mt.nomor}: ${escapeHtml(mt.judul)}</h2>
       ${renderStatusBadgesHtml(mt.statusBadges)}`;
   }
 
@@ -3387,10 +3427,7 @@
     const mt = allMakroTopics[index];
     const head = dom.readerContainer.querySelector("[data-dash-pick]");
     const box = dom.readerContainer.querySelector("[data-dash-detail]");
-    if (head) {
-      head.innerHTML = dashPickHtml(mt);
-      maskRevealText(head.querySelector(".dash-pick-title"));
-    }
+    if (head) head.innerHTML = dashPickHtml(mt);
     clearTimeout(dashDetailTimer);
     const firstRender = box && !box.childElementCount;
     if (firstRender) {
