@@ -1,0 +1,9 @@
+# Hanya file website yang di-upload ke Vercel (.docx, .bat, .ps1 tidak ikut)
+/*
+!index.html
+!style.css
+!app.js
+!data.js
+!data-makro.js
+!vendor/
+!vendor/chart.umd.js

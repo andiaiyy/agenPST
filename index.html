@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Buku Pedoman Digital SOP & FAQ Pelayanan Statistik Terpadu (PST) BPS Kabupaten Bone - Edisi Desember 2026" />
+  <title>SOP &amp; FAQ PST · BPS Kabupaten Bone (Edisi Desember 2026)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- BPS Tricolor Top Accent Ribbon -->
+  <div class="bps-ribbon" aria-hidden="true">
+    <span class="bps-ribbon-blue"></span>
+    <span class="bps-ribbon-green"></span>
+    <span class="bps-ribbon-orange"></span>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button
+        id="sidebarToggleBtn"
+        class="icon-btn"
+        type="button"
+        aria-label="Buka atau tutup menu navigasi"
+        aria-expanded="true"
+        aria-controls="sidebar"
+        title="Tampilkan / Sembunyikan Sidebar"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <a href="#cari" class="brand" aria-label="Kembali ke halaman pencarian">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect width="36" height="36" rx="8" fill="#0B3A66"></rect>
+            <path d="M8 25V17H13V25H8Z" fill="#38BDF8"></path>
+            <path d="M15.5 25V13H20.5V25H15.5Z" fill="#84CC16"></path>
+            <path d="M23 25V9H28V25H23Z" fill="#F59E0B"></path>
+            <rect x="7" y="27" width="22" height="2" rx="1" fill="#E2E8F0" opacity="0.85"></rect>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">SOP &amp; FAQ PST</span>
+          <span class="brand-subtitle">BPS Kabupaten Bone · Edisi Desember 2026</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <div class="mode-switcher" role="tablist" aria-label="Pilih mode buku pedoman">
+        <button
+          type="button"
+          id="modeBtnSop"
+          class="mode-tab active"
+          data-app-mode="sop"
+          role="tab"
+          aria-selected="true"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>SOP &amp; FAQ</span>
+        </button>
+        <button
+          type="button"
+          id="modeBtnMakro"
+          class="mode-tab"
+          data-app-mode="makro"
+          role="tab"
+          aria-selected="false"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Cheat Sheet Indikator Makro</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button
+        id="printTopBtn"
+        class="topbar-action-btn"
+        type="button"
+        title="Cetak atau simpan halaman ini sebagai PDF"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span class="hide-sm">Cetak / PDF</span>
+      </button>
+
+      <button
+        id="themeToggleBtn"
+        class="icon-btn"
+        type="button"
+        aria-label="Ubah mode gelap atau terang"
+        title="Ubah Mode Gelap / Terang"
+      >
+        <svg id="themeIconSun" class="theme-icon hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="themeIconMoon" class="theme-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Main Workspace Layout -->
+  <div class="app-layout" id="appLayout">
+    <!-- Left Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Daftar Isi Pedoman SOP & FAQ">
+      <div class="sidebar-top">
+        <!-- Real-time Search -->
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="sidebarSearch"
+            class="search-input"
+            placeholder="Cari nomor, judul, isi (mis. Romantik, SKD)..."
+            autocomplete="off"
+            aria-label="Cari pokok bahasan SOP dan FAQ"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="search-clear hidden"
+            aria-label="Hapus pencarian"
+            title="Hapus pencarian"
+          >
+            &times;
+          </button>
+        </div>
+
+        <!-- Category Quick Filter (SOP Mode) -->
+        <div id="sopFilterPills" class="filter-pills" role="tablist" aria-label="Filter kategori">
+          <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+          <button type="button" class="filter-pill" data-filter="SOP" role="tab" aria-selected="false">SOP</button>
+          <button type="button" class="filter-pill" data-filter="FAQ" role="tab" aria-selected="false">FAQ</button>
+          <button type="button" class="filter-pill" data-filter="Lampiran" role="tab" aria-selected="false">Lampiran</button>
+        </div>
+
+        <div id="searchStatus" class="search-status hidden" aria-live="polite"></div>
+      </div>
+
+      <!-- Quick Home & Checklist Shortcuts (SOP Mode) -->
+      <div id="sopShortcuts" class="sidebar-shortcuts">
+        <a href="#beranda" id="navHomeLink" class="shortcut-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Beranda &amp; Pengantar</span>
+        </a>
+        <a href="#bab-11-59" id="navChecklistShortcut" class="shortcut-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Checklist Harian</span>
+          <span id="sidebarChecklistBadge" class="mini-badge">0/8</span>
+        </a>
+      </div>
+
+      <!-- Quick Executive Summary Shortcut (Makro Mode) -->
+      <div id="makroShortcuts" class="sidebar-shortcuts hidden">
+        <a href="#makro-ringkasan" id="navMakroSummaryLink" class="shortcut-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span>Ringkasan Eksekutif &amp; Quick Reference</span>
+        </a>
+      </div>
+
+      <!-- Navigation List (11 Bagian SOP/FAQ or 10 Bagian Indikator Makro) -->
+      <nav id="sidebarNav" class="sidebar-nav" aria-label="Daftar Isi Navigasi">
+        <!-- Populated dynamically by app.js -->
+      </nav>
+
+      <!-- Sidebar Footer Utilities (SOP Mode) -->
+      <div id="sidebarFooter" class="sidebar-footer">
+        <button type="button" id="expandAllBtn" class="text-btn">Perluas Semua</button>
+        <span class="dot-sep" aria-hidden="true">&middot;</span>
+        <button type="button" id="collapseAllBtn" class="text-btn">Ciutkan Semua</button>
+      </div>
+    </aside>
+
+    <!-- Main Reading Area -->
+    <main id="mainContent" class="main-content" role="main" tabindex="-1">
+      <!-- Print-only Official Agency Header -->
+      <div class="print-header" aria-hidden="true">
+        <div class="print-header-agency">BADAN PUSAT STATISTIK KABUPATEN BONE</div>
+        <div class="print-header-doc">Buku Pedoman SOP &amp; FAQ Pelayanan Statistik Terpadu (PST) · Edisi Desember 2026</div>
+      </div>
+
+      <article id="readerContainer" class="reader-container">
+        <!-- Populated dynamically by app.js -->
+      </article>
+    </main>
+  </div>
+
+  <!-- Floating Q&A Trigger Button -->
+  <button
+    id="chatFab"
+    class="chat-fab"
+    type="button"
+    aria-label="Buka panel Tanya SOP & FAQ"
+    aria-expanded="false"
+    aria-controls="chatDrawer"
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      <path d="M8 10h8"></path>
+      <path d="M8 14h5"></path>
+    </svg>
+    <span>Tanya SOP &amp; FAQ</span>
+  </button>
+
+  <!-- Right Slide-over AI / Smart Search Chat Drawer -->
+  <div id="chatBackdrop" class="backdrop hidden" aria-hidden="true"></div>
+  <section
+    id="chatDrawer"
+    class="chat-drawer"
+    role="dialog"
+    aria-modal="false"
+    aria-label="Asisten Tanya Jawab SOP & FAQ PST"
+    aria-hidden="true"
+  >
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <h2 class="chat-title">Tanya SOP &amp; FAQ</h2>
+        <div id="chatModeBadge" class="mode-badge mode-offline">
+          <span class="mode-dot"></span>
+          <span id="chatModeLabel">Mode Offline · Pencarian Cerdas</span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button
+          id="chatSettingsBtn"
+          class="icon-btn icon-btn-sm"
+          type="button"
+          title="Pengaturan Gemini API Key"
+          aria-label="Buka Pengaturan API Key"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button
+          id="chatClearBtn"
+          class="icon-btn icon-btn-sm"
+          type="button"
+          title="Bersihkan riwayat percakapan"
+          aria-label="Bersihkan riwayat percakapan"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+          </svg>
+        </button>
+        <button
+          id="chatCloseBtn"
+          class="icon-btn icon-btn-sm"
+          type="button"
+          title="Tutup panel chat"
+          aria-label="Tutup panel chat"
+        >
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible API Key Settings Panel -->
+    <div id="chatSettingsPanel" class="chat-settings hidden">
+      <div class="settings-header">
+        <strong>Pengaturan Mode AI (Opsional)</strong>
+        <span class="settings-model-tag">gemini-2.5-flash</span>
+      </div>
+      <p class="settings-desc">
+        Tanpa API Key, asisten bekerja <strong>100% offline</strong> menggunakan pencarian kata kunci cerdas pada seluruh 60 pokok bahasan SOP &amp; FAQ serta 10 bagian Indikator Makro. Masukkan Gemini API Key untuk jawaban AI yang tetap dibatasi ketat pada dokumen pedoman ini.
+      </p>
+      <label class="settings-label" for="geminiApiKeyInput">Gemini API Key</label>
+      <div class="api-input-row">
+        <input
+          type="password"
+          id="geminiApiKeyInput"
+          class="api-input"
+          placeholder="AIzaSy..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" id="toggleKeyVisibilityBtn" class="btn-outline btn-xs" title="Tampilkan atau sembunyikan key">Lihat</button>
+      </div>
+      <div class="settings-actions">
+        <button type="button" id="saveApiKeyBtn" class="btn-primary btn-sm">Simpan Key</button>
+        <button type="button" id="removeApiKeyBtn" class="btn-danger-outline btn-sm">Hapus Key (Mode Offline)</button>
+      </div>
+      <p class="settings-note">
+        Keamanan: API Key hanya disimpan di <code>localStorage</code> browser Anda dan tidak ditanamkan di dalam kode aplikasi.
+      </p>
+      <div id="settingsFeedback" class="settings-feedback hidden" role="status"></div>
+    </div>
+
+    <!-- Chat Messages Viewport -->
+    <div id="chatMessages" class="chat-messages" aria-live="polite">
+      <!-- Populated by app.js -->
+    </div>
+
+    <!-- Chat Composer -->
+    <form id="chatForm" class="chat-composer" novalidate>
+      <textarea
+        id="chatInput"
+        class="chat-input"
+        rows="1"
+        placeholder="Tanyakan SOP, FAQ, atau Indikator Makro (IPM, PDRB, Inflasi, KSA)..."
+        aria-label="Tulis pertanyaan seputar SOP, FAQ, dan Indikator Makro PST"
+      ></textarea>
+      <button type="submit" id="chatSendBtn" class="chat-send-btn" aria-label="Kirim pertanyaan" title="Kirim">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (pure vanilla JS + Chart.js v4.6.4 di-host lokal di vendor/, tidak bergantung CDN) -->
+  <script src="vendor/chart.umd.js"></script>
+  <script src="data.js"></script>
+  <script src="data-makro.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
