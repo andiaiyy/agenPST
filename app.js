@@ -511,6 +511,7 @@
       ) {
         renderMakroCharts(allMakroTopics[dashPickIndex]);
       }
+      if (vizExpandState) vizExpandState.rerender();
       skipChartAnimOnce = false;
     }
   }
@@ -623,6 +624,7 @@
   // Chart.js Rendering & High-Contrast PNG Download
   // =========================================================================
   let activeCharts = [];
+  let vizExpandState = null; // dialog perbesar grafik yang sedang terbuka
 
   // Grafik dibangun saat kartunya masuk layar; lihat scheduleMakroCharts
   let chartObserver = null;
@@ -1609,6 +1611,18 @@
       if (chart) activeCharts.push({ id: spec.id, chart, spec, canvas });
     };
     scheduleMakroCharts(topic.charts, buildChart);
+
+    // Tombol perbesar per grafik
+    dom.readerContainer.querySelectorAll("[data-expand-chart]").forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", () => {
+        const chartId = btn.getAttribute("data-expand-chart");
+        const owner = allMakroTopics.find((t) => (t.charts || []).some((c) => c.id === chartId));
+        const spec = owner && owner.charts.find((c) => c.id === chartId);
+        if (spec) openVizExpand(spec, owner, btn);
+      });
+    });
 
     // Tombol unduh data (Excel) per grafik
     dom.readerContainer.querySelectorAll("[data-download-chart]").forEach((btn) => {
@@ -3649,6 +3663,121 @@
       </div>`;
   }
 
+  // =========================================================================
+  // Tampilan perbesar satu grafik: grafik besar (zoom aktif), angka utama, tabel data
+  // =========================================================================
+  function vizDataTableHtml(spec) {
+    const sfx = spec.unit === "%" ? "%" : "";
+    const head = spec.datasets.map((d) => `<th scope="col">${escapeHtml(d.label)}</th>`).join("");
+    const rows = spec.labels
+      .map(
+        (l, j) =>
+          `<tr><th scope="row">${escapeHtml(l)}</th>${spec.datasets
+            .map((d) => `<td>${d.data[j] == null ? "–" : `${formatNumberId(d.data[j], spec.decimals)}${sfx}`}</td>`)
+            .join("")}</tr>`
+      )
+      .join("");
+    return `<div class="vizx-table-wrap"><table class="vizx-table"><thead><tr><th scope="col">${spec.unit ? escapeHtml(spec.unit) : ""}</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  function openVizExpand(spec, topic, origin) {
+    if (vizExpandState) vizExpandState.close(true);
+    const F = window.PSTViz.form(spec);
+    const onCanvas = F !== "ranked" && F !== "tile";
+    const lastFocus = origin || document.activeElement;
+    const wrap = document.createElement("div");
+    wrap.className = "vizx-backdrop";
+    wrap.innerHTML = `
+      <div class="vizx" role="dialog" aria-modal="true" aria-labelledby="vizxTitle">
+        <header class="vizx-head">
+          <div class="vizx-heading">
+            ${spec.group ? `<p class="vizx-kicker">${escapeHtml(spec.group)}</p>` : ""}
+            <h2 class="vizx-title" id="vizxTitle">${escapeHtml(spec.title)}${spec.unit ? ` <span class="viz-unit">${escapeHtml(spec.unit)}</span>` : ""}</h2>
+          </div>
+          <div class="vizx-actions">
+            ${onCanvas ? `<button type="button" class="viz-zoom-reset" data-vizx-reset hidden>Reset zoom</button>` : ""}
+            <button type="button" class="vizx-close" data-vizx-close aria-label="Tutup tampilan besar">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="vizx-body">
+          ${
+            F === "tile"
+              ? vizTileHtml(spec)
+              : `${vizHeadlineHtml(spec, true)}${
+                  onCanvas
+                    ? `<div class="vizx-canvas"><canvas role="img" aria-label="${escapeHtml(spec.title)}"></canvas></div>
+                       <p class="viz-note">Perbesar bagian grafik: seret kotak di area grafik atau Ctrl + scroll; di HP cubit dua jari. Klik dua kali untuk kembali.</p>`
+                    : vizRankedHtml(spec)
+                }`
+          }
+          ${spec.note ? `<p class="viz-note">${escapeHtml(spec.note)}</p>` : ""}
+          <details class="vizx-data"${F === "tile" ? " open" : ""}>
+            <summary>Tabel data</summary>
+            ${vizDataTableHtml(spec)}
+          </details>
+        </div>
+      </div>`;
+    document.body.appendChild(wrap);
+    document.body.classList.add("medit-open");
+    const dialog = wrap.querySelector(".vizx");
+    morphBox(dialog, origin, { radius: 16 });
+
+    const canvas = wrap.querySelector(".vizx-canvas canvas");
+    const resetBtn = wrap.querySelector("[data-vizx-reset]");
+    let chart = null;
+    const build = () => {
+      if (chart) chart.destroy();
+      chart = canvas ? createMakroChart(spec, canvas, topic, { expanded: true, resetBtn }) : null;
+    };
+    build();
+
+    let closing = false;
+    const close = (instant) => {
+      if (closing) return;
+      closing = true;
+      document.removeEventListener("keydown", onKey);
+      vizExpandState = null;
+      const finish = () => {
+        if (chart) chart.destroy();
+        chart = null;
+        wrap.remove();
+        if (!document.querySelector(".medit-backdrop")) document.body.classList.remove("medit-open");
+        if (lastFocus && lastFocus.isConnected && lastFocus.focus) lastFocus.focus();
+      };
+      const anim = instant ? null : morphBox(dialog, origin, { radius: 16, reverse: true, duration: 220 });
+      if (anim) anim.finished.then(finish, finish);
+      else finish();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+      } else if (e.key === "Tab") {
+        // Fokus tetap di dalam dialog
+        const items = [...dialog.querySelectorAll("button:not([hidden]), summary, [tabindex]:not([tabindex='-1'])")].filter((el) => el.offsetParent !== null);
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    wrap.addEventListener("click", (e) => {
+      if (e.target === wrap) close();
+    });
+    wrap.querySelector("[data-vizx-close]").addEventListener("click", () => close());
+    wrap.querySelector("[data-vizx-close]").focus({ preventScroll: true });
+    vizExpandState = { close, rerender: build };
+  }
+
   // Isi lengkap satu bagian makro (dipakai halaman topik dan dashboard ringkasan)
   function makroTopicBodyHtml(topic, highlightQuery) {
     const topicColor = topic.color || "#005A9C";
@@ -3698,9 +3827,12 @@
                       (ch) => `
                     <figure class="viz-card span-${ch.span || 1} viz-form-${window.PSTViz.form(ch)}" style="--h:${vizDefaultHeight(ch)}px;">
                       <figcaption class="viz-head">
-                        <h3 class="viz-title">${escapeHtml(ch.title)}</h3>
+                        <h3 class="viz-title" title="${escapeHtml(ch.title)}">${escapeHtml(ch.title)}</h3>
                         ${ch.unit ? `<span class="viz-unit">${escapeHtml(ch.unit)}</span>` : ""}
                         ${ch.zoom ? `<button type="button" class="viz-zoom-reset" data-zoom-reset="${ch.id}" hidden>Reset zoom</button>` : ""}
+                        <button type="button" class="viz-x" data-expand-chart="${ch.id}" title="Perbesar" aria-label="Perbesar grafik ${escapeHtml(ch.title)}">
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        </button>
                         <button type="button" class="viz-dl" data-download-chart="${ch.id}" title="Unduh data angka (Excel)" aria-label="Unduh data angka grafik ${escapeHtml(ch.title)} sebagai Excel">
                           <span class="ico-stack" aria-hidden="true"><span class="ico ico-a"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span class="ico ico-b"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span></span>
                         </button>
