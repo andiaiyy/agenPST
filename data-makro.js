@@ -349,6 +349,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-01-005",
+          "better": "down",
           "group": "Tabel 1.2 · Demografi penduduk, 2020–2026",
           "title": "Rasio ketergantungan",
           "unit": "%",
@@ -414,6 +415,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-01-007",
+          "sort": false,
           "group": "Tabel 1.1 · Penduduk menurut kelompok umur & jenis kelamin, 2020–2026",
           "title": "Total per kelompok umur 2026 (L + P)",
           "unit": "ribu jiwa",
@@ -595,6 +597,7 @@ window.PST_MAKRO_DATA = {
       "charts": [
         {
           "id": "ch-02-001",
+          "better": "down",
           "group": "Tabel 2.1 · Garis kemiskinan, jumlah & persentase penduduk miskin",
           "title": "Persentase penduduk miskin (P0)",
           "unit": "%",
@@ -613,6 +616,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-02-002",
+          "better": "down",
           "group": "Tabel 2.1 · Garis kemiskinan, jumlah & persentase penduduk miskin",
           "title": "Jumlah penduduk miskin",
           "unit": "ribu jiwa",
@@ -647,6 +651,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-02-004",
+          "better": "down",
           "group": "Tabel 2.2 & Gambar 2.1 · Kedalaman, keparahan & Gini Ratio",
           "title": "Indeks kedalaman kemiskinan (P1)",
           "decimals": 2,
@@ -663,6 +668,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-02-005",
+          "better": "down",
           "group": "Tabel 2.2 & Gambar 2.1 · Kedalaman, keparahan & Gini Ratio",
           "title": "Indeks keparahan kemiskinan (P2)",
           "decimals": 2,
@@ -679,6 +685,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-02-006",
+          "better": "down",
           "group": "Tabel 2.2 & Gambar 2.1 · Kedalaman, keparahan & Gini Ratio",
           "title": "Gini Ratio",
           "decimals": 3,
@@ -725,11 +732,12 @@ window.PST_MAKRO_DATA = {
       "charts": [
         {
           "id": "ch-03-001",
+          "better": "down",
           "group": "Tabel 3.2 · TPT & TPAK menurut jenis kelamin",
           "title": "Tingkat pengangguran terbuka (TPT)",
           "unit": "%",
           "decimals": 2,
-          "kind": "bar",
+          "kind": "line",
           "span": 2,
           "spark": true,
           "labels": ["2020", "2021", "2022", "2023", "2024", "2025", "2026"],
@@ -754,11 +762,12 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-03-002",
+          "better": "up",
           "group": "Tabel 3.2 · TPT & TPAK menurut jenis kelamin",
           "title": "Tingkat partisipasi angkatan kerja (TPAK)",
           "unit": "%",
           "decimals": 2,
-          "kind": "bar",
+          "kind": "line",
           "span": 2,
           "labels": ["2020", "2021", "2022", "2023", "2024", "2025", "2026"],
           "datasets": [
@@ -805,6 +814,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-03-004",
+          "better": "up",
           "group": "Tabel 3.1 · Penduduk 15+ menurut kegiatan seminggu lalu (L + P)",
           "title": "Bekerja",
           "unit": "orang",
@@ -829,6 +839,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-03-005",
+          "better": "down",
           "group": "Tabel 3.1 · Penduduk 15+ menurut kegiatan seminggu lalu (L + P)",
           "title": "Pengangguran",
           "unit": "orang",
@@ -1374,6 +1385,7 @@ window.PST_MAKRO_DATA = {
       "charts": [
         {
           "id": "ch-04-001",
+          "better": "up",
           "group": "Gambar 4.1 · Indeks Pembangunan Manusia",
           "title": "IPM Kabupaten Bone",
           "decimals": 2,
@@ -1391,6 +1403,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-04-002",
+          "better": "up",
           "group": "Gambar 4.1 · Indeks Pembangunan Manusia",
           "title": "Pertumbuhan IPM",
           "unit": "%",
@@ -1408,6 +1421,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-04-003",
+          "better": "up",
           "group": "Tabel 4.1 · Komponen penyusun IPM",
           "title": "Umur harapan hidup (UHH)",
           "unit": "tahun",
@@ -1425,6 +1439,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-04-004",
+          "better": "up",
           "group": "Tabel 4.1 · Komponen penyusun IPM",
           "title": "Harapan lama sekolah (HLS)",
           "unit": "tahun",
@@ -1442,6 +1457,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-04-005",
+          "better": "up",
           "group": "Tabel 4.1 · Komponen penyusun IPM",
           "title": "Rata-rata lama sekolah (RLS)",
           "unit": "tahun",
@@ -1459,6 +1475,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-04-006",
+          "better": "up",
           "group": "Tabel 4.1 · Komponen penyusun IPM",
           "title": "Pengeluaran per kapita (PPP)",
           "unit": "ribu Rp",
@@ -1476,6 +1493,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-04-007",
+          "better": "up",
           "group": "Tabel 4.2 · IPG, IKG & IDG, 2020–2025",
           "title": "Indeks Pembangunan Gender (IPG)",
           "decimals": 2,
@@ -1492,6 +1510,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-04-008",
+          "better": "down",
           "group": "Tabel 4.2 · IPG, IKG & IDG, 2020–2025",
           "title": "Indeks Ketimpangan Gender (IKG)",
           "decimals": 3,
@@ -1508,6 +1527,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-04-009",
+          "better": "up",
           "group": "Tabel 4.2 · IPG, IKG & IDG, 2020–2025",
           "title": "Indeks Pemberdayaan Gender (IDG)",
           "decimals": 2,
@@ -1555,6 +1575,7 @@ window.PST_MAKRO_DATA = {
       "charts": [
         {
           "id": "ch-05-001",
+          "better": "up",
           "group": "Gambar 5.1 & Tabel 5.1 · Laju pertumbuhan & PDRB tahunan",
           "title": "Laju pertumbuhan ekonomi",
           "unit": "%",
@@ -1574,6 +1595,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-05-002",
+          "better": "up",
           "group": "Gambar 5.1 & Tabel 5.1 · Laju pertumbuhan & PDRB tahunan",
           "title": "PDRB ADHB vs ADHK 2010",
           "unit": "miliar Rp",
@@ -1597,6 +1619,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-05-003",
+          "better": "up",
           "group": "Gambar 5.1 & Tabel 5.1 · Laju pertumbuhan & PDRB tahunan",
           "title": "PDRB per kapita",
           "unit": "ribu Rp",
@@ -1656,6 +1679,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-05-006",
+          "better": "up",
           "group": "Tabel 5.2–5.3 · PDRB menurut lapangan usaha",
           "title": "Pertanian, Kehutanan & Perikanan",
           "unit": "miliar Rp",
@@ -1679,6 +1703,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-05-007",
+          "better": "up",
           "group": "Tabel 5.2–5.3 · PDRB menurut lapangan usaha",
           "title": "Perdagangan Besar & Eceran; Reparasi",
           "unit": "miliar Rp",
@@ -1702,6 +1727,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-05-008",
+          "better": "up",
           "group": "Tabel 5.2–5.3 · PDRB menurut lapangan usaha",
           "title": "Konstruksi",
           "unit": "miliar Rp",
@@ -1725,6 +1751,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-05-009",
+          "better": "up",
           "group": "Tabel 5.2–5.3 · PDRB menurut lapangan usaha",
           "title": "Industri Pengolahan",
           "unit": "miliar Rp",
@@ -1943,6 +1970,7 @@ window.PST_MAKRO_DATA = {
       "charts": [
         {
           "id": "ch-06-001",
+          "better": "up",
           "group": "PDRB triwulanan menurut lapangan usaha (miliar Rp)",
           "title": "PDRB ADHB per triwulan, 2022–2025",
           "unit": "miliar Rp",
@@ -1975,6 +2003,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-002",
+          "better": "up",
           "group": "PDRB triwulanan menurut lapangan usaha (miliar Rp)",
           "title": "PDRB ADHB tahunan",
           "unit": "miliar Rp",
@@ -2006,6 +2035,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-003",
+          "better": "up",
           "group": "PDRB triwulanan menurut lapangan usaha (miliar Rp)",
           "title": "PDRB ADHK per triwulan, 2022–2025",
           "unit": "miliar Rp",
@@ -2037,6 +2067,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-004",
+          "better": "up",
           "group": "PDRB triwulanan menurut lapangan usaha (miliar Rp)",
           "title": "PDRB ADHK tahunan",
           "unit": "miliar Rp",
@@ -2068,6 +2099,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-005",
+          "headline": false,
           "group": "PDRB triwulanan menurut lapangan usaha (miliar Rp)",
           "title": "Distribusi ADHB per triwulan",
           "unit": "%",
@@ -2097,6 +2129,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-006",
+          "headline": false,
           "group": "PDRB triwulanan menurut lapangan usaha (miliar Rp)",
           "title": "Distribusi ADHB tahunan",
           "unit": "%",
@@ -2126,6 +2159,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-007",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "PDRB q-to-q",
           "unit": "%",
@@ -2144,6 +2178,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-008",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "Primer q-to-q",
           "unit": "%",
@@ -2162,6 +2197,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-009",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "Sekunder q-to-q",
           "unit": "%",
@@ -2180,6 +2216,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-010",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "Tersier q-to-q",
           "unit": "%",
@@ -2198,6 +2235,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-011",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "PDRB y-on-y",
           "unit": "%",
@@ -2217,6 +2255,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-012",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "Primer y-on-y",
           "unit": "%",
@@ -2236,6 +2275,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-013",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "Sekunder y-on-y",
           "unit": "%",
@@ -2255,6 +2295,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-014",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "Tersier y-on-y",
           "unit": "%",
@@ -2274,6 +2315,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-015",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "PDRB c-to-c",
           "unit": "%",
@@ -2292,6 +2334,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-016",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "Primer c-to-c",
           "unit": "%",
@@ -2310,6 +2353,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-017",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "Sekunder c-to-c",
           "unit": "%",
@@ -2328,6 +2372,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-018",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
           "title": "Tersier c-to-c",
           "unit": "%",
@@ -2491,6 +2536,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-023",
+          "headline": false,
           "group": "PDRB triwulanan menurut pengeluaran (miliar Rp)",
           "title": "Distribusi pengeluaran ADHB per triwulan",
           "unit": "%",
@@ -2523,6 +2569,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-024",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "Konsumsi RT q-to-q",
           "unit": "%",
@@ -2541,6 +2588,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-025",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "Konsumsi pemerintah q-to-q",
           "unit": "%",
@@ -2559,6 +2607,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-026",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "PMTB q-to-q",
           "unit": "%",
@@ -2577,6 +2626,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-027",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "PDRB q-to-q",
           "unit": "%",
@@ -2595,6 +2645,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-028",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "Konsumsi RT y-on-y",
           "unit": "%",
@@ -2614,6 +2665,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-029",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "Konsumsi pemerintah y-on-y",
           "unit": "%",
@@ -2633,6 +2685,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-030",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "PMTB y-on-y",
           "unit": "%",
@@ -2652,6 +2705,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-031",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "PDRB y-on-y",
           "unit": "%",
@@ -2671,6 +2725,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-032",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "Konsumsi RT c-to-c",
           "unit": "%",
@@ -2689,6 +2744,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-033",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "Konsumsi pemerintah c-to-c",
           "unit": "%",
@@ -2707,6 +2763,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-034",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "PMTB c-to-c",
           "unit": "%",
@@ -2725,6 +2782,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-06-035",
+          "better": "up",
           "group": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
           "title": "PDRB c-to-c",
           "unit": "%",
@@ -2773,6 +2831,7 @@ window.PST_MAKRO_DATA = {
       "charts": [
         {
           "id": "ch-07-001",
+          "better": "up",
           "group": "17 kategori lapangan usaha, TW I–III 2026",
           "title": "Total PDRB ADHB",
           "unit": "miliar Rp",
@@ -2791,6 +2850,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-07-002",
+          "better": "up",
           "group": "17 kategori lapangan usaha, TW I–III 2026",
           "title": "Total PDRB ADHK 2010=100",
           "unit": "miliar Rp",
@@ -2808,6 +2868,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-07-003",
+          "better": "up",
           "group": "17 kategori lapangan usaha, TW I–III 2026",
           "title": "Total pengeluaran ADHB vs ADHK",
           "unit": "miliar Rp",
@@ -3339,6 +3400,7 @@ window.PST_MAKRO_DATA = {
       "charts": [
         {
           "id": "ch-08-001",
+          "better": "down",
           "group": "Gambar 6.1 & Tabel 6.1–6.4 · Inflasi & IHK",
           "title": "Inflasi y-on-y bulanan, Jan 2020–Okt 2026",
           "unit": "%",
@@ -3379,6 +3441,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-08-002",
+          "better": "down",
           "group": "Gambar 6.1 & Tabel 6.1–6.4 · Inflasi & IHK",
           "title": "Inflasi tahunan (Desember)",
           "unit": "%",
@@ -3460,6 +3523,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-08-004",
+          "better": "down",
           "group": "Gambar 6.1 & Tabel 6.1–6.4 · Inflasi & IHK",
           "title": "Inflasi y-to-d 2024–2026",
           "unit": "%",
@@ -3507,6 +3571,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-08-005",
+          "better": "down",
           "group": "Gambar 6.1 & Tabel 6.1–6.4 · Inflasi & IHK",
           "title": "Inflasi m-to-m 2026",
           "unit": "%",
@@ -3544,6 +3609,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-08-006",
+          "headline": false,
           "group": "Tabel 6.2 · Inflasi bulanan (m-to-m), 2020–2026",
           "title": "m-to-m 2020",
           "unit": "%",
@@ -3583,6 +3649,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-08-007",
+          "headline": false,
           "group": "Tabel 6.2 · Inflasi bulanan (m-to-m), 2020–2026",
           "title": "m-to-m 2021",
           "unit": "%",
@@ -3622,6 +3689,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-08-008",
+          "headline": false,
           "group": "Tabel 6.2 · Inflasi bulanan (m-to-m), 2020–2026",
           "title": "m-to-m 2022",
           "unit": "%",
@@ -3661,6 +3729,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-08-009",
+          "headline": false,
           "group": "Tabel 6.2 · Inflasi bulanan (m-to-m), 2020–2026",
           "title": "m-to-m 2023",
           "unit": "%",
@@ -3700,6 +3769,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-08-010",
+          "headline": false,
           "group": "Tabel 6.2 · Inflasi bulanan (m-to-m), 2020–2026",
           "title": "m-to-m 2024",
           "unit": "%",
@@ -3739,6 +3809,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-08-011",
+          "headline": false,
           "group": "Tabel 6.2 · Inflasi bulanan (m-to-m), 2020–2026",
           "title": "m-to-m 2025",
           "unit": "%",
@@ -3797,6 +3868,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-08-013",
+          "better": "down",
           "group": "Tabel 6.5 · Inflasi y-to-d menurut kelompok pengeluaran, 2026",
           "title": "y-to-d bulanan · kelompok penggerak",
           "unit": "%",
@@ -3925,6 +3997,7 @@ window.PST_MAKRO_DATA = {
       "charts": [
         {
           "id": "ch-09-001",
+          "better": "up",
           "group": "Tabel 7.2 · Kunjungan wisatawan",
           "title": "Jumlah kunjungan wisatawan",
           "unit": "orang",
@@ -3956,6 +4029,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-09-002",
+          "better": "up",
           "group": "Tabel 7.2 · Kunjungan wisatawan",
           "title": "Wisatawan mancanegara",
           "unit": "orang",
@@ -3973,11 +4047,12 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-09-003",
+          "better": "up",
           "group": "Gambar 7.1 & Tabel 7.1 · Hotel & lama menginap",
           "title": "Tingkat penghunian kamar (TPK)",
           "unit": "%",
           "decimals": 2,
-          "kind": "bar",
+          "kind": "line",
           "span": 2,
           "labels": ["2021", "2022", "2023", "2024", "2025"],
           "datasets": [
@@ -4054,6 +4129,7 @@ window.PST_MAKRO_DATA = {
       "charts": [
         {
           "id": "ch-10-001",
+          "better": "up",
           "group": "Luas lahan baku sawah, luas panen & produksi",
           "title": "Produksi padi",
           "unit": "ton GKG",
@@ -4072,6 +4148,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-10-002",
+          "better": "up",
           "group": "Luas lahan baku sawah, luas panen & produksi",
           "title": "Produksi beras",
           "unit": "ton",
@@ -4089,6 +4166,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-10-003",
+          "better": "up",
           "group": "Luas lahan baku sawah, luas panen & produksi",
           "title": "Luas panen padi",
           "unit": "hektare",
@@ -4106,11 +4184,12 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-10-004",
+          "better": "up",
           "group": "Luas lahan baku sawah, luas panen & produksi",
           "title": "Luas lahan baku sawah",
           "unit": "hektare",
           "decimals": 0,
-          "kind": "hbar",
+          "kind": "tile",
           "span": 2,
           "labels": ["2019", "2024"],
           "datasets": [
