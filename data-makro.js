@@ -14,7 +14,7 @@ window.PST_MAKRO_DATA = {
     "judul": "Cheat Sheet Indikator Makro Sosial Ekonomi",
     "wilayah": "Kabupaten Bone",
     "tahun": "2026",
-    "subjudul": "Pemetaan Angka Utama, Grafik Tren, Sumber Sensus/Survei & Catatan Teknis Agen PST",
+    "subjudul": "Informasi Sumber",
     "isiDokumen": "Grafik dari semua tabel di spreadsheet Indikator Makro Sosial Ekonomi Kabupaten Bone 2026: kependudukan, kemiskinan, ketenagakerjaan, pembangunan manusia, pertumbuhan ekonomi, PDRB triwulanan, inflasi, pariwisata, dan produksi padi. Disusun dalam 10 bagian.",
     "catatanBaca": ["Format angka Indonesia: koma untuk desimal, titik untuk ribuan.", "Angka di grafik diambil langsung dari spreadsheet, tidak dibulatkan ulang.", "Sel kosong (…) atau bertanda - tidak digambar.", "Tanda * menandai angka sementara sesuai keterangan tiap tabel."]
   },
