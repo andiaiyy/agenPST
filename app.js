@@ -3384,7 +3384,6 @@
     dom.readerContainer.innerHTML = `
       <section class="dash">
         <header class="dash-head">
-          <p class="dash-kicker">BPS Kabupaten Bone · Cheat Sheet Agen PST</p>
           <h1 class="dash-h1">${escapeHtml(MAKRO.meta.judul)} 2026</h1>
           <p class="dash-lede">${escapeHtml(MAKRO.meta.subjudul)}</p>
         </header>

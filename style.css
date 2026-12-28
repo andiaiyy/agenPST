@@ -3794,12 +3794,6 @@ body.is-dashboard .reader-container {
   margin-bottom: 6px;
 }
 
-.dash-kicker {
-  margin: 0 0 4px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
 .dash-h1 {
   margin: 0;
   font-size: clamp(1.6rem, 2.6vw, 2.2rem);
