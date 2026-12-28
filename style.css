@@ -6088,12 +6088,46 @@ body.medit-open { overflow: hidden; }
 .viz-rank-bar.is-prev { height: 3px; margin-top: 3px; background: transparent; }
 .viz-rank-bar.is-prev > span { background: color-mix(in srgb, var(--text-muted) 45%, transparent); }
 
+/* Daftar peringkat dengan tren: batang tahun terakhir + sparkline + perubahan per baris */
+.viz-trend { container-type: inline-size; }
+.viz-rank-legend.is-trend { flex-wrap: wrap; row-gap: 4px; }
+.viz-rank-legend .is-spark::before { width: 12px; height: 2px; border-radius: 1px; vertical-align: 3px; background: color-mix(in srgb, var(--text-primary) 55%, transparent); }
+.viz-rank-legend .is-delta::before { display: none; }
+.viz-rank.is-trend { gap: 10px; }
+.viz-rank.is-trend .viz-rank-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 62px;
+  grid-template-areas: "name name val" "bar spark delta";
+  column-gap: 10px;
+  row-gap: 2px;
+  align-items: center;
+  font-size: 0.74rem;
+  line-height: 1.3;
+}
+.viz-rank.is-trend .viz-rank-name { grid-area: name; }
+.viz-rank.is-trend .viz-rank-val { grid-area: val; text-align: right; }
+.viz-rank.is-trend .viz-rank-bar { grid-area: bar; }
+.viz-rank.is-trend .viz-spark { grid-area: spark; display: block; overflow: visible; }
+.viz-spark path { fill: none; stroke: color-mix(in srgb, var(--text-primary) 55%, transparent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.viz-spark circle { fill: var(--viz-accent); }
+.viz-rank-delta { grid-area: delta; justify-self: end; padding: 1px 6px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-muted); background: color-mix(in srgb, var(--text-muted) 10%, transparent); }
+.viz-rank-delta.is-good { color: var(--viz-good); background: var(--viz-good-soft); }
+.viz-rank-delta.is-bad { color: var(--viz-bad); background: var(--viz-bad-soft); }
+@container (min-width: 620px) {
+  .viz-rank.is-trend { gap: 7px; }
+  .viz-rank.is-trend .viz-rank-row {
+    grid-template-columns: minmax(170px, 30%) minmax(0, 1fr) 64px 72px 62px;
+    grid-template-areas: "name bar val spark delta";
+  }
+}
+.vizx-body .viz-rank.is-trend .viz-rank-row { font-size: 0.84rem; }
+
 .viz-tile { padding: 6px 0 4px; }
 .viz-tile .viz-hl { margin-top: 10px; }
 .viz-tile-prev { margin: 6px 0 0; font-size: 0.74rem; color: var(--text-muted); }
 
 @media print {
-  .viz-rank-bar > span, .viz-rank-legend .is-cur::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .viz-rank-bar > span, .viz-rank-legend .is-cur::before, .viz-spark, .viz-rank-delta { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 /* =========================================================================

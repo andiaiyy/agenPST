@@ -144,7 +144,36 @@
     return `${ARROWS[h.dir]} ${num}${suffix}`;
   }
 
-  const api = { form, mainIndex, headline, average, order, deltaText };
+  // Satu baris daftar peringkat sebagai deret waktu (periode = dataset), untuk sparkline + perubahan
+  function rowSeries(spec, j) {
+    const ds = spec.datasets || [];
+    return {
+      kind: "bar",
+      unit: spec.unit,
+      decimals: spec.decimals,
+      better: spec.better,
+      labels: ds.map((d) => d.label),
+      datasets: [{ label: (spec.labels || [])[j], data: ds.map((d) => d.data[j]) }],
+    };
+  }
+
+  // Titik sparkline [x, y] dengan skala sendiri per baris; nilai kosong tetap null
+  function sparkPoints(values, width, height, pad) {
+    const nums = (values || []).filter((v) => typeof v === "number");
+    if (nums.length < 2) return [];
+    const min = Math.min(...nums);
+    const max = Math.max(...nums);
+    const n = values.length;
+    const round = (v) => Math.round(v * 100) / 100;
+    return values.map((v, i) => {
+      if (typeof v !== "number") return null;
+      const x = pad + (n > 1 ? (i * (width - 2 * pad)) / (n - 1) : 0);
+      const y = max === min ? height / 2 : pad + ((max - v) / (max - min)) * (height - 2 * pad);
+      return [round(x), round(y)];
+    });
+  }
+
+  const api = { form, mainIndex, headline, average, order, deltaText, rowSeries, sparkPoints };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.PSTViz = api;
 })(typeof window !== "undefined" ? window : null);

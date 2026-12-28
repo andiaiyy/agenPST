@@ -167,3 +167,39 @@ test("headline: quarterly growth rates (signed) still compare with the previous 
   const h = V.headline({ kind: "bar", signed: true, unit: "%", better: "up", labels, datasets: [series("q", [1, 2, 3, -1, 2])] });
   assert.equal(h.prevLabel, "IV·24");
 });
+
+const sectorSpec = () => ({
+  kind: "hbar",
+  trend: true,
+  headline: false,
+  unit: "miliar Rp",
+  decimals: 2,
+  better: "up",
+  labels: ["Pertanian", "Industri"],
+  datasets: [series("2023", [10, 3]), series("2024", [12, 4]), series("2025", [15, 5])],
+});
+test("rowSeries: one ranked row becomes a series over the periods", () => {
+  const r = V.rowSeries(sectorSpec(), 1);
+  assert.deepEqual(r.labels, ["2023", "2024", "2025"]);
+  assert.equal(r.datasets.length, 1);
+  assert.equal(r.datasets[0].label, "Industri");
+  assert.deepEqual(r.datasets[0].data, [3, 4, 5]);
+});
+test("rowSeries: the row gets its own change from the headline rules", () => {
+  const r = V.rowSeries(sectorSpec(), 1);
+  const h = V.headline(r);
+  assert.equal(h.value, 5);
+  assert.equal(h.prevLabel, "2024");
+  assert.equal(h.tone, "good");
+  assert.equal(V.deltaText(h, r), "↑ 25,0%");
+});
+test("sparkPoints: spreads values across the width, highest value at the top", () => {
+  assert.deepEqual(V.sparkPoints([1, 3, 2], 100, 20, 2), [[2, 18], [50, 2], [98, 10]]);
+});
+test("sparkPoints: a flat row sits in the middle", () => {
+  assert.deepEqual(V.sparkPoints([5, 5], 10, 20, 0), [[0, 10], [10, 10]]);
+});
+test("sparkPoints: missing values stay null, fewer than two numbers gives no line", () => {
+  assert.deepEqual(V.sparkPoints([1, null, 3], 100, 20, 0), [[0, 20], null, [100, 0]]);
+  assert.deepEqual(V.sparkPoints([null, 4], 100, 20, 0), []);
+});

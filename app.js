@@ -3619,10 +3619,61 @@
       </div>`;
   }
 
+  // Garis tren kecil satu baris (skala sendiri), titik di periode terakhir
+  function vizSparkSvg(values) {
+    const W = 72;
+    const H = 22;
+    const pts = window.PSTViz.sparkPoints(values, W, H, 3);
+    if (!pts.length) return "";
+    let d = "";
+    let pen = false;
+    pts.forEach((p) => {
+      if (!p) {
+        pen = false;
+        return;
+      }
+      d += `${pen ? "L" : "M"}${p[0]} ${p[1]}`;
+      pen = true;
+    });
+    const end = pts.filter(Boolean).pop();
+    return `<svg class="viz-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" focusable="false"><path d="${d}"></path><circle cx="${end[0]}" cy="${end[1]}" r="2.4"></circle></svg>`;
+  }
+
+  // Daftar peringkat dengan tren: batang periode terakhir + sparkline semua periode + perubahan
+  function vizRankedTrendHtml(spec) {
+    const ds = spec.datasets;
+    const last = ds.length - 1;
+    const isNum = (v) => typeof v === "number";
+    const max = Math.max(0, ...ds[last].data.filter(isNum)) || 1;
+    const rowDec = typeof spec.labelDecimals === "number" ? spec.labelDecimals : spec.decimals;
+    const sfx = vizUnitSuffix(spec);
+    const fmt = (v, dec) => (isNum(v) ? `${formatNumberId(v, dec)}${sfx}` : "–");
+    const pct = (v) => (isNum(v) && v > 0 ? Math.max(0.6, (v / max) * 100) : 0);
+    const legend = `<p class="viz-rank-legend is-trend"><span class="is-cur">${escapeHtml(ds[last].label)}</span><span class="is-spark">Tren ${escapeHtml(ds[0].label)}–${escapeHtml(ds[last].label)}</span><span class="is-delta">Perubahan vs ${escapeHtml(ds[last - 1].label)}</span></p>`;
+    const rows = window.PSTViz.order(spec, last)
+      .map((j) => {
+        const row = window.PSTViz.rowSeries(spec, j);
+        const h = window.PSTViz.headline(row);
+        const delta = h ? window.PSTViz.deltaText(h, row) : "";
+        const all = ds.map((d) => `${d.label}: ${fmt(d.data[j], spec.decimals)}`).join(" · ");
+        return `
+          <li class="viz-rank-row" title="${escapeHtml(all)}">
+            <span class="viz-rank-name">${escapeHtml(spec.labels[j])}</span>
+            <span class="viz-rank-val">${fmt(ds[last].data[j], rowDec)}</span>
+            <div class="viz-rank-bar"><span style="width:${pct(ds[last].data[j]).toFixed(2)}%"></span></div>
+            ${vizSparkSvg(row.datasets[0].data)}
+            <span class="viz-rank-delta is-${h ? h.tone : "neutral"}">${delta || "–"}</span>
+          </li>`;
+      })
+      .join("");
+    return `<div class="viz-trend">${legend}<ol class="viz-rank is-trend" aria-label="${escapeHtml(spec.title)}">${rows}</ol></div>`;
+  }
+
   // Daftar peringkat: nama + angka di atas batang tipis; periode sebelumnya batang abu-abu
   function vizRankedHtml(spec) {
     const ds = spec.datasets || [];
     if (!ds.length) return "";
+    if (spec.trend && ds.length >= 3) return vizRankedTrendHtml(spec);
     const last = ds.length - 1;
     const prev = ds.length > 1 ? last - 1 : -1;
     const isNum = (v) => typeof v === "number";
