@@ -19,13 +19,10 @@
   const STORAGE_KEYS = {
     THEME: "pst_bone_theme",
     CHECKLIST: "pst_bone_checklist_59",
-    GEMINI_KEY: "pst_bone_gemini_api_key",
     ACTIVE_MODE: "pst_bone_active_mode",
   };
-
-  const GEMINI_MODEL = "gemini-2.5-flash";
-  const GEMINI_SYSTEM_PROMPT =
-    "Jawab hanya berdasarkan konteks SOP & FAQ PST dan Cheat Sheet Indikator Makro BPS Kabupaten Bone yang diberikan. Selalu cantumkan rujukan nomor SOP/FAQ atau Bagian Indikator Makro. Pertahankan format angka Indonesia (koma desimal, titik ribuan) dan tanda bintang/status data. Jika tidak ada di dokumen, katakan tidak tercantum di buku pedoman.";
+  // Panel Tanya SOP & FAQ (dengan Gemini API Key) sudah dihapus; key lama dibersihkan dari browser
+  const OLD_GEMINI_KEY = "pst_bone_gemini_api_key";
 
   const STOPWORDS_ID = new Set([
     "apa", "apakah", "bagaimana", "gimana", "kapan", "dimana", "di", "ke", "dari",
@@ -250,11 +247,7 @@
     categoryFilter: "all", // 'all' | 'SOP' | 'FAQ' | 'Lampiran'
     sidebarDesktopCollapsed: false,
     mobileSidebarOpen: false,
-    chatOpen: false,
-    chatLoading: false,
-    settingsOpen: false,
     checklist: loadChecklistState(),
-    apiKey: loadApiKey(),
   };
 
   // =========================================================================
@@ -289,24 +282,6 @@
     themeToggleBtn: document.getElementById("themeToggleBtn"),
     themeIconSun: document.getElementById("themeIconSun"),
     themeIconMoon: document.getElementById("themeIconMoon"),
-    chatFab: document.getElementById("chatFab"),
-    chatBackdrop: document.getElementById("chatBackdrop"),
-    chatDrawer: document.getElementById("chatDrawer"),
-    chatCloseBtn: document.getElementById("chatCloseBtn"),
-    chatClearBtn: document.getElementById("chatClearBtn"),
-    chatSettingsBtn: document.getElementById("chatSettingsBtn"),
-    chatSettingsPanel: document.getElementById("chatSettingsPanel"),
-    chatModeBadge: document.getElementById("chatModeBadge"),
-    chatModeLabel: document.getElementById("chatModeLabel"),
-    geminiApiKeyInput: document.getElementById("geminiApiKeyInput"),
-    toggleKeyVisibilityBtn: document.getElementById("toggleKeyVisibilityBtn"),
-    saveApiKeyBtn: document.getElementById("saveApiKeyBtn"),
-    removeApiKeyBtn: document.getElementById("removeApiKeyBtn"),
-    settingsFeedback: document.getElementById("settingsFeedback"),
-    chatMessages: document.getElementById("chatMessages"),
-    chatForm: document.getElementById("chatForm"),
-    chatInput: document.getElementById("chatInput"),
-    chatSendBtn: document.getElementById("chatSendBtn"),
     toast: document.getElementById("toast"),
   };
 
@@ -1879,11 +1854,6 @@
     } else {
       handleRouteChange();
     }
-
-    // Refresh welcome chips if user hasn't started chatting yet
-    if (dom.chatMessages && dom.chatMessages.querySelectorAll(".chat-msg.user").length === 0) {
-      renderWelcomeChatMessage();
-    }
   }
 
   function makroMatchesSearch(topic, query) {
@@ -3047,7 +3017,7 @@
   // Doherty: setiap tombol membalas sentuhan di frame yang sama (mengecil sedikit),
   // lalu memantul balik saat dilepas.
   const PRESS_SEL =
-    ".btn-primary, .btn-outline, .btn-danger-outline, .copy-btn, .icon-btn, .viz-dl, .landing-chip, .starter-chip, .qr-help, .mode-tab, .filter-pill, .topbar-action-btn, .landing-go, .chat-send-btn, .chat-fab, .medit-x, .dash-kpi, .quick-tool-card, .sopnav-sum, .sopnav-link, .sopnav-pill, .sopnav-check, .crumb-btn, .qr-sum, .landing-row, .landing-more, .pager-btn";
+    ".btn-primary, .btn-outline, .btn-danger-outline, .copy-btn, .icon-btn, .viz-dl, .landing-chip, .qr-help, .mode-tab, .filter-pill, .topbar-action-btn, .landing-go, .medit-x, .dash-kpi, .quick-tool-card, .sopnav-sum, .sopnav-link, .sopnav-pill, .sopnav-check, .crumb-btn, .qr-sum, .landing-row, .landing-more, .pager-btn";
 
   function bindPressFeedback() {
     let pressed = null;
@@ -4650,31 +4620,25 @@
       }
       const matches = searchHandbook(query, 7);
       items = matches.map((m) => ({ kind: "topic", topic: m.topic, excerpt: m.excerpt }));
-      items.push({ kind: "ask", query });
+      const extra = matches.length - LANDING_VISIBLE;
 
-      results.innerHTML = items
-        .map((item, i) => {
-          if (item.kind === "ask") {
-            const extra = matches.length - LANDING_VISIBLE;
-            return `${extra > 0 ? `<button type="button" class="landing-more" data-landing-more>+ ${extra} hasil lain</button>` : ""}
-              <a class="landing-row landing-row-ask" id="landing-row-${i}" role="option" data-landing-row="${i}" href="#">
-                <span class="landing-row-label">Tidak ketemu?</span>
-                <span class="landing-row-title">Tanya asisten: “${escapeHtml(item.query)}”</span>
-              </a>`;
-          }
-          const excerpt = (item.excerpt || "").replace(/\*\*/g, "");
-          return `
+      results.innerHTML =
+        items
+          .map((item, i) => {
+            const excerpt = (item.excerpt || "").replace(/\*\*/g, "");
+            return `
             <a class="landing-row" id="landing-row-${i}" role="option" data-landing-row="${i}" href="#${item.topic.id}"${i >= LANDING_VISIBLE ? " hidden" : ""}>
               <span class="landing-row-label">${escapeHtml(landingResultLabel(item.topic))}</span>
               <span class="landing-row-title">${applySafeHighlight(escapeHtml(item.topic.judul), query)}</span>
               ${excerpt ? `<span class="landing-row-excerpt">${applySafeHighlight(escapeHtml(excerpt), query)}</span>` : ""}
             </a>`;
-        })
-        .join("");
+          })
+          .join("") +
+        (extra > 0 ? `<button type="button" class="landing-more" data-landing-more>+ ${extra} hasil lain</button>` : "");
       if (matches.length === 0) {
         results.insertAdjacentHTML(
           "afterbegin",
-          `<p class="landing-empty">Belum ada yang cocok dengan “${escapeHtml(query)}”. Coba kata lain, atau tanya asisten.</p>`
+          `<p class="landing-empty">Belum ada yang cocok dengan “${escapeHtml(query)}”. Coba kata lain yang lebih singkat.</p>`
         );
       }
       const wasHidden = results.classList.contains("hidden");
@@ -4688,11 +4652,6 @@
     const open = (idx) => {
       const item = items[idx];
       if (!item) return;
-      if (item.kind === "ask") {
-        setChatOpen(true);
-        handleChatSubmit(item.query);
-        return;
-      }
       state.activeHighlightQuery = input.value.trim();
       window.location.hash = `#${item.topic.id}`;
     };
@@ -4804,7 +4763,6 @@
 
   function handleRouteChange() {
     const resolved = resolveHash(window.location.hash);
-    const prevMode = state.activeMode;
 
     stopLandingArt();
     document.body.classList.toggle("is-landing", resolved.type === "cari");
@@ -4851,15 +4809,6 @@
     triggerFadeIn();
     window.scrollTo(0, 0);
     updateReadingProgress();
-
-    // Update starter chat chips if mode changed and no user messages yet
-    if (
-      prevMode !== state.activeMode &&
-      dom.chatMessages &&
-      dom.chatMessages.querySelectorAll(".chat-msg.user").length === 0
-    ) {
-      renderWelcomeChatMessage();
-    }
 
     // Scroll active sidebar link into view gently
     if (resolved.type === "topic") {
@@ -5039,349 +4988,6 @@
   }
 
   // =========================================================================
-  // Gemini API Settings & Mode Management
-  // =========================================================================
-  function loadApiKey() {
-    try {
-      return (localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || "").trim();
-    } catch (_) {
-      return "";
-    }
-  }
-
-  function updateChatModeUI() {
-    const hasKey = Boolean(state.apiKey);
-    if (hasKey) {
-      dom.chatModeBadge.className = "mode-badge mode-llm";
-      dom.chatModeLabel.textContent = "Mode AI · Gemini 2.5 Flash";
-      dom.geminiApiKeyInput.value = state.apiKey;
-    } else {
-      dom.chatModeBadge.className = "mode-badge mode-offline";
-      dom.chatModeLabel.textContent = "Mode Offline · Pencarian Cerdas";
-      dom.geminiApiKeyInput.value = "";
-    }
-  }
-
-  function showSettingsFeedback(msg) {
-    dom.settingsFeedback.textContent = msg;
-    dom.settingsFeedback.classList.remove("hidden");
-    setTimeout(() => {
-      dom.settingsFeedback.classList.add("hidden");
-    }, 3200);
-  }
-
-  // =========================================================================
-  // Chat Panel UI & Message Handling
-  // =========================================================================
-  function setChatOpen(open) {
-    state.chatOpen = open;
-    dom.chatDrawer.classList.toggle("open", open);
-    dom.chatDrawer.setAttribute("aria-hidden", String(!open));
-    dom.chatFab.setAttribute("aria-expanded", String(open));
-    dom.chatBackdrop.classList.toggle("hidden", !open);
-    if (open) {
-      setTimeout(() => dom.chatInput.focus(), 200);
-    }
-  }
-
-  function renderWelcomeChatMessage() {
-    const starterQuestions =
-      state.activeMode === "makro"
-        ? [
-            "Berapa angka IPM dan penduduk miskin Bone 2026?",
-            "Kenapa IHK Januari 2024 turun dari 115,77 ke 104,35?",
-            "Apa arti tanda bintang pada PDRB dan beda q-to-q, y-on-y, c-to-c?",
-            "Apa sumber data produksi padi, luas panen, dan LBS?",
-            "Data apa saja yang berstatus belum rilis atau tidak bisa rilis?",
-          ]
-        : [
-            "Berapa lama proses pembelian data mikro?",
-            "Apa syarat tarif nol rupiah?",
-            "Bagaimana alur rekomendasi Romantik?",
-            "Berapa angka IPM dan kemiskinan Kabupaten Bone 2026?",
-            "Bolehkah meminta nama dan alamat penduduk?",
-          ];
-
-    const chipsHtml = starterQuestions
-      .map(
-        (q) =>
-          `<button type="button" class="starter-chip" data-starter-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
-      )
-      .join("");
-
-    dom.chatMessages.innerHTML = `
-      <div class="chat-msg bot">
-        <div class="chat-bubble">
-          <strong>Halo, Petugas PST!</strong><br />
-          Tanyakan apa saja mengenai aturan <strong>SOP &amp; FAQ</strong> maupun <strong>Cheat Sheet Indikator Makro 2026</strong> BPS Kabupaten Bone.
-          ${
-            state.apiKey
-              ? "<br /><small>Mode aktif: <strong>Gemini 2.5 Flash</strong> (terbatas ketat pada buku pedoman &amp; cheat sheet makro).</small>"
-              : "<br /><small>Mode aktif: <strong>Offline (Pencarian Cerdas)</strong> mencakup 60 SOP/FAQ + 10 Bagian Indikator Makro. Untuk jawaban AI, masukkan Gemini API Key lewat ikon Pengaturan (⚙) di atas.</small>"
-          }
-          <div class="starter-chips">${chipsHtml}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  function appendUserMessage(text) {
-    const div = document.createElement("div");
-    div.className = "chat-msg user";
-    div.innerHTML = `<div class="chat-bubble">${escapeHtml(text).replace(/\n/g, "<br />")}</div>`;
-    dom.chatMessages.appendChild(div);
-    scrollChatBottom();
-  }
-
-  function appendLoadingMessage() {
-    const div = document.createElement("div");
-    div.className = "chat-msg bot";
-    div.innerHTML = `
-      <div class="chat-bubble">
-        <div class="typing-dots" aria-label="Sedang memproses jawaban">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
-    `;
-    dom.chatMessages.appendChild(div);
-    scrollChatBottom();
-    return div;
-  }
-
-  function renderOfflineAnswerHtml(query, results) {
-    if (!results.length) {
-      return `
-        <div>
-          Informasi untuk pertanyaan <strong>"${escapeHtml(query)}"</strong> tidak ditemukan secara spesifik di dalam buku pedoman SOP &amp; FAQ PST BPS Kabupaten Bone.
-          <br /><br />
-          <small>Saran: gunakan kata kunci singkat seperti <em>data mikro</em>, <em>tarif nol rupiah</em>, <em>Romantik</em>, <em>SKD</em>, <em>Pasal 21</em>, atau <em>jam layanan</em>.</small>
-        </div>
-      `;
-    }
-
-    const itemsHtml = results
-      .map((res) => {
-        const t = res.topic;
-        const labelPrefix = t.sourceType === "makro" ? `Makro ${t.nomor}` : `${t.jenis} ${t.nomor}`;
-        const excerptHtml = applySafeHighlight(escapeHtml(res.excerpt), query);
-        return `
-          <div class="chat-result-item">
-            <div class="chat-result-head">
-              <a href="#${t.id}" class="chat-result-link" data-chat-nav="${t.id}">
-                ${labelPrefix} &mdash; ${escapeHtml(t.judul)}
-              </a>
-            </div>
-            <p class="chat-result-excerpt">${excerptHtml}</p>
-          </div>
-        `;
-      })
-      .join("");
-
-    return `
-      <div>
-        Ditemukan <strong>${results.length} rujukan paling relevan</strong> dari pedoman SOP/FAQ &amp; Indikator Makro:
-        <div class="chat-result-list">${itemsHtml}</div>
-      </div>
-    `;
-  }
-
-  function formatAiMarkdown(rawText) {
-    let html = escapeHtml(rawText.trim());
-    html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-    html = html.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, "<em>$1</em>");
-
-    // Auto-link SOP XX / FAQ XX / Lampiran XX references
-    html = html.replace(/\b(SOP|FAQ|Lampiran)\s+0?(\d{1,2})\b/gi, (match, prefix, numStr) => {
-      const padded = numStr.padStart(2, "0");
-      const target = topicByNumber.get(padded);
-      if (!target) return match;
-      return `<a href="#${target.id}" class="ref-link" data-chat-nav="${target.id}">${target.jenis} ${target.nomor}</a>`;
-    });
-
-    // Auto-link Indikator Makro Bagian XX / Makro XX references
-    html = html.replace(
-      /\b(?:Indikator\s+Makro\s+Bagian|Makro(?:\s+Bagian)?)\s+0?(\d{1,2})\b/gi,
-      (match, numStr) => {
-        const padded = numStr.padStart(2, "0");
-        const target = makroByNumber.get(padded);
-        if (!target) return match;
-        return `<a href="#${target.id}" class="ref-link" data-chat-nav="${target.id}">Makro ${target.nomor}</a>`;
-      }
-    );
-
-    // Convert bullet lines and newlines neatly
-    const lines = html.split(/\r?\n/);
-    const out = [];
-    let inList = false;
-    lines.forEach((line) => {
-      const trimmed = line.trim();
-      if (/^[-•*]\s+/.test(trimmed)) {
-        if (!inList) {
-          out.push('<ul class="doc-ul" style="margin:6px 0 8px;">');
-          inList = true;
-        }
-        out.push(`<li>${trimmed.replace(/^[-•*]\s+/, "")}</li>`);
-      } else {
-        if (inList) {
-          out.push("</ul>");
-          inList = false;
-        }
-        if (trimmed.length > 0) {
-          out.push(`<p style="margin:0 0 8px;">${trimmed}</p>`);
-        }
-      }
-    });
-    if (inList) out.push("</ul>");
-    return out.join("");
-  }
-
-  function renderSourceChipsHtml(results) {
-    if (!results.length) return "";
-    const chips = results
-      .map((r) => {
-        const t = r.topic;
-        const label = t.sourceType === "makro" ? `Makro ${t.nomor}` : `${t.jenis} ${t.nomor}`;
-        return `<a href="#${t.id}" class="source-chip" data-chat-nav="${t.id}">${label}: ${escapeHtml(t.judul)}</a>`;
-      })
-      .join("");
-    return `<div class="chat-sources">${chips}</div>`;
-  }
-
-  async function callGeminiApi(question, contextResults) {
-    const contextText = contextResults.length
-      ? contextResults
-          .map((r) => {
-            const t = r.topic;
-            if (t.sourceType === "makro") {
-              return [
-                `=== Indikator Makro Bagian ${t.nomor}: ${t.judul} (BPS Kabupaten Bone 2026) ===`,
-                t.plainText,
-              ].join("\n");
-            }
-            return [
-              `=== ${t.jenis} ${t.nomor}: ${t.judul} (Bagian ${t.bagianNomor}: ${t.bagianJudul}) ===`,
-              t.plainText,
-            ].join("\n");
-          })
-          .join("\n\n")
-      : "(Tidak ada pokok bahasan yang cocok di buku pedoman maupun cheat sheet indikator makro.)";
-
-    const userPrompt = `Konteks Buku Pedoman SOP & FAQ PST dan Cheat Sheet Indikator Makro BPS Kabupaten Bone:\n\n${contextText}\n\nPertanyaan pengguna:\n${question}`;
-
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(
-      state.apiKey
-    )}`;
-
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: GEMINI_SYSTEM_PROMPT }],
-        },
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: userPrompt }],
-          },
-        ],
-        generationConfig: {
-          temperature: 0.2,
-          maxOutputTokens: 900,
-        },
-      }),
-    });
-
-    if (!response.ok) {
-      let errDetail = `HTTP ${response.status}`;
-      try {
-        const errJson = await response.json();
-        if (errJson && errJson.error && errJson.error.message) {
-          errDetail = errJson.error.message;
-        }
-      } catch (_) {}
-      throw new Error(errDetail);
-    }
-
-    const json = await response.json();
-    const candidateText =
-      json &&
-      json.candidates &&
-      json.candidates[0] &&
-      json.candidates[0].content &&
-      Array.isArray(json.candidates[0].content.parts)
-        ? json.candidates[0].content.parts.map((p) => p.text || "").join("\n")
-        : "";
-
-    if (!candidateText.trim()) {
-      throw new Error("Model tidak mengembalikan teks jawaban.");
-    }
-    return candidateText.trim();
-  }
-
-  async function handleChatSubmit(rawQuestion) {
-    const question = (rawQuestion || "").trim();
-    if (!question || state.chatLoading) return;
-
-    appendUserMessage(question);
-    dom.chatInput.value = "";
-    dom.chatInput.style.height = "auto";
-
-    const topMatches = searchHandbook(question, 5);
-
-    // Mode Default: Offline Smart Search (tanpa API Key)
-    if (!state.apiKey) {
-      const msgDiv = document.createElement("div");
-      msgDiv.className = "chat-msg bot";
-      msgDiv.innerHTML = `
-        <div class="chat-bubble">${renderOfflineAnswerHtml(question, topMatches)}</div>
-        <span class="chat-msg-meta">Mode Offline · Pencarian Cerdas</span>
-      `;
-      dom.chatMessages.appendChild(msgDiv);
-      scrollChatBottom();
-      return;
-    }
-
-    // Mode LLM: Gemini 2.5 Flash dengan 3-5 pokok bahasan paling relevan sebagai konteks
-    state.chatLoading = true;
-    dom.chatSendBtn.disabled = true;
-    const loader = appendLoadingMessage();
-
-    try {
-      const contextSlice = topMatches.slice(0, 5);
-      const aiReply = await callGeminiApi(question, contextSlice);
-      loader.innerHTML = `
-        <div class="chat-bubble">
-          ${formatAiMarkdown(aiReply)}
-          ${renderSourceChipsHtml(contextSlice)}
-        </div>
-        <span class="chat-msg-meta">Mode AI · Gemini 2.5 Flash (${contextSlice.length} konteks rujukan)</span>
-      `;
-    } catch (err) {
-      loader.innerHTML = `
-        <div class="chat-bubble">
-          <div class="chat-error-box">
-            <strong>Gagal menghubungi Gemini API:</strong> ${escapeHtml(err.message)}<br />
-            <small>Menampilkan hasil Pencarian Offline sebagai cadangan:</small>
-          </div>
-          <div style="margin-top:10px;">
-            ${renderOfflineAnswerHtml(question, topMatches)}
-          </div>
-        </div>
-        <span class="chat-msg-meta">Cadangan Mode Offline</span>
-      `;
-    } finally {
-      state.chatLoading = false;
-      dom.chatSendBtn.disabled = false;
-      scrollChatBottom();
-    }
-  }
-
-  function scrollChatBottom() {
-    dom.chatMessages.scrollTop = dom.chatMessages.scrollHeight;
-  }
-
-  // =========================================================================
   // Event Listeners
   // =========================================================================
   function bindEvents() {
@@ -5494,94 +5100,9 @@
       chartsPrinting = false;
     });
 
-    // Chat drawer controls
-    dom.chatFab.addEventListener("click", () => setChatOpen(!state.chatOpen));
-    dom.chatCloseBtn.addEventListener("click", () => setChatOpen(false));
-    dom.chatBackdrop.addEventListener("click", () => setChatOpen(false));
-
-    dom.chatClearBtn.addEventListener("click", () => {
-      renderWelcomeChatMessage();
-      showToast("Riwayat percakapan dibersihkan");
-    });
-
-    dom.chatSettingsBtn.addEventListener("click", () => {
-      state.settingsOpen = !state.settingsOpen;
-      dom.chatSettingsPanel.classList.toggle("hidden", !state.settingsOpen);
-      dom.chatSettingsBtn.setAttribute("aria-expanded", String(state.settingsOpen));
-    });
-
-    dom.toggleKeyVisibilityBtn.addEventListener("click", () => {
-      const isPwd = dom.geminiApiKeyInput.type === "password";
-      dom.geminiApiKeyInput.type = isPwd ? "text" : "password";
-      dom.toggleKeyVisibilityBtn.textContent = isPwd ? "Sembunyi" : "Lihat";
-    });
-
-    dom.saveApiKeyBtn.addEventListener("click", () => {
-      const val = dom.geminiApiKeyInput.value.trim();
-      if (!val) {
-        showSettingsFeedback("Masukkan Gemini API Key terlebih dahulu.");
-        return;
-      }
-      state.apiKey = val;
-      try {
-        localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, val);
-      } catch (_) {}
-      updateChatModeUI();
-      showSettingsFeedback("API Key disimpan di localStorage. Mode AI (Gemini 2.5 Flash) aktif.");
-      showToast("Mode AI Gemini 2.5 Flash aktif");
-    });
-
-    dom.removeApiKeyBtn.addEventListener("click", () => {
-      state.apiKey = "";
-      try {
-        localStorage.removeItem(STORAGE_KEYS.GEMINI_KEY);
-      } catch (_) {}
-      updateChatModeUI();
-      showSettingsFeedback("API Key dihapus. Kembali ke Mode Offline (Pencarian Cerdas).");
-      showToast("Kembali ke Mode Offline");
-    });
-
-    // Chat form submit & Enter to send
-    dom.chatForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      handleChatSubmit(dom.chatInput.value);
-    });
-
-    dom.chatInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        handleChatSubmit(dom.chatInput.value);
-      }
-    });
-
-    dom.chatInput.addEventListener("input", () => {
-      dom.chatInput.style.height = "auto";
-      dom.chatInput.style.height = Math.min(dom.chatInput.scrollHeight, 110) + "px";
-    });
-
-    // Delegate clicks inside chat messages (starter chips & topic links)
-    dom.chatMessages.addEventListener("click", (e) => {
-      const chip = e.target.closest("[data-starter-q]");
-      if (chip) {
-        handleChatSubmit(chip.getAttribute("data-starter-q"));
-        return;
-      }
-
-      const navLink = e.target.closest("[data-chat-nav]");
-      if (navLink) {
-        // On small screens, close drawer so user immediately reads the referenced SOP/FAQ
-        if (window.innerWidth <= 960) {
-          setChatOpen(false);
-        }
-      }
-    });
-
     // Global keyboard shortcuts
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (state.chatOpen) setChatOpen(false);
-        else if (state.mobileSidebarOpen) setMobileSidebar(false);
-      }
+      if (e.key === "Escape" && state.mobileSidebarOpen) setMobileSidebar(false);
       if (
         e.key === "/" &&
         document.activeElement.tagName !== "INPUT" &&
@@ -5611,8 +5132,9 @@
   function init() {
     initTheme();
     updateSidebarChecklistBadge();
-    updateChatModeUI();
-    renderWelcomeChatMessage();
+    try {
+      localStorage.removeItem(OLD_GEMINI_KEY);
+    } catch (_) {}
     bindEvents();
     bindPressFeedback();
     handleRouteChange();
