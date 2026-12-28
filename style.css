@@ -5586,3 +5586,106 @@ body.medit-open { overflow: hidden; }
   .vizx-canvas { height: 56vh; }
 }
 @media print { .viz-x, .vizx-backdrop { display: none !important; } }
+
+/* =========================================================================
+   Responsif semua ukuran layar: HP kecil (320px), HP landscape, tablet,
+   laptop, sampai monitor lebar. Diletakkan di akhir agar menimpa aturan lama.
+   ========================================================================= */
+
+/* Kanvas grafik yang belum digambar (lebar bawaan 300px) tidak boleh
+   melebarkan halaman; tanpa ini dashboard di HP/tablet bisa digeser ke samping */
+.viz-canvas canvas,
+.vizx-canvas canvas { max-width: 100%; }
+
+/* Topbar satu baris di semua ukuran: tab mode di tengah, tombol tema di kanan */
+.topbar-left,
+.topbar-right { flex: 1 1 0; }
+.topbar-right { justify-content: flex-end; }
+
+@media (max-width: 960px) {
+  .topbar {
+    height: var(--topbar-height);
+    min-height: 0;
+    flex-wrap: nowrap;
+    padding: 0 10px 0 12px;
+    gap: 8px;
+  }
+  .topbar-left { display: none; }
+  .topbar-center { order: 0; flex: 1 1 auto; width: auto; min-width: 0; padding-top: 0; }
+  .topbar-right { flex: 0 0 auto; }
+  .mode-switcher { width: 100%; max-width: 440px; margin: 0 auto; }
+  .mode-tab { min-width: 0; }
+  .mode-tab span { overflow: hidden; text-overflow: ellipsis; }
+  .app-layout { padding-top: calc(var(--ribbon-height) + var(--topbar-height)); }
+  .reading-progress-track { top: calc(var(--ribbon-height) + var(--topbar-height)); }
+}
+@media (max-width: 400px) {
+  .mode-tab svg { display: none; }
+  .mode-tab { padding: 7px 8px; }
+}
+
+/* Tombol aksi di kepala bagian (Salin Penjelasan, Salin Tautan, Edit Data) turun baris, tidak terpotong */
+.topic-actions { flex-wrap: wrap; }
+@media (max-width: 520px) {
+  .topic-actions { width: 100%; }
+  .topic-actions > .btn-outline { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+}
+
+/* Layar sentuh: target sentuh minimal 40px */
+@media (pointer: coarse) {
+  .btn-outline,
+  .btn-primary,
+  .btn-danger-outline,
+  .copy-btn { min-height: 40px; }
+  .breadcrumb a,
+  .qr-open { display: inline-flex; align-items: center; min-height: 40px; }
+  .viz-x { top: 6px; right: 46px; width: 32px; height: 32px; }
+  .viz-head { padding-right: 84px; }
+  .viz-group-help .qr-help { width: 32px; height: 32px; font-size: 13px; }
+}
+
+/* Teks kecil di kartu grafik minimal ±11,5px di semua ukuran layar */
+.viz-unit,
+.viz-hl-period,
+.viz-hl-vs,
+.viz-rank-legend,
+.viz-rank-delta,
+.viz-note,
+.makro-kpi-strip-label { font-size: 0.72rem; }
+
+/* HP: angka utama mengecil agar muat satu baris */
+@media (max-width: 640px) {
+  .makro-kpi-strip-val,
+  [data-theme="dark"] .makro-kpi-strip-val { font-size: clamp(1.45rem, 7.4vw, 2rem); }
+}
+
+/* HP: tabel SOP (3–4 kolom) jadi kartu per baris; tiap nilai diberi nama kolomnya,
+   jadi tidak ada kolom yang tersembunyi di luar layar */
+@media (max-width: 560px) {
+  .table-wrap { overflow-x: visible; }
+  .doc-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .doc-table,
+  .doc-table tbody,
+  .doc-table tr,
+  .doc-table td { display: block; width: auto; }
+  .doc-table tbody tr { padding: 12px 14px; border-bottom: 1px solid var(--border-color); }
+  .doc-table tbody tr:last-child { border-bottom: 0; }
+  .doc-table tbody td { padding: 0; border: 0; }
+  .doc-table tbody td + td { margin-top: 8px; }
+  .doc-table tbody td + td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 1px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+}

@@ -2239,8 +2239,9 @@
             .join("");
           const bodyHtml = blk.rows
             .map((row) => {
+              // data-label: nama kolom untuk tampilan tabel bertumpuk di HP
               const cells = row
-                .map((c) => `<td>${formatInlineText(c, highlightQuery)}</td>`)
+                .map((c, ci) => `<td data-label="${escapeHtml(blk.headers[ci] || "")}">${formatInlineText(c, highlightQuery)}</td>`)
                 .join("");
               return `<tr>${cells}</tr>`;
             })
