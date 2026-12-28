@@ -278,7 +278,6 @@
     mainContent: document.getElementById("mainContent"),
     readerContainer: document.getElementById("readerContainer"),
     readingProgressBar: document.getElementById("readingProgressBar"),
-    printTopBtn: document.getElementById("printTopBtn"),
     themeToggleBtn: document.getElementById("themeToggleBtn"),
     themeIconSun: document.getElementById("themeIconSun"),
     themeIconMoon: document.getElementById("themeIconMoon"),
@@ -2196,69 +2195,10 @@
           <span class="hero-stat-pill">60 Pokok Bahasan (01–60)</span>
           <span class="hero-stat-pill">Template Siap Salin</span>
           <span class="hero-stat-pill">Checklist Interaktif</span>
-          <span class="hero-stat-pill">Asisten Tanya SOP &amp; FAQ</span>
         </div>
       </section>
 
       ${sopNavHtml()}
-
-      <div class="info-card info-card-full">
-        <h2>${escapeHtml(p.tentangJudul)}</h2>
-        ${p.tentangIsi.map((line) => `<p>${formatInlineText(line)}</p>`).join("")}
-      </div>
-
-      <div class="intro-grid">
-        <div class="info-card">
-          <h2>${escapeHtml(p.siapaJudul)}</h2>
-          ${p.siapaIsi.map((line) => `<p>${formatInlineText(line)}</p>`).join("")}
-        </div>
-        <div class="info-card">
-          <h2>${escapeHtml(p.caraJudul)}</h2>
-          ${p.caraIsi.map((line) => `<p>${formatInlineText(line)}</p>`).join("")}
-        </div>
-      </div>
-
-      <h2 class="toc-section-title">Akses Cepat Petugas Front Line</h2>
-      <div class="quick-tools-grid">
-        <a href="#bab-11-59" class="quick-tool-card">
-          <span class="quick-tool-tag">Lampiran 59 · Interaktif</span>
-          <span class="quick-tool-title">Checklist Harian Petugas</span>
-          <span class="quick-tool-desc">8 poin persiapan &amp; penutupan tersimpan otomatis</span>
-        </a>
-        <a href="#bab-11-57" class="quick-tool-card">
-          <span class="quick-tool-tag">Lampiran 57 · Siap Salin</span>
-          <span class="quick-tool-title">Template Jawaban Chat</span>
-          <span class="quick-tool-desc">6 template balasan WhatsApp &amp; online</span>
-        </a>
-        <a href="#bab-11-58" class="quick-tool-card">
-          <span class="quick-tool-tag">Lampiran 58 · Siap Salin</span>
-          <span class="quick-tool-title">Template Surat Balasan</span>
-          <span class="quick-tool-desc">Format resmi jawaban permintaan data instansi</span>
-        </a>
-        <a href="#bab-05-29" class="quick-tool-card">
-          <span class="quick-tool-tag">SOP 29 · Tabel</span>
-          <span class="quick-tool-title">Standar Waktu Layanan</span>
-          <span class="quick-tool-desc">SLA perpustakaan, konsultasi, data mikro &amp; Romantik</span>
-        </a>
-        <a href="#bab-11-56" class="quick-tool-card">
-          <span class="quick-tool-tag">Lampiran 56 · Tabel</span>
-          <span class="quick-tool-title">Kontak Subject Matter</span>
-          <span class="quick-tool-desc">Daftar rujukan fungsi teknis &amp; supervisor PST</span>
-        </a>
-        <a href="#bab-03-07" class="quick-tool-card">
-          <span class="quick-tool-tag">SOP 07 · Alur Inti</span>
-          <span class="quick-tool-title">Identifikasi Kebutuhan Data</span>
-          <span class="quick-tool-desc">5 pertanyaan wajib sebelum mencari data</span>
-        </a>
-      </div>
-
-      <nav class="pager-nav" aria-label="Navigasi halaman">
-        <span class="pager-btn disabled"></span>
-        <a href="#${allTopics[0].id}" class="pager-btn next">
-          <span class="pager-dir">Mulai Membaca &rarr;</span>
-          <span class="pager-title">${allTopics[0].nomor}. ${escapeHtml(allTopics[0].judul)}</span>
-        </a>
-      </nav>
     `;
 
     dom.readerContainer.innerHTML = html;
@@ -2543,14 +2483,6 @@
                 </svg>
                 <span>Salin Tautan</span>
               </button>
-              <button type="button" id="printTopicBtn" class="btn-outline" title="Cetak atau simpan halaman ini sebagai PDF">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                  <rect x="6" y="14" width="12" height="8"></rect>
-                </svg>
-                <span>Cetak / PDF</span>
-              </button>
             </div>
           </div>
 
@@ -2590,12 +2522,6 @@
         if (ok) pulseConfirm(copyLinkBtn);
         showToast(ok ? `Tautan #${topic.id} disalin` : `Tautan: #${topic.id}`);
       });
-    }
-
-    // Print page
-    const printBtn = document.getElementById("printTopicBtn");
-    if (printBtn) {
-      printBtn.addEventListener("click", () => window.print());
     }
 
     // Clear search highlight banner
@@ -3017,7 +2943,7 @@
   // Doherty: setiap tombol membalas sentuhan di frame yang sama (mengecil sedikit),
   // lalu memantul balik saat dilepas.
   const PRESS_SEL =
-    ".btn-primary, .btn-outline, .btn-danger-outline, .copy-btn, .icon-btn, .viz-dl, .landing-chip, .qr-help, .mode-tab, .filter-pill, .topbar-action-btn, .landing-go, .medit-x, .dash-kpi, .quick-tool-card, .sopnav-sum, .sopnav-link, .sopnav-pill, .sopnav-check, .crumb-btn, .qr-sum, .landing-row, .landing-more, .pager-btn";
+    ".btn-primary, .btn-outline, .btn-danger-outline, .copy-btn, .icon-btn, .viz-dl, .landing-chip, .qr-help, .mode-tab, .filter-pill, .landing-go, .medit-x, .dash-kpi, .sopnav-sum, .sopnav-link, .sopnav-pill, .sopnav-check, .crumb-btn, .qr-sum, .landing-row, .landing-more, .pager-btn";
 
   function bindPressFeedback() {
     let pressed = null;
@@ -4002,14 +3928,6 @@
                 </svg>
                 <span>Salin Tautan</span>
               </button>
-              <button type="button" id="printTopicBtn" class="btn-outline" title="Cetak atau simpan halaman ini sebagai PDF">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                  <rect x="6" y="14" width="12" height="8"></rect>
-                </svg>
-                <span>Cetak / PDF</span>
-              </button>
               <button type="button" id="editMakroDataBtn" class="btn-outline edit-data-btn" title="Perbarui atau edit angka grafik bagian ini">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
                 <span>Edit Data</span>
@@ -4071,11 +3989,6 @@
         if (ok) pulseConfirm(copyLinkBtn);
         showToast(ok ? `Tautan #${topic.id} disalin` : `Tautan: #${topic.id}`);
       });
-    }
-
-    const printBtn = document.getElementById("printTopicBtn");
-    if (printBtn) {
-      printBtn.addEventListener("click", () => window.print());
     }
 
     const editBtn = document.getElementById("editMakroDataBtn");
@@ -5008,9 +4921,6 @@
       const cur = document.documentElement.getAttribute("data-theme");
       switchThemeWithReveal(cur === "dark" ? "light" : "dark", dom.themeToggleBtn);
     });
-
-    // Topbar Print/PDF
-    dom.printTopBtn.addEventListener("click", () => window.print());
 
     // Real-time Sidebar Search
     dom.sidebarSearch.addEventListener("input", () => {

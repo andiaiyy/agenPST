@@ -374,27 +374,6 @@ button, input, textarea {
   height: 34px;
 }
 
-.topbar-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 38px;
-  padding: 0 13px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.16s, border-color 0.16s;
-}
-
-.topbar-action-btn:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
-}
-
 /* ==========================================================================
    Main App Layout & Collapsible Sidebar
    ========================================================================== */
@@ -1603,23 +1582,12 @@ mark.search-mark {
   color: #ffffff;
 }
 
-.intro-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 16px;
-  margin-bottom: 22px;
-}
-
 .info-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 20px 22px;
   box-shadow: var(--shadow-sm);
-}
-
-.info-card-full {
-  margin-bottom: 16px;
 }
 
 .info-card h2 {
@@ -1640,50 +1608,6 @@ mark.search-mark {
 
 .info-card p:last-child {
   margin-bottom: 0;
-}
-
-.quick-tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.quick-tool-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-  background: var(--bg-surface);
-  text-decoration: none !important;
-  transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
-}
-
-.quick-tool-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--bps-gold);
-  box-shadow: var(--shadow-sm);
-}
-
-.quick-tool-tag {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--bps-gold);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.quick-tool-title {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.quick-tool-desc {
-  font-size: 0.78rem;
-  color: var(--text-muted);
 }
 
 .toc-section-title {
@@ -2902,10 +2826,6 @@ mark.search-mark {
 }
 
 @media (max-width: 600px) {
-  .hide-sm {
-    display: none;
-  }
-
   .kpi-grid {
     grid-template-columns: 1fr;
   }
@@ -3075,8 +2995,7 @@ mark.search-mark {
   background: var(--bg-active);
 }
 
-.icon-btn,
-.topbar-action-btn {
+.icon-btn {
   border-radius: 10px;
   background: transparent;
 }
@@ -3192,13 +3111,11 @@ mark.search-mark {
   opacity: 0.85;
 }
 
-.icon-btn,
-.topbar-action-btn {
+.icon-btn {
   border-color: transparent;
 }
 
-.icon-btn:hover,
-.topbar-action-btn:hover {
+.icon-btn:hover {
   border-color: transparent;
   background: var(--bg-hover);
 }
