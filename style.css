@@ -1671,59 +1671,6 @@ mark.search-mark {
 }
 
 /* ==========================================================================
-   Bottom Prev / Next Navigation
-   ========================================================================== */
-.pager-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-top: 22px;
-}
-
-.pager-btn {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-  background: var(--bg-surface);
-  text-decoration: none !important;
-  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
-}
-
-.pager-btn:hover {
-  border-color: var(--bps-navy);
-  background: var(--bg-subtle);
-  box-shadow: var(--shadow-sm);
-}
-
-.pager-btn.next {
-  text-align: right;
-  align-items: flex-end;
-}
-
-.pager-btn.disabled {
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.pager-dir {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--bps-gold);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.pager-title {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.35;
-}
-
-/* ==========================================================================
    Toast Notification
    ========================================================================== */
 .toast {
@@ -2830,10 +2777,6 @@ mark.search-mark {
     grid-template-columns: 1fr;
   }
 
-  .pager-nav {
-    grid-template-columns: 1fr;
-  }
-
   .brand-subtitle {
     display: none;
   }
@@ -2862,7 +2805,6 @@ mark.search-mark {
   .breadcrumb,
   .topic-actions,
   .search-highlight-bar,
-  .pager-nav,
   .copy-btn,
   .mode-switcher,
   .reading-progress-track,
@@ -3087,8 +3029,7 @@ mark.search-mark {
 
 .topic-card,
 .info-card,
-.toc-card,
-.pager-btn {
+.toc-card {
   box-shadow: none;
 }
 

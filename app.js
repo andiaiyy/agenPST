@@ -561,18 +561,10 @@
 
   function getSopStatusBadges(topic) {
     const badges = [];
-    const txt = (topic.plainText || "").toLowerCase();
     const num = topic.nomor;
 
     if (["08", "09", "14", "15", "19", "32", "33", "36", "45", "48", "50"].includes(num)) {
       badges.push({ label: "Gratis / Publik", tone: "green" });
-    }
-    if (txt.includes("silastik") && txt.includes("romantik")) {
-      badges.push({ label: "Online (Silastik / Romantik)", tone: "blue" });
-    } else if (txt.includes("romantik")) {
-      badges.push({ label: "Online (Romantik)", tone: "blue" });
-    } else if (txt.includes("silastik")) {
-      badges.push({ label: "Online (Silastik)", tone: "blue" });
     }
     if (["11", "12", "24", "32", "47", "52"].includes(num)) {
       badges.push({ label: "Berbayar (PNBP) / Nol Rupiah", tone: "amber" });
@@ -2407,13 +2399,6 @@
   }
 
   function renderTopic(topic) {
-    const badgeClass =
-      topic.jenis === "SOP"
-        ? "badge-sop"
-        : topic.jenis === "FAQ"
-        ? "badge-faq"
-        : "badge-lampiran";
-
     const highlightQuery = state.activeHighlightQuery;
     let bodyHtml = "";
     if (topic.special === "chat-templates") {
@@ -2425,32 +2410,6 @@
     } else {
       bodyHtml = renderStandardBlocks(topic, highlightQuery);
     }
-
-    const prevTopic = topic.index > 0 ? allTopics[topic.index - 1] : null;
-    const nextTopic = topic.index < allTopics.length - 1 ? allTopics[topic.index + 1] : null;
-
-    const prevBtnHtml = prevTopic
-      ? `
-        <a href="#${prevTopic.id}" class="pager-btn prev">
-          <span class="pager-dir">&larr; Sebelumnya</span>
-          <span class="pager-title">${prevTopic.nomor}. ${escapeHtml(prevTopic.judul)}</span>
-        </a>
-      `
-      : `
-        <a href="#beranda" class="pager-btn prev">
-          <span class="pager-dir">&larr; Sebelumnya</span>
-          <span class="pager-title">Beranda &amp; Pengantar</span>
-        </a>
-      `;
-
-    const nextBtnHtml = nextTopic
-      ? `
-        <a href="#${nextTopic.id}" class="pager-btn next">
-          <span class="pager-dir">Berikutnya &rarr;</span>
-          <span class="pager-title">${nextTopic.nomor}. ${escapeHtml(nextTopic.judul)}</span>
-        </a>
-      `
-      : `<span class="pager-btn disabled"></span>`;
 
     const highlightBannerHtml = highlightQuery
       ? `
@@ -2470,22 +2429,6 @@
 
       <div class="topic-card">
         <header class="topic-header">
-          <div class="topic-meta-row">
-            <div class="topic-badges">
-              <span class="badge ${badgeClass}">${topic.jenis} ${topic.nomor}</span>
-              <span class="bagian-pill">Bagian ${topic.bagianNomor}: ${escapeHtml(topic.bagianJudul)}</span>
-            </div>
-            <div class="topic-actions">
-              <button type="button" id="copyLinkBtn" class="btn-outline" title="Salin tautan langsung ke pokok bahasan ini">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                </svg>
-                <span>Salin Tautan</span>
-              </button>
-            </div>
-          </div>
-
           <h1 class="topic-title">
             <span class="topic-title-num">${topic.nomor}</span>
             <span>${highlightQuery ? applySafeHighlight(escapeHtml(topic.judul), highlightQuery) : escapeHtml(topic.judul)}</span>
@@ -2499,11 +2442,6 @@
           ${bodyHtml}
         </div>
       </div>
-
-      <nav class="pager-nav" aria-label="Navigasi pokok bahasan">
-        ${prevBtnHtml}
-        ${nextBtnHtml}
-      </nav>
     `;
 
     document.title = `${topic.jenis} ${topic.nomor}: ${topic.judul} · PST BPS Kabupaten Bone`;
@@ -2512,17 +2450,6 @@
 
   function bindTopicInteractions(topic) {
     bindCrumbDrop();
-
-    // Copy shareable hash link
-    const copyLinkBtn = document.getElementById("copyLinkBtn");
-    if (copyLinkBtn) {
-      copyLinkBtn.addEventListener("click", async () => {
-        const shareUrl = `${window.location.href.split("#")[0]}#${topic.id}`;
-        const ok = await copyTextToClipboard(shareUrl);
-        if (ok) pulseConfirm(copyLinkBtn);
-        showToast(ok ? `Tautan #${topic.id} disalin` : `Tautan: #${topic.id}`);
-      });
-    }
 
     // Clear search highlight banner
     const clearHlBtn = document.getElementById("clearHighlightBtn");
@@ -2943,7 +2870,7 @@
   // Doherty: setiap tombol membalas sentuhan di frame yang sama (mengecil sedikit),
   // lalu memantul balik saat dilepas.
   const PRESS_SEL =
-    ".btn-primary, .btn-outline, .btn-danger-outline, .copy-btn, .icon-btn, .viz-dl, .landing-chip, .qr-help, .mode-tab, .filter-pill, .landing-go, .medit-x, .dash-kpi, .sopnav-sum, .sopnav-link, .sopnav-pill, .sopnav-check, .crumb-btn, .qr-sum, .landing-row, .landing-more, .pager-btn";
+    ".btn-primary, .btn-outline, .btn-danger-outline, .copy-btn, .icon-btn, .viz-dl, .landing-chip, .qr-help, .mode-tab, .filter-pill, .landing-go, .medit-x, .dash-kpi, .sopnav-sum, .sopnav-link, .sopnav-pill, .sopnav-check, .crumb-btn, .qr-sum, .landing-row, .landing-more";
 
   function bindPressFeedback() {
     let pressed = null;
@@ -4680,7 +4607,7 @@
     stopLandingArt();
     document.body.classList.toggle("is-landing", resolved.type === "cari");
     document.body.classList.toggle("is-dashboard", resolved.type === "makro-ringkasan");
-    // Mode Makro tanpa sidebar: navigasi bagian lewat kartu dashboard & pager
+    // Mode Makro tanpa sidebar: navigasi bagian lewat kartu dashboard & dropdown breadcrumb
     document.body.classList.toggle("is-makro", String(resolved.type).startsWith("makro"));
 
     if (resolved.type === "cari") {
