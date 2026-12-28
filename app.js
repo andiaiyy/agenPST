@@ -199,8 +199,11 @@
         `Periode rilis: ${mt.periodeRilis}`,
         `Sumber Sensus/Survei: ${(mt.sumberSurvei || []).map(stripMd).join(" ")}`,
         `Indikator yang dihasilkan: ${(mt.indikator || []).map(stripMd).join(" ")}`,
-        `Catatan Teknis Agen PST: ${(mt.catatanTeknis || []).map(stripMd).join(" ")}`,
-        `Daftar Tabel & Grafik: ${(mt.daftarTabel || []).map(stripMd).join(" ")}`,
+        `Catatan: ${(mt.catatanUmum || []).map(stripMd).join(" ")}`,
+        `Tabel & catatan grafik: ${(mt.infoGrafik || [])
+          .flatMap((g) => [...(g.tabel || []), ...(g.catatan || [])])
+          .map(stripMd)
+          .join(" ")}`,
       ].filter(Boolean);
 
       const plainText = plainParts.join("\n");
@@ -379,11 +382,14 @@
   function formatInlineText(rawText, highlightQuery) {
     let html = escapeHtml(rawText);
 
-    // 1. Markdown-like inline code, bold & italic
-    html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+    // 1. Markdown-like inline code, bold & italic. Isi `kode` disisihkan dulu agar
+    //    tanda bintang di dalamnya (mis. `**` = angka sangat sementara) tidak dibaca sebagai tebal/miring.
+    const codeSpans = [];
+    html = html.replace(/`([^`]+)`/g, (_, c) => `\u0000${codeSpans.push(c) - 1}\u0000`);
     html = html.replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>");
     html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     html = html.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, "<em>$1</em>");
+    html = html.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codeSpans[i]}</code>`);
 
     // 2. Highlight "(Konfirmasi ...)" or "(konfirmasi)" or "Konfirmasi tenggat internal"
     html = html.replace(
@@ -3245,6 +3251,7 @@
     destroyActiveCharts();
     box.style.setProperty("--topic-color", mt.color || "#005A9C");
     box.innerHTML = makroTopicBodyHtml(mt, "");
+    bindInfoHelps(box);
     renderMakroCharts(mt);
     if (!prefersReducedMotion() && box.animate) {
       box.animate(
@@ -3265,6 +3272,8 @@
     const head = dom.readerContainer.querySelector("[data-dash-pick]");
     const box = dom.readerContainer.querySelector("[data-dash-detail]");
     if (head) head.innerHTML = dashPickHtml(mt);
+    const srcPop = dom.readerContainer.querySelector("#dashSrcPop");
+    if (srcPop) srcPop.innerHTML = sumberPopBodyHtml(mt);
     clearTimeout(dashDetailTimer);
     const firstRender = box && !box.childElementCount;
     if (firstRender) {
@@ -3287,10 +3296,51 @@
 
   function bindQrHelp() {
     bindPopover(
-      dom.readerContainer.querySelector(".qr-help"),
+      dom.readerContainer.querySelector(".qr-head .qr-help"),
       dom.readerContainer.querySelector("#qrHelpPop"),
       { radius: 12 }
     );
+  }
+
+  // Pop-up info: "?" di judul grup grafik (tabel rujukan + catatan) dan "Sumber Informasi"
+  function infoListHtml(title, items, q) {
+    if (!items || !items.length) return "";
+    return `<h3>${title}</h3><ul>${items.map((s) => `<li>${formatInlineText(s, q)}</li>`).join("")}</ul>`;
+  }
+
+  function vizGroupInfoHtml(topic, groupKey, id, q) {
+    const info = (topic.infoGrafik || []).find((x) => x.grup === groupKey);
+    const body = info ? infoListHtml("Tabel rujukan", info.tabel, q) + infoListHtml("Catatan", info.catatan, q) : "";
+    if (!body) return "";
+    const label = "Tabel rujukan & catatan";
+    return `
+      <div class="qr-help-wrap viz-group-help js-info-help">
+        <button type="button" class="qr-help" aria-haspopup="dialog" aria-expanded="false" aria-controls="${id}" aria-label="${label}: ${escapeHtml(groupKey)}" title="${label}"><span class="ico-stack" aria-hidden="true"><span class="ico ico-a">?</span><span class="ico ico-b">×</span></span></button>
+        <div class="qr-help-pop" id="${id}" role="dialog" aria-label="${label}" hidden>${body}</div>
+      </div>`;
+  }
+
+  function sumberPopBodyHtml(topic, q) {
+    if (!topic) return "";
+    return `<p>Bagian ${escapeHtml(topic.nomor)} · ${escapeHtml(topic.judul)}</p>${infoListHtml("Sumber sensus / survei", topic.sumberSurvei, q)}${infoListHtml("Catatan", topic.catatanUmum, q)}`;
+  }
+
+  function sumberInfoHtml(id, topic, q, extraClass) {
+    const label = (MAKRO && MAKRO.meta && MAKRO.meta.subjudul) || "Sumber Informasi";
+    return `
+      <div class="qr-help-wrap src-info js-info-help ${extraClass || ""}">
+        <button type="button" class="src-info-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="${id}">${escapeHtml(label)}<span class="src-info-q" aria-hidden="true">?</span></button>
+        <div class="qr-help-pop" id="${id}" role="dialog" aria-label="${escapeHtml(label)}" hidden>${sumberPopBodyHtml(topic, q)}</div>
+      </div>`;
+  }
+
+  function bindInfoHelps(root) {
+    if (!root) return;
+    root.querySelectorAll(".js-info-help").forEach((wrap) => {
+      if (wrap.dataset.bound) return;
+      wrap.dataset.bound = "1";
+      bindPopover(wrap.querySelector("button[aria-controls]"), wrap.querySelector(".qr-help-pop"), { radius: 12 });
+    });
   }
   function bindMakroDashboard() {
     const root = dom.readerContainer.querySelector(".dash");
@@ -3385,7 +3435,7 @@
       <section class="dash">
         <header class="dash-head">
           <h1 class="dash-h1">${escapeHtml(MAKRO.meta.judul)} 2026</h1>
-          <p class="dash-lede">${escapeHtml(MAKRO.meta.subjudul)}</p>
+          ${sumberInfoHtml("dashSrcPop", null, "", "dash-lede")}
         </header>
 
         <div class="dash-kpis">${dashKpiHtml()}</div>
@@ -3415,6 +3465,7 @@
     document.title = "Cheat Sheet Indikator Makro 2026 · PST BPS Kabupaten Bone";
     bindMakroDashboard();
     bindQrHelp();
+    bindInfoHelps(dom.readerContainer.querySelector(".dash-head"));
     bindSmoothDetails(dom.readerContainer.querySelector(".qr-list"), ".qr-item", { exclusive: true });
     playMakroDashboardIntro();
   }
@@ -3695,9 +3746,13 @@
           <section class="viz" aria-label="Grafik ${escapeHtml(topic.judul)}">
             ${vizGroups
               .map(
-                (g) => `
+                (g, gi) => `
               <div class="viz-group">
-                <h2 class="viz-group-head"><span>${escapeHtml(g.key)}</span><em>${g.items.length} grafik</em></h2>
+                <div class="viz-group-head">
+                  <h2 class="viz-group-title">${escapeHtml(g.key)}</h2>
+                  <em>${g.items.length} grafik</em>
+                  ${vizGroupInfoHtml(topic, g.key, `vizInfo-${topic.id}-${gi}`, highlightQuery)}
+                </div>
                 <div class="viz-grid">
                   ${g.items
                     .map(
@@ -3760,45 +3815,10 @@
         `
         : "";
 
-    const sumberHtml = (topic.sumberSurvei || [])
-      .map((s) => `<li>${formatInlineText(s, highlightQuery)}</li>`)
-      .join("");
-
-    const indikatorHtml = (topic.indikator || [])
-      .map((ind) => `<li>${formatInlineText(ind, highlightQuery)}</li>`)
-      .join("");
-
-    const catatanHtml = (topic.catatanTeknis || [])
-      .map((cat) => `<li>${formatInlineText(cat, highlightQuery)}</li>`)
-      .join("");
-
-    const tabelHtml = (topic.daftarTabel || [])
-      .map((tb) => `<li>${formatInlineText(tb, highlightQuery)}</li>`)
-      .join("");
-
     return `
           ${kpiStripHtml}
           ${chartsHtml}
           ${ipmCompHtml}
-
-          <section class="viz-info" aria-label="Sumber, indikator dan catatan">
-            <div class="viz-info-card">
-              <h2 class="viz-info-title">Sumber sensus / survei</h2>
-              <ul>${sumberHtml}</ul>
-            </div>
-            <div class="viz-info-card">
-              <h2 class="viz-info-title">Indikator yang dihasilkan</h2>
-              <ul>${indikatorHtml}</ul>
-            </div>
-            <div class="viz-info-card viz-info-wide is-note">
-              <h2 class="viz-info-title">Catatan teknis untuk Agen PST</h2>
-              <ul>${catatanHtml}</ul>
-            </div>
-            <div class="viz-info-card viz-info-wide">
-              <h2 class="viz-info-title">Daftar tabel &amp; grafik rujukan (dokumen 2026)</h2>
-              <ul class="viz-info-cols">${tabelHtml}</ul>
-            </div>
-          </section>
     `;
   }
 
@@ -3866,6 +3886,7 @@
             <span>${highlightQuery ? applySafeHighlight(escapeHtml(topic.judul), highlightQuery) : escapeHtml(topic.judul)}</span>
           </h1>
           ${renderStatusBadgesHtml(topic.statusBadges)}
+          ${sumberInfoHtml("topicSrcPop", topic, highlightQuery, "topic-src")}
         </header>
 
         ${highlightBannerHtml}
@@ -3880,6 +3901,7 @@
 
     document.title = `Makro ${topic.nomor}: ${topic.judul} · PST BPS Kabupaten Bone`;
 
+    bindInfoHelps(dom.readerContainer);
     playMakroSheetIntro();
 
     // Render Chart.js visualizations

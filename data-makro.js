@@ -8,13 +8,18 @@
  *
  * Seluruh angka serial grafik diekstrak langsung dari grafik resmi pada dokumen sumber.
  * Format angka Indonesia (koma untuk desimal, titik untuk ribuan) dipertahankan utuh.
+ *
+ * Teks pop-up per bagian (perbarui tiap tahun di sini):
+ * - sumberSurvei + catatanUmum: pop-up "Sumber Informasi".
+ * - infoGrafik: pop-up "?" di judul tiap grup grafik. "grup" harus sama persis
+ *   dengan "group" pada grafiknya; "tabel" = judul tabel rujukan, "catatan" = catatan teknis.
  */
 window.PST_MAKRO_DATA = {
   "meta": {
     "judul": "Cheat Sheet Indikator Makro Sosial Ekonomi",
     "wilayah": "Kabupaten Bone",
     "tahun": "2026",
-    "subjudul": "Informasi Sumber",
+    "subjudul": "Sumber Informasi",
     "isiDokumen": "Grafik dari semua tabel di spreadsheet Indikator Makro Sosial Ekonomi Kabupaten Bone 2026: kependudukan, kemiskinan, ketenagakerjaan, pembangunan manusia, pertumbuhan ekonomi, PDRB triwulanan, inflasi, pariwisata, dan produksi padi. Disusun dalam 10 bagian.",
     "catatanBaca": ["Format angka Indonesia: koma untuk desimal, titik untuk ribuan.", "Angka di grafik diambil langsung dari spreadsheet, tidak dibulatkan ulang.", "Sel kosong (…) atau bertanda - tidak digambar.", "Tanda * menandai angka sementara sesuai keterangan tiap tabel."]
   },
@@ -271,8 +276,19 @@ window.PST_MAKRO_DATA = {
       "periodeRilis": "10 tahunan (Sensus) / Tahunan (Proyeksi)",
       "sumberSurvei": ["Sensus Penduduk 2020 (SP2020) dan Proyeksi Penduduk hasil SP2020.", "Publikasi Proyeksi Penduduk Kabupaten/Kota Provinsi Sulawesi Selatan 2020–2035 Hasil Sensus Penduduk 2020."],
       "indikator": ["Jumlah penduduk menurut kelompok umur dan jenis kelamin (ribu jiwa).", "Laju Pertumbuhan Penduduk (LPP).", "Kepadatan penduduk.", "Rasio jenis kelamin.", "Rasio ketergantungan."],
-      "catatanTeknis": ["Data tahun **2020** merupakan hasil pencacahan aktual **SP2020 (kondisi September)**.", "Data tahun **2021 ke atas** (hingga 2026 di tabel) merupakan angka **Proyeksi Penduduk** (pertengahan tahun/Juni) yang bersumber dari publikasi Proyeksi Penduduk Kabupaten/Kota Provinsi Sulawesi Selatan 2020–2035 Hasil SP2020.", "**LPP 2020** dihitung dengan membandingkan SP2020 (September) terhadap SP2010 (Mei), sedangkan **LPP 2021–2024** membandingkan proyeksi Juni terhadap SP2020 (September).", "Jika pengguna menanyakan kepadatan penduduk, perhatikan adanya perubahan referensi **luas wilayah** Kabupaten Bone: **4.559 km²** (2021 dan sebelumnya), **4.571,03 km²** (2022), dan **4.567,36 km²** (2023 dan seterusnya).", "Catatan grafik Tabel 1.1: piramida dan total per kelompok umur memakai angka 2026; grafik jenis kelamin dan kelompok umur besar memuat 2020 sampai 2026. Tabel lengkap 2020–2026 ikut terunduh di sheet \"Tabel sumber\" lewat tombol unduh tiap grafik."],
-      "daftarTabel": ["Tabel 1.1 — Jumlah Penduduk Kabupaten Bone Menurut Kelompok Umur (ribu jiwa), 2020–2025 (grafik mencakup 2020–2026).", "Tabel 1.2 — Demografi Penduduk Kabupaten Bone, 2020–2025."],
+      "catatanUmum": ["Data tahun **2020** merupakan hasil pencacahan aktual **SP2020 (kondisi September)**.", "Data tahun **2021 ke atas** (hingga 2026 di tabel) merupakan angka **Proyeksi Penduduk** (pertengahan tahun/Juni) yang bersumber dari publikasi Proyeksi Penduduk Kabupaten/Kota Provinsi Sulawesi Selatan 2020–2035 Hasil SP2020."],
+      "infoGrafik": [
+        {
+          "grup": "Tabel 1.2 · Demografi penduduk, 2020–2026",
+          "tabel": ["Tabel 1.2 — Demografi Penduduk Kabupaten Bone, 2020–2025."],
+          "catatan": ["**LPP 2020** dihitung dengan membandingkan SP2020 (September) terhadap SP2010 (Mei), sedangkan **LPP 2021–2024** membandingkan proyeksi Juni terhadap SP2020 (September).", "Jika pengguna menanyakan kepadatan penduduk, perhatikan adanya perubahan referensi **luas wilayah** Kabupaten Bone: **4.559 km²** (2021 dan sebelumnya), **4.571,03 km²** (2022), dan **4.567,36 km²** (2023 dan seterusnya)."]
+        },
+        {
+          "grup": "Tabel 1.1 · Penduduk menurut kelompok umur & jenis kelamin, 2020–2026",
+          "tabel": ["Tabel 1.1 — Jumlah Penduduk Kabupaten Bone Menurut Kelompok Umur (ribu jiwa), 2020–2025 (grafik mencakup 2020–2026)."],
+          "catatan": ["Catatan grafik Tabel 1.1: piramida dan total per kelompok umur memakai angka 2026; grafik jenis kelamin dan kelompok umur besar memuat 2020 sampai 2026. Tabel lengkap 2020–2026 ikut terunduh di sheet \"Tabel sumber\" lewat tombol unduh tiap grafik."]
+        }
+      ],
       "charts": [
         {
           "id": "ch-01-001",
@@ -584,8 +600,19 @@ window.PST_MAKRO_DATA = {
       "periodeRilis": "Tahunan (Kabupaten, mengacu kondisi Susenas Maret)",
       "sumberSurvei": ["Survei Sosial Ekonomi Nasional (Susenas) — Badan Pusat Statistik.", "Publikasi Kabupaten Bone Dalam Angka 2026."],
       "indikator": ["Garis Kemiskinan (Rp/kapita/bulan).", "Jumlah dan persentase penduduk miskin (P0).", "Indeks Kedalaman Kemiskinan (P1).", "Indeks Keparahan Kemiskinan (P2).", "Gini Ratio (ketimpangan pengeluaran)."],
-      "catatanTeknis": ["**Susenas** merupakan survei rutin BPS yang mengumpulkan data pengeluaran/konsumsi rumah tangga.", "Untuk data tingkat kabupaten, angka kemiskinan dirilis **setahun sekali** (mengacu pada kondisi **Susenas Maret**).", "Gunakan notasi resmi indikator kemiskinan: **P0** (persentase penduduk miskin), **P1** (Indeks Kedalaman Kemiskinan), dan **P2** (Indeks Keparahan Kemiskinan)."],
-      "daftarTabel": ["Tabel 2.1 — Garis Kemiskinan, Jumlah dan Persentase Penduduk Miskin Kabupaten Bone, 2020–2025 (grafik mencakup 2020–2026; 2026: GK Rp514.449, jumlah 68,75 ribu jiwa, persentase 8,99%).", "Tabel 2.2 — Indeks Kedalaman Kemiskinan dan Indeks Keparahan Kemiskinan Kabupaten Bone, 2020–2025.", "Gambar 2.1 — Gini Ratio Kabupaten Bone, 2020–2025 (grafik mencakup 2020–2026; 2026: 0,367)."],
+      "catatanUmum": ["**Susenas** merupakan survei rutin BPS yang mengumpulkan data pengeluaran/konsumsi rumah tangga.", "Untuk data tingkat kabupaten, angka kemiskinan dirilis **setahun sekali** (mengacu pada kondisi **Susenas Maret**)."],
+      "infoGrafik": [
+        {
+          "grup": "Tabel 2.1 · Garis kemiskinan, jumlah & persentase penduduk miskin",
+          "tabel": ["Tabel 2.1 — Garis Kemiskinan, Jumlah dan Persentase Penduduk Miskin Kabupaten Bone, 2020–2025 (grafik mencakup 2020–2026; 2026: GK Rp514.449, jumlah 68,75 ribu jiwa, persentase 8,99%)."],
+          "catatan": []
+        },
+        {
+          "grup": "Tabel 2.2 & Gambar 2.1 · Kedalaman, keparahan & Gini Ratio",
+          "tabel": ["Tabel 2.2 — Indeks Kedalaman Kemiskinan dan Indeks Keparahan Kemiskinan Kabupaten Bone, 2020–2025.", "Gambar 2.1 — Gini Ratio Kabupaten Bone, 2020–2025 (grafik mencakup 2020–2026; 2026: 0,367)."],
+          "catatan": ["Gunakan notasi resmi indikator kemiskinan: **P0** (persentase penduduk miskin), **P1** (Indeks Kedalaman Kemiskinan), dan **P2** (Indeks Keparahan Kemiskinan)."]
+        }
+      ],
       "charts": [
         {
           "id": "ch-02-001",
@@ -715,8 +742,34 @@ window.PST_MAKRO_DATA = {
       "periodeRilis": "Tahunan (Kabupaten)",
       "sumberSurvei": ["Survei Angkatan Kerja Nasional (Sakernas) — Badan Pusat Statistik.", "Publikasi Statistik Ketenagakerjaan Kabupaten Bone."],
       "indikator": ["Penduduk usia kerja (15 tahun ke atas) menurut jenis kegiatan selama seminggu yang lalu (angkatan kerja / bukan angkatan kerja) dan jenis kelamin.", "Jumlah penduduk bekerja dan pengangguran.", "Tingkat Pengangguran Terbuka (TPT) dan Tingkat Partisipasi Angkatan Kerja (TPAK).", "Profil penduduk bekerja menurut pendidikan tertinggi yang ditamatkan, lapangan pekerjaan utama, dan status pekerjaan utama."],
-      "catatanTeknis": ["**Sakernas** menjadi rujukan tunggal BPS untuk statistik ketenagakerjaan.", "Status data terbaru: pada dokumen tahun **2026**, **rincian menurut jenis kelamin untuk TPT dan TPAK 2026 belum tersedia** (hanya tersedia angka total: TPT 2026 = **2,40%** dan TPAK 2026 = **64,76%**)."],
-      "daftarTabel": ["Tabel 3.1 — Jumlah Penduduk Berumur 15 Tahun Keatas Menurut Jenis Kegiatan Selama Seminggu yang Lalu dan Jenis Kelamin di Kabupaten Bone, 2020–2024.", "Tabel 3.2 — Tingkat Pengangguran Terbuka (TPT) dan Tingkat Partisipasi Angkatan Kerja (TPAK) Kabupaten Bone Menurut Jenis Kelamin, 2020–2024 (grafik mencakup 2020–2026; 2026 hanya total).", "Tabel 3.3 — Jumlah Penduduk Berumur 15 Tahun Keatas yang Bekerja Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Kelamin di Kabupaten Bone, 2020–2025.", "Tabel 3.4 — Jumlah Penduduk Berumur 15 Tahun Keatas yang Bekerja Menurut Lapangan Pekerjaan Utama dan Jenis Kelamin di Kabupaten Bone, 2020–2024.", "Tabel 3.5 — Jumlah Penduduk Berumur 15 Tahun Keatas yang Bekerja Menurut Status Pekerjaan Utama dan Jenis Kelamin di Kabupaten Bone, 2020–2024."],
+      "catatanUmum": ["**Sakernas** menjadi rujukan tunggal BPS untuk statistik ketenagakerjaan."],
+      "infoGrafik": [
+        {
+          "grup": "Tabel 3.2 · TPT & TPAK menurut jenis kelamin",
+          "tabel": ["Tabel 3.2 — Tingkat Pengangguran Terbuka (TPT) dan Tingkat Partisipasi Angkatan Kerja (TPAK) Kabupaten Bone Menurut Jenis Kelamin, 2020–2024 (grafik mencakup 2020–2026; 2026 hanya total)."],
+          "catatan": ["Status data terbaru: pada dokumen tahun **2026**, **rincian menurut jenis kelamin untuk TPT dan TPAK 2026 belum tersedia** (hanya tersedia angka total: TPT 2026 = **2,40%** dan TPAK 2026 = **64,76%**)."]
+        },
+        {
+          "grup": "Tabel 3.1 · Penduduk 15+ menurut kegiatan seminggu lalu (L + P)",
+          "tabel": ["Tabel 3.1 — Jumlah Penduduk Berumur 15 Tahun Keatas Menurut Jenis Kegiatan Selama Seminggu yang Lalu dan Jenis Kelamin di Kabupaten Bone, 2020–2024."],
+          "catatan": []
+        },
+        {
+          "grup": "Tabel 3.3 · Penduduk bekerja menurut pendidikan tertinggi",
+          "tabel": ["Tabel 3.3 — Jumlah Penduduk Berumur 15 Tahun Keatas yang Bekerja Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Kelamin di Kabupaten Bone, 2020–2025."],
+          "catatan": []
+        },
+        {
+          "grup": "Tabel 3.4 · Penduduk bekerja menurut lapangan pekerjaan utama",
+          "tabel": ["Tabel 3.4 — Jumlah Penduduk Berumur 15 Tahun Keatas yang Bekerja Menurut Lapangan Pekerjaan Utama dan Jenis Kelamin di Kabupaten Bone, 2020–2024."],
+          "catatan": []
+        },
+        {
+          "grup": "Tabel 3.5 · Penduduk bekerja menurut status pekerjaan utama",
+          "tabel": ["Tabel 3.5 — Jumlah Penduduk Berumur 15 Tahun Keatas yang Bekerja Menurut Status Pekerjaan Utama dan Jenis Kelamin di Kabupaten Bone, 2020–2024."],
+          "catatan": []
+        }
+      ],
       "charts": [
         {
           "id": "ch-03-001",
@@ -1368,8 +1421,24 @@ window.PST_MAKRO_DATA = {
           "color": "#D97706"
         }
       ],
-      "catatanTeknis": ["Jika pengguna menanyakan sumber tunggal IPM, jelaskan bahwa IPM adalah **indeks komposit**: dimensi kesehatan (**UHH**) diturunkan dari data sensus/proyeksi kependudukan, sedangkan dimensi pendidikan (**HLS & RLS**) dan standar hidup layak (**PPP**) berasal dari **Susenas**.", "Status data terbaru: **IDG 2025 tingkat kabupaten berstatus \"belum rilis\"**."],
-      "daftarTabel": ["Gambar 4.1 — Indeks Pembangunan Manusia (IPM) Kabupaten Bone, 2020–2025 (grafik mencakup 2020–2026; 2026: 72,60).", "Tabel 4.1 — Komponen Penyusun IPM Kabupaten Bone, 2020–2025 (grafik mencakup 2020–2026).", "Tabel 4.2 — Indeks Pembangunan Gender (IPG), Indeks Ketimpangan Gender (IKG), dan Indeks Pemberdayaan Gender (IDG) Kabupaten Bone, 2020–2025."],
+      "catatanUmum": ["Jika pengguna menanyakan sumber tunggal IPM, jelaskan bahwa IPM adalah **indeks komposit**: dimensi kesehatan (**UHH**) diturunkan dari data sensus/proyeksi kependudukan, sedangkan dimensi pendidikan (**HLS & RLS**) dan standar hidup layak (**PPP**) berasal dari **Susenas**."],
+      "infoGrafik": [
+        {
+          "grup": "Gambar 4.1 · Indeks Pembangunan Manusia",
+          "tabel": ["Gambar 4.1 — Indeks Pembangunan Manusia (IPM) Kabupaten Bone, 2020–2025 (grafik mencakup 2020–2026; 2026: 72,60)."],
+          "catatan": []
+        },
+        {
+          "grup": "Tabel 4.1 · Komponen penyusun IPM",
+          "tabel": ["Tabel 4.1 — Komponen Penyusun IPM Kabupaten Bone, 2020–2025 (grafik mencakup 2020–2026)."],
+          "catatan": []
+        },
+        {
+          "grup": "Tabel 4.2 · IPG, IKG & IDG, 2020–2025",
+          "tabel": ["Tabel 4.2 — Indeks Pembangunan Gender (IPG), Indeks Ketimpangan Gender (IKG), dan Indeks Pemberdayaan Gender (IDG) Kabupaten Bone, 2020–2025."],
+          "catatan": ["Status data terbaru: **IDG 2025 tingkat kabupaten berstatus \"belum rilis\"**."]
+        }
+      ],
       "charts": [
         {
           "id": "ch-04-001",
@@ -1554,8 +1623,24 @@ window.PST_MAKRO_DATA = {
       "periodeRilis": "Tahunan",
       "sumberSurvei": ["Kompilasi / Neraca Wilayah BPS (berbagai sensus, survei khusus, data sekunder kementerian/lembaga, dan instansi terkait).", "Publikasi Kabupaten Bone Dalam Angka 2025, PDRB Kabupaten Bone Menurut Lapangan Usaha 2020–2025, dan PDRB Kabupaten Bone Menurut Pengeluaran 2020–2025."],
       "indikator": ["Laju Pertumbuhan Ekonomi tahunan (%).", "PDRB Atas Dasar Harga Berlaku (ADHB) dan Atas Dasar Harga Konstan 2010 (ADHK) dalam miliar rupiah.", "PDRB per kapita.", "PDRB menurut 17 kategori lapangan usaha (ADHB dan ADHK 2010).", "PDRB menurut komponen pengeluaran: PK-RT, PK-LNPRT, PK-P, PMTB, Perubahan Inventori, dan Net Ekspor (ADHB dan ADHK 2010)."],
-      "catatanTeknis": ["Selalu periksa dan sampaikan status **tanda bintang pada angka PDRB**: **`*` = angka sementara**, **`**` = angka sangat sementara**, **`***` = angka sangat-sangat sementara**.", "Angka Laju Pertumbuhan Ekonomi Kabupaten Bone tahun **2025** sebesar **6,03%** berstatus **`**` (angka sangat sementara)**.", "PDRB bukan berasal dari satu survei tunggal, melainkan hasil kompilasi Neraca Wilayah dari berbagai sensus, survei khusus, serta data sekunder kementerian/lembaga dan instansi terkait."],
-      "daftarTabel": ["Gambar 5.1 — Laju Pertumbuhan Ekonomi Kabupaten Bone (Persen), 2020–2025.", "Tabel 5.1 — Produk Domestik Regional Bruto (PDRB) Kabupaten Bone, 2020–2025.", "Tabel 5.2 — PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha di Kabupaten Bone (Miliar Rupiah), 2020–2025.", "Tabel 5.3 — PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha di Kabupaten Bone (Miliar Rupiah), 2020–2025.", "Tabel 5.4 — PDRB Atas Dasar Harga Berlaku Menurut Pengeluaran di Kabupaten Bone (Miliar Rupiah), 2020–2025.", "Tabel 5.5 — PDRB Atas Dasar Harga Konstan 2010 Menurut Pengeluaran di Kabupaten Bone (Miliar Rupiah), 2020–2025."],
+      "catatanUmum": ["Selalu periksa dan sampaikan status **tanda bintang pada angka PDRB**: **`*` = angka sementara**, **`**` = angka sangat sementara**, **`***` = angka sangat-sangat sementara**.", "PDRB bukan berasal dari satu survei tunggal, melainkan hasil kompilasi Neraca Wilayah dari berbagai sensus, survei khusus, serta data sekunder kementerian/lembaga dan instansi terkait."],
+      "infoGrafik": [
+        {
+          "grup": "Gambar 5.1 & Tabel 5.1 · Laju pertumbuhan & PDRB tahunan",
+          "tabel": ["Gambar 5.1 — Laju Pertumbuhan Ekonomi Kabupaten Bone (Persen), 2020–2025.", "Tabel 5.1 — Produk Domestik Regional Bruto (PDRB) Kabupaten Bone, 2020–2025."],
+          "catatan": ["Angka Laju Pertumbuhan Ekonomi Kabupaten Bone tahun **2025** sebesar **6,03%** berstatus **`**` (angka sangat sementara)**."]
+        },
+        {
+          "grup": "Tabel 5.2–5.3 · PDRB menurut lapangan usaha",
+          "tabel": ["Tabel 5.2 — PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha di Kabupaten Bone (Miliar Rupiah), 2020–2025.", "Tabel 5.3 — PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha di Kabupaten Bone (Miliar Rupiah), 2020–2025."],
+          "catatan": []
+        },
+        {
+          "grup": "Tabel 5.4–5.5 · PDRB menurut pengeluaran",
+          "tabel": ["Tabel 5.4 — PDRB Atas Dasar Harga Berlaku Menurut Pengeluaran di Kabupaten Bone (Miliar Rupiah), 2020–2025.", "Tabel 5.5 — PDRB Atas Dasar Harga Konstan 2010 Menurut Pengeluaran di Kabupaten Bone (Miliar Rupiah), 2020–2025."],
+          "catatan": []
+        }
+      ],
       "charts": [
         {
           "id": "ch-05-001",
@@ -1933,8 +2018,29 @@ window.PST_MAKRO_DATA = {
       "periodeRilis": "Triwulanan",
       "sumberSurvei": ["Kompilasi / Neraca Wilayah BPS Kabupaten Bone (PDRB Triwulanan Menurut Lapangan Usaha dan Menurut Pengeluaran, 2022–2025)."],
       "indikator": ["PDRB Triwulanan ADHB dan ADHK 2010 (miliar rupiah) menurut Lapangan Usaha & menurut Pengeluaran.", "Distribusi PDRB Triwulanan ADHB (%).", "Laju Pertumbuhan PDRB Triwulanan: q-to-q, y-on-y, dan c-to-c (%)."],
-      "catatanTeknis": ["Status tanda bintang PDRB Triwulanan 2022–2025: **`*` = Angka sementara**, **`**` = Angka sangat sementara**, **`***` = Angka sangat-sangat sementara**.", "Jelaskan perbedaan tiga konsep laju pertumbuhan triwulanan (dihitung dari PDRB ADHK 2010): **q-to-q** = triwulan berjalan dibanding triwulan sebelumnya; **y-on-y** = triwulan berjalan dibanding triwulan yang sama tahun sebelumnya; **c-to-c** = kumulatif s.d. triwulan berjalan dibanding periode kumulatif yang sama tahun sebelumnya.", "Catatan PDRB Pengeluaran: komponen **Lainnya** merupakan gabungan **PK-LNPRT + Net Ekspor (Ekspor–Impor) + Perubahan Inventori (PI)**. Karena komponen Lainnya bisa bernilai negatif, total PDRB dapat lebih kecil dari tinggi batang positif di grafik."],
-      "daftarTabel": ["PDRB Triwulanan Menurut Lapangan Usaha (2022–2025): ADHB, ADHK, Distribusi ADHB, Laju Pertumbuhan q-to-q, y-on-y, dan c-to-c.", "PDRB Triwulanan Menurut Pengeluaran (2022–2025): ADHB, ADHK, Distribusi ADHB, Laju Pertumbuhan q-to-q, y-on-y, dan c-to-c."],
+      "catatanUmum": ["Status tanda bintang PDRB Triwulanan 2022–2025: **`*` = Angka sementara**, **`**` = Angka sangat sementara**, **`***` = Angka sangat-sangat sementara**."],
+      "infoGrafik": [
+        {
+          "grup": "PDRB triwulanan menurut lapangan usaha (miliar Rp)",
+          "tabel": ["PDRB Triwulanan Menurut Lapangan Usaha (2022–2025): ADHB, ADHK, Distribusi ADHB, Laju Pertumbuhan q-to-q, y-on-y, dan c-to-c."],
+          "catatan": []
+        },
+        {
+          "grup": "Laju pertumbuhan triwulanan menurut lapangan usaha (%)",
+          "tabel": ["PDRB Triwulanan Menurut Lapangan Usaha (2022–2025): ADHB, ADHK, Distribusi ADHB, Laju Pertumbuhan q-to-q, y-on-y, dan c-to-c."],
+          "catatan": ["Jelaskan perbedaan tiga konsep laju pertumbuhan triwulanan (dihitung dari PDRB ADHK 2010): **q-to-q** = triwulan berjalan dibanding triwulan sebelumnya; **y-on-y** = triwulan berjalan dibanding triwulan yang sama tahun sebelumnya; **c-to-c** = kumulatif s.d. triwulan berjalan dibanding periode kumulatif yang sama tahun sebelumnya."]
+        },
+        {
+          "grup": "PDRB triwulanan menurut pengeluaran (miliar Rp)",
+          "tabel": ["PDRB Triwulanan Menurut Pengeluaran (2022–2025): ADHB, ADHK, Distribusi ADHB, Laju Pertumbuhan q-to-q, y-on-y, dan c-to-c."],
+          "catatan": ["Catatan PDRB Pengeluaran: komponen **Lainnya** merupakan gabungan **PK-LNPRT + Net Ekspor (Ekspor–Impor) + Perubahan Inventori (PI)**. Karena komponen Lainnya bisa bernilai negatif, total PDRB dapat lebih kecil dari tinggi batang positif di grafik."]
+        },
+        {
+          "grup": "Laju pertumbuhan triwulanan menurut pengeluaran (%)",
+          "tabel": ["PDRB Triwulanan Menurut Pengeluaran (2022–2025): ADHB, ADHK, Distribusi ADHB, Laju Pertumbuhan q-to-q, y-on-y, dan c-to-c."],
+          "catatan": ["Jelaskan perbedaan tiga konsep laju pertumbuhan triwulanan (dihitung dari PDRB ADHK 2010): **q-to-q** = triwulan berjalan dibanding triwulan sebelumnya; **y-on-y** = triwulan berjalan dibanding triwulan yang sama tahun sebelumnya; **c-to-c** = kumulatif s.d. triwulan berjalan dibanding periode kumulatif yang sama tahun sebelumnya."]
+        }
+      ],
       "charts": [
         {
           "id": "ch-06-001",
@@ -2790,8 +2896,24 @@ window.PST_MAKRO_DATA = {
       "periodeRilis": "Triwulanan",
       "sumberSurvei": ["Kompilasi / Neraca Wilayah BPS Kabupaten Bone (PDRB Triwulanan 2026 Menurut 17 Kategori Lapangan Usaha dan Lima Komponen Pengeluaran)."],
       "indikator": ["PDRB Triwulanan ADHB dan ADHK (2010=100) dalam miliar rupiah menurut 17 Kategori Lapangan Usaha dan Lima Komponen Pengeluaran.", "Distribusi PDRB Triwulanan ADHB (%).", "Laju Pertumbuhan PDRB Triwulanan ADHK (2010=100): q-to-q, y-on-y, dan c-to-c (%).", "Sumber Pertumbuhan PDRB Triwulanan ADHK (2010=100): y-on-y dan c-to-c (%)."],
-      "catatanTeknis": ["Status angka pada seri PDRB Triwulanan 2026 wajib selalu disampaikan: **2026 = Angka sangat-sangat sementara (`***`)**, **2025 = Angka sangat sementara (`**`)**, dan **2024 = Angka sementara (`*`)**.", "Konsep laju pertumbuhan menggunakan ADHK (2010=100): **q-to-q** (vs triwulan sebelumnya), **y-on-y** (vs triwulan sama tahun sebelumnya), dan **c-to-c** (kumulatif vs kumulatif periode sama tahun sebelumnya).", "Tersedia pula indikator **Sumber Pertumbuhan (y-on-y dan c-to-c)** baik untuk 17 kategori lapangan usaha maupun lima komponen pengeluaran untuk melihat sektor/komponen pendorong utama ekonomi Kabupaten Bone."],
-      "daftarTabel": ["PDRB Triwulanan 2026 Menurut 17 Kategori Lapangan Usaha: ADHB, ADHK (2010=100), Distribusi, Laju Pertumbuhan (q-to-q, y-on-y, c-to-c), dan Sumber Pertumbuhan (y-on-y, c-to-c).", "PDRB Triwulanan 2026 Menurut Lima Komponen Pengeluaran: ADHB, ADHK (2010=100), Distribusi, Laju Pertumbuhan (q-to-q, y-on-y, c-to-c), dan Sumber Pertumbuhan (y-on-y, c-to-c)."],
+      "catatanUmum": ["Status angka pada seri PDRB Triwulanan 2026 wajib selalu disampaikan: **2026 = Angka sangat-sangat sementara (`***`)**, **2025 = Angka sangat sementara (`**`)**, dan **2024 = Angka sementara (`*`)**."],
+      "infoGrafik": [
+        {
+          "grup": "17 kategori lapangan usaha, TW I–III 2026",
+          "tabel": ["PDRB Triwulanan 2026 Menurut 17 Kategori Lapangan Usaha: ADHB, ADHK (2010=100), Distribusi, Laju Pertumbuhan (q-to-q, y-on-y, c-to-c), dan Sumber Pertumbuhan (y-on-y, c-to-c)."],
+          "catatan": []
+        },
+        {
+          "grup": "Laju & sumber pertumbuhan lapangan usaha 2026 (%)",
+          "tabel": ["PDRB Triwulanan 2026 Menurut 17 Kategori Lapangan Usaha: ADHB, ADHK (2010=100), Distribusi, Laju Pertumbuhan (q-to-q, y-on-y, c-to-c), dan Sumber Pertumbuhan (y-on-y, c-to-c)."],
+          "catatan": ["Konsep laju pertumbuhan menggunakan ADHK (2010=100): **q-to-q** (vs triwulan sebelumnya), **y-on-y** (vs triwulan sama tahun sebelumnya), dan **c-to-c** (kumulatif vs kumulatif periode sama tahun sebelumnya).", "Tersedia pula indikator **Sumber Pertumbuhan (y-on-y dan c-to-c)** baik untuk 17 kategori lapangan usaha maupun lima komponen pengeluaran untuk melihat sektor/komponen pendorong utama ekonomi Kabupaten Bone."]
+        },
+        {
+          "grup": "Lima komponen pengeluaran, TW I–III 2026",
+          "tabel": ["PDRB Triwulanan 2026 Menurut Lima Komponen Pengeluaran: ADHB, ADHK (2010=100), Distribusi, Laju Pertumbuhan (q-to-q, y-on-y, c-to-c), dan Sumber Pertumbuhan (y-on-y, c-to-c)."],
+          "catatan": ["Konsep laju pertumbuhan menggunakan ADHK (2010=100): **q-to-q** (vs triwulan sebelumnya), **y-on-y** (vs triwulan sama tahun sebelumnya), dan **c-to-c** (kumulatif vs kumulatif periode sama tahun sebelumnya).", "Tersedia pula indikator **Sumber Pertumbuhan (y-on-y dan c-to-c)** baik untuk 17 kategori lapangan usaha maupun lima komponen pengeluaran untuk melihat sektor/komponen pendorong utama ekonomi Kabupaten Bone."]
+        }
+      ],
       "charts": [
         {
           "id": "ch-07-001",
@@ -3359,8 +3481,29 @@ window.PST_MAKRO_DATA = {
       "periodeRilis": "Bulanan",
       "sumberSurvei": ["Survei Harga Konsumen (SHK) — Badan Pusat Statistik.", "Publikasi Inflasi Watampone dan Publikasi Kabupaten Bone Dalam Angka 2026."],
       "indikator": ["Indeks Harga Konsumen (IHK) per bulan (2020–2026).", "Inflasi bulanan (m-to-m), inflasi tahun kalender (y-to-d), dan inflasi tahunan (y-on-y).", "Inflasi menurut kelompok/subkelompok pengeluaran.", "Andil/sumbangan komoditas dominan pendorong dan penahan inflasi (y-on-y dan m-to-m) di Watampone."],
-      "catatanTeknis": ["Ingatkan pengguna akan **pergantian tahun dasar IHK pada Januari 2024**: nilai indeks tampak turun dari **115,77** ke **104,35** **bukan karena deflasi ekstrem**, melainkan karena pergantian seri/tahun dasar baru.", "Data inflasi yang dicatat di Kabupaten Bone direpresentasikan oleh pemantauan harga di **Watampone**.", "**Catatan verifikasi Tabel 6.5 (Wajib Perhatian Agen PST):** Judul Tabel 6.5 adalah *Inflasi Tahun Kalender (y-to-d) Kabupaten Bone menurut kelompok/subkelompok pengeluaran tahun 2026*, namun **angka UMUM di tabel ini sama persis dengan inflasi y-on-y 2026 (Tabel 6.4)**. Judul atau isinya perlu dicek lagi di spreadsheet sumber sebelum dikutip sebagai y-to-d.", "Catatan website: pada `bonekab.bps.go.id`, tabel dinamis untuk Inflasi Bulanan (m-to-m / Tabel 6.2) hanya tersedia sampai tahun 2024; untuk seri hingga 2026 rujuk Publikasi Inflasi Watampone / BRS."],
-      "daftarTabel": ["Gambar 6.1 — Inflasi Tahunan Kabupaten Bone, 2020–2025.", "Tabel 6.1 — Indeks Harga Konsumen (IHK) per Bulan Kabupaten Bone, 2020–2026 (Des 2023: 115,77 → Jan 2024 seri baru: 104,35 → Okt 2026: 111,98).", "Tabel 6.2 — Inflasi Bulanan (m-to-m) Kabupaten Bone, 2020–2026.", "Tabel 6.3 — Inflasi Tahun Kalender (y-to-d) Kabupaten Bone, 2020–2026.", "Tabel 6.4 — Inflasi Tahunan (y-on-y) Kabupaten Bone, 2020–2026.", "Tabel 6.5 — Inflasi Tahun Kalender (y-to-d) Kabupaten Bone menurut kelompok/subkelompok pengeluaran tahun 2026 (perlu verifikasi judul vs angka UMUM y-on-y).", "Andil/sumbangan 10 komoditas dominan terhadap inflasi y-on-y & m-to-m di Watampone pada September 2026."],
+      "catatanUmum": ["Data inflasi yang dicatat di Kabupaten Bone direpresentasikan oleh pemantauan harga di **Watampone**."],
+      "infoGrafik": [
+        {
+          "grup": "Gambar 6.1 & Tabel 6.1–6.4 · Inflasi & IHK",
+          "tabel": ["Gambar 6.1 — Inflasi Tahunan Kabupaten Bone, 2020–2025.", "Tabel 6.1 — Indeks Harga Konsumen (IHK) per Bulan Kabupaten Bone, 2020–2026 (Des 2023: 115,77 → Jan 2024 seri baru: 104,35 → Okt 2026: 111,98).", "Tabel 6.2 — Inflasi Bulanan (m-to-m) Kabupaten Bone, 2020–2026.", "Tabel 6.3 — Inflasi Tahun Kalender (y-to-d) Kabupaten Bone, 2020–2026.", "Tabel 6.4 — Inflasi Tahunan (y-on-y) Kabupaten Bone, 2020–2026."],
+          "catatan": ["Ingatkan pengguna akan **pergantian tahun dasar IHK pada Januari 2024**: nilai indeks tampak turun dari **115,77** ke **104,35** **bukan karena deflasi ekstrem**, melainkan karena pergantian seri/tahun dasar baru."]
+        },
+        {
+          "grup": "Tabel 6.2 · Inflasi bulanan (m-to-m), 2020–2026",
+          "tabel": ["Tabel 6.2 — Inflasi Bulanan (m-to-m) Kabupaten Bone, 2020–2026."],
+          "catatan": ["Catatan website: pada `bonekab.bps.go.id`, tabel dinamis untuk Inflasi Bulanan (m-to-m / Tabel 6.2) hanya tersedia sampai tahun 2024; untuk seri hingga 2026 rujuk Publikasi Inflasi Watampone / BRS."]
+        },
+        {
+          "grup": "Tabel 6.5 · Inflasi y-to-d menurut kelompok pengeluaran, 2026",
+          "tabel": ["Tabel 6.5 — Inflasi Tahun Kalender (y-to-d) Kabupaten Bone menurut kelompok/subkelompok pengeluaran tahun 2026 (perlu verifikasi judul vs angka UMUM y-on-y)."],
+          "catatan": ["**Catatan verifikasi Tabel 6.5 (Wajib Perhatian Agen PST):** Judul Tabel 6.5 adalah *Inflasi Tahun Kalender (y-to-d) Kabupaten Bone menurut kelompok/subkelompok pengeluaran tahun 2026*, namun **angka UMUM di tabel ini sama persis dengan inflasi y-on-y 2026 (Tabel 6.4)**. Judul atau isinya perlu dicek lagi di spreadsheet sumber sebelum dikutip sebagai y-to-d."]
+        },
+        {
+          "grup": "Andil komoditas dominan, September 2026 (persen poin)",
+          "tabel": ["Andil/sumbangan 10 komoditas dominan terhadap inflasi y-on-y & m-to-m di Watampone pada September 2026."],
+          "catatan": []
+        }
+      ],
       "charts": [
         {
           "id": "ch-08-001",
@@ -3956,8 +4099,19 @@ window.PST_MAKRO_DATA = {
       "periodeRilis": "Bulanan / Tahunan (TPK Hotel) & Tahunan (Kunjungan Wisatawan)",
       "sumberSurvei": ["BPS — Survei Tingkat Penghunian Kamar Hotel (VHTS): menghasilkan TPK hotel berbintang/nonbintang/gabungan serta Rata-rata Lama Menginap Tamu (RLMT) asing dan domestik (data diperoleh dari tabel tim stat jasa 7311).", "Kompilasi Produk Administrasi — Dinas Pariwisata Kabupaten Bone: menghasilkan jumlah kunjungan wisatawan (lokal, domestik, mancanegara), juga dimuat dalam Publikasi Kabupaten Bone Dalam Angka 2026."],
       "indikator": ["Persentase Tingkat Penghunian Kamar (TPK) Hotel dan Akomodasi Lainnya (berbintang, nonbintang, gabungan).", "Rata-rata Lama Menginap (RLMT) Tamu Asing dan Tamu Domestik (hari).", "Jumlah Kunjungan Wisatawan (lokal, domestik, mancanegara)."],
-      "catatanTeknis": ["Sumber data pariwisata **terbagi dua**: data okupansi hotel (TPK & RLMT) berasal dari **Survei TPK Hotel (VHTS) BPS**, sedangkan data **jumlah kunjungan wisatawan** berasal dari **Dinas Pariwisata Kabupaten Bone** (dimuat pula di Kabupaten Bone Dalam Angka 2026).", "Jika pengguna meminta data jumlah kunjungan wisatawan secara rinci/terbaru, arahkan juga ke rujukan **Dinas Pariwisata Kabupaten Bone**.", "Status data terbaru: **TPK hotel berbintang tahun 2025 berstatus \"tidak bisa rilis\"**."],
-      "daftarTabel": ["Gambar 7.1 — Persentase Tingkat Penghunian Kamar Hotel dan Akomodasi Lainnya di Kabupaten Bone, 2020–2025.", "Tabel 7.1 — Rata-rata Lama Menginap Tamu Asing dan Tamu Domestik di Kabupaten Bone (hari), 2020–2025.", "Tabel 7.2 — Jumlah Kunjungan Wisatawan di Kabupaten Bone, 2020–2025 (2025: 70.657 lokal, 47.105 domestik, 62 mancanegara; total 117.824)."],
+      "catatanUmum": ["Sumber data pariwisata **terbagi dua**: data okupansi hotel (TPK & RLMT) berasal dari **Survei TPK Hotel (VHTS) BPS**, sedangkan data **jumlah kunjungan wisatawan** berasal dari **Dinas Pariwisata Kabupaten Bone** (dimuat pula di Kabupaten Bone Dalam Angka 2026)."],
+      "infoGrafik": [
+        {
+          "grup": "Tabel 7.2 · Kunjungan wisatawan",
+          "tabel": ["Tabel 7.2 — Jumlah Kunjungan Wisatawan di Kabupaten Bone, 2020–2025 (2025: 70.657 lokal, 47.105 domestik, 62 mancanegara; total 117.824)."],
+          "catatan": ["Jika pengguna meminta data jumlah kunjungan wisatawan secara rinci/terbaru, arahkan juga ke rujukan **Dinas Pariwisata Kabupaten Bone**."]
+        },
+        {
+          "grup": "Gambar 7.1 & Tabel 7.1 · Hotel & lama menginap",
+          "tabel": ["Gambar 7.1 — Persentase Tingkat Penghunian Kamar Hotel dan Akomodasi Lainnya di Kabupaten Bone, 2020–2025.", "Tabel 7.1 — Rata-rata Lama Menginap Tamu Asing dan Tamu Domestik di Kabupaten Bone (hari), 2020–2025."],
+          "catatan": ["Status data terbaru: **TPK hotel berbintang tahun 2025 berstatus \"tidak bisa rilis\"**."]
+        }
+      ],
       "charts": [
         {
           "id": "ch-09-001",
@@ -4088,8 +4242,14 @@ window.PST_MAKRO_DATA = {
       "periodeRilis": "Bulanan / Tahunan (Angka Sementara)",
       "sumberSurvei": ["Survei Kerangka Sampel Area (KSA) BPS untuk luas panen padi.", "Survei Ubinan BPS untuk produktivitas padi (dipadukan dengan KSA menghasilkan produksi padi dalam ton GKG dan konversi beras).", "Luas Lahan Baku Sawah (LBS) umumnya bersumber dari penetapan Kementerian ATR/BPN bersama instansi terkait."],
       "indikator": ["Luas Lahan Baku Sawah (hektare).", "Luas Panen Padi (hektare).", "Produksi Padi (ton Gabah Kering Giling / GKG).", "Produksi Beras (ton beras)."],
-      "catatanTeknis": ["Perhatikan tanda **`*`** pada angka tahun **2026** (luas panen **153.648 ha**, produksi padi **745.475 ton GKG**, produksi beras **427.780 ton**) yang menandakan status **angka sementara**.", "Jelaskan perbedaan tiga sumber data pertanian padi: **luas panen** dari **KSA**, **produktivitas** dari **Survei Ubinan** (yang dikalikan untuk memperoleh produksi GKG dan dikonversi ke beras), sedangkan **Luas Lahan Baku Sawah (LBS)** bersumber dari penetapan **Kementerian ATR/BPN** bersama instansi terkait."],
-      "daftarTabel": ["Luas Lahan Baku Sawah Kabupaten Bone (Hektare).", "Luas Panen Padi, Produksi Padi dan Produksi Beras Kabupaten Bone (2020–2026*; 2026* = angka sementara)."],
+      "catatanUmum": ["Jelaskan perbedaan tiga sumber data pertanian padi: **luas panen** dari **KSA**, **produktivitas** dari **Survei Ubinan** (yang dikalikan untuk memperoleh produksi GKG dan dikonversi ke beras), sedangkan **Luas Lahan Baku Sawah (LBS)** bersumber dari penetapan **Kementerian ATR/BPN** bersama instansi terkait."],
+      "infoGrafik": [
+        {
+          "grup": "Luas lahan baku sawah, luas panen & produksi",
+          "tabel": ["Luas Lahan Baku Sawah Kabupaten Bone (Hektare).", "Luas Panen Padi, Produksi Padi dan Produksi Beras Kabupaten Bone (2020–2026*; 2026* = angka sementara)."],
+          "catatan": ["Perhatikan tanda **`*`** pada angka tahun **2026** (luas panen **153.648 ha**, produksi padi **745.475 ton GKG**, produksi beras **427.780 ton**) yang menandakan status **angka sementara**."]
+        }
+      ],
       "charts": [
         {
           "id": "ch-10-001",
