@@ -259,10 +259,6 @@ window.PST_MAKRO_DATA = {
       "icon": "users",
       "statusBadges": [
         {
-          "label": "Tersedia · Publik",
-          "tone": "green"
-        },
-        {
           "label": "SP2020 & Proyeksi 2021–2026",
           "tone": "blue"
         }
@@ -576,10 +572,6 @@ window.PST_MAKRO_DATA = {
       "icon": "shield",
       "statusBadges": [
         {
-          "label": "Tersedia · Publik",
-          "tone": "green"
-        },
-        {
           "label": "Rilis Tahunan (Susenas Maret)",
           "tone": "blue"
         }
@@ -710,10 +702,6 @@ window.PST_MAKRO_DATA = {
       "color": "#0D9488",
       "icon": "briefcase",
       "statusBadges": [
-        {
-          "label": "Tersedia · Publik",
-          "tone": "green"
-        },
         {
           "label": "Rincian JK 2026 Belum Tersedia",
           "tone": "red"
@@ -1554,10 +1542,6 @@ window.PST_MAKRO_DATA = {
       "icon": "trending",
       "statusBadges": [
         {
-          "label": "Tersedia · Publik",
-          "tone": "green"
-        },
-        {
           "label": "Angka Sangat Sementara (**)",
           "tone": "amber"
         }
@@ -1936,10 +1920,6 @@ window.PST_MAKRO_DATA = {
       "color": "#059669",
       "icon": "layers",
       "statusBadges": [
-        {
-          "label": "Tersedia · Publik",
-          "tone": "green"
-        },
         {
           "label": "Angka Sementara (* / ** / ***)",
           "tone": "amber"
@@ -2797,10 +2777,6 @@ window.PST_MAKRO_DATA = {
       "color": "#059669",
       "icon": "layers",
       "statusBadges": [
-        {
-          "label": "Tersedia · Publik",
-          "tone": "green"
-        },
         {
           "label": "2026 Sangat-Sangat Sementara (***)",
           "tone": "amber"
