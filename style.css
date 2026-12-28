@@ -310,44 +310,6 @@ button, input, textarea {
   animation: pageFadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  text-decoration: none !important;
-  min-width: 0;
-}
-
-.brand-logo {
-  display: inline-flex;
-  flex-shrink: 0;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.brand-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.brand-subtitle {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -2776,10 +2738,6 @@ mark.search-mark {
   .kpi-grid {
     grid-template-columns: 1fr;
   }
-
-  .brand-subtitle {
-    display: none;
-  }
 }
 
 /* ==========================================================================
@@ -2899,10 +2857,6 @@ mark.search-mark {
 
 .topbar {
   box-shadow: none;
-}
-
-.brand-title {
-  font-weight: 600;
 }
 
 /* Segmented control (Day / Week / Month style) */
@@ -3047,11 +3001,6 @@ mark.search-mark {
    One ink color, gray text, hairline borders, pink only for "you are here".
    Per-topic colors are neutralised here; chart series colors stay (data).
    ========================================================================== */
-.brand-logo {
-  filter: grayscale(1);
-  opacity: 0.85;
-}
-
 .icon-btn {
   border-color: transparent;
 }
