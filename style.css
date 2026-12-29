@@ -3432,100 +3432,9 @@ body.is-landing .reader-container {
   color: var(--text-muted);
 }
 
-/* Digit-mosaic charts */
-.landing-art {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.landing-motif {
-  position: absolute;
-  display: grid;
-  grid-template-columns: repeat(var(--cols), 15px);
-  grid-auto-rows: 15px;
-  gap: 1px;
-  animation: landingDrift 9s ease-in-out infinite alternate;
-}
-
-.landing-motif.m-top {
-  top: 4%;
-  left: 50%;
-  margin-left: -60px;
-}
-
-.landing-motif.m-left {
-  top: 16%;
-  left: 3%;
-  animation-delay: -3s;
-}
-
-.landing-motif.m-bottom-right {
-  bottom: 9%;
-  right: 7%;
-  animation-delay: -1.5s;
-}
-
-.lc {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 2px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  line-height: 1;
-}
-
-.lc-g {
-  background: color-mix(in srgb, var(--text-primary) 13%, var(--bg-surface));
-  color: color-mix(in srgb, var(--text-primary) 45%, transparent);
-}
-
-.lc-d {
-  background: color-mix(in srgb, var(--text-primary) 78%, var(--bg-surface));
-  color: color-mix(in srgb, var(--bg-surface) 75%, transparent);
-}
-
-.lc-p {
-  background: var(--accent-dot);
-  color: rgba(255, 255, 255, 0.85);
-}
-
-@keyframes landingDrift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(10px, -8px, 0);
-  }
-}
-
-@media (max-width: 960px) {
-  .landing-motif.m-left {
-    top: 8%;
-    left: -40px;
-  }
-
-  .landing-motif.m-top {
-    top: 2%;
-  }
-}
-
 @media (max-width: 600px) {
-  .landing-motif.m-top,
-  .landing-motif.m-bottom-right {
-    display: none;
-  }
-
   .landing-inner {
     padding-top: 22vh;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .landing-motif {
-    animation: none;
   }
 }
 
@@ -5224,10 +5133,8 @@ body.medit-open { overflow: hidden; }
 .aura-b { left: 2%; top: 12%; width: 46%; height: 78%; background: var(--bps-logo-blue); animation: auraDriftB 11s ease-in-out infinite alternate; }
 .aura-g { left: 30%; top: 42%; width: 42%; height: 62%; background: var(--bps-logo-green); opacity: 0.85; animation: auraDriftG 13s ease-in-out infinite alternate; }
 .aura-o { right: 2%; top: 6%; width: 44%; height: 76%; background: var(--bps-logo-orange); animation: auraDriftO 12s ease-in-out infinite alternate; }
-/* Stage the focus: kotak dipakai → glow menguat, latar mosaik meredup */
+/* Stage the focus: kotak dipakai → glow menguat */
 .landing-box-wrap:focus-within .landing-aura { opacity: 0.85; scale: 1.05; }
-.landing:has(.landing-results:not(.hidden)) .landing-art { opacity: 0.25; }
-.landing-art { transition: opacity 0.35s ease; }
 [data-theme="dark"] .landing-aura { opacity: 0.4; }
 [data-theme="dark"] .landing-box-wrap:focus-within .landing-aura { opacity: 0.58; }
 .landing-box { border-color: color-mix(in srgb, var(--border-color) 70%, transparent); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 18px 44px -18px rgba(20, 40, 80, 0.28); }

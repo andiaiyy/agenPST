@@ -4279,93 +4279,8 @@
 
   // =========================================================================
   // Landing Page (#cari): one search box over every SOP/FAQ topic and every
-  // Indikator Makro bagian, on a field of digit-mosaic charts.
+  // Indikator Makro bagian.
   // =========================================================================
-  // Mosaic motifs: g = grey cell, d = ink cell, p = pink cell, . = empty
-  const LANDING_MOTIFS = [
-    {
-      cls: "m-top",
-      rows: [
-        "...........pp..",
-        "......dd...pp..",
-        "..gg..dd...pp..",
-        "..gg..dd.g.pp..",
-        "..gg..dd.g.pp.g",
-        "g.gg..dd.g.pp.g",
-        "ggggggggggggggg",
-      ],
-    },
-    {
-      cls: "m-left",
-      rows: [
-        "......pp",
-        ".....pp.",
-        "....pd..",
-        "...dd...",
-        "..gd....",
-        ".gg.....",
-        "gg......",
-        "g.......",
-        "gggggggg",
-      ],
-    },
-    {
-      cls: "m-bottom-right",
-      rows: [
-        "g....p.",
-        "..g....",
-        ".g..pp.",
-        "...g..d",
-        "g.g.p..",
-        ".g..g.d",
-        "ggggggg",
-      ],
-    },
-  ];
-
-  const LANDING_CHARS = "0123456789%,.";
-  let landingFlickerTimer = null;
-
-  function randomLandingChar() {
-    return LANDING_CHARS[Math.floor(Math.random() * LANDING_CHARS.length)];
-  }
-
-  function landingArtHtml() {
-    return LANDING_MOTIFS.map((motif) => {
-      const cols = motif.rows[0].length;
-      const cells = motif.rows
-        .join("")
-        .split("")
-        .map((c) =>
-          c === "."
-            ? `<span class="lc lc-empty"></span>`
-            : `<span class="lc lc-${c}">${randomLandingChar()}</span>`
-        )
-        .join("");
-      return `<div class="landing-motif ${motif.cls}" style="--cols:${cols};">${cells}</div>`;
-    }).join("");
-  }
-
-  function stopLandingArt() {
-    if (landingFlickerTimer) {
-      clearInterval(landingFlickerTimer);
-      landingFlickerTimer = null;
-    }
-  }
-
-  function startLandingArt() {
-    stopLandingArt();
-    if (prefersReducedMotion()) return;
-    const cells = Array.from(dom.readerContainer.querySelectorAll(".lc:not(.lc-empty)"));
-    if (!cells.length) return;
-    landingFlickerTimer = setInterval(() => {
-      if (document.hidden) return;
-      for (let i = 0; i < 5; i++) {
-        cells[Math.floor(Math.random() * cells.length)].textContent = randomLandingChar();
-      }
-    }, 140);
-  }
-
   function landingResultLabel(topic) {
     if (topic.sourceType === "makro") return `Makro ${topic.nomor} · Indikator Makro`;
     return `${topic.jenis} ${topic.nomor} · ${topic.bagianJudul}`;
@@ -4375,7 +4290,6 @@
     destroyActiveCharts();
     dom.readerContainer.innerHTML = `
       <section class="landing">
-        <div class="landing-art" aria-hidden="true">${landingArtHtml()}</div>
         <div class="landing-inner">
           <h1 class="landing-title">Tanya pedoman.</h1>
           <div class="landing-box-wrap">
@@ -4407,7 +4321,6 @@
 
     document.title = "Cari · PST BPS Kabupaten Bone";
     bindLanding();
-    startLandingArt();
     // Stage the focus: judul → kotak cari
     stageIn(
       dom.readerContainer.querySelectorAll(".landing-title, .landing-box"),
@@ -4591,7 +4504,6 @@
   function handleRouteChange() {
     const resolved = resolveHash(window.location.hash);
 
-    stopLandingArt();
     document.body.classList.toggle("is-landing", resolved.type === "cari");
     document.body.classList.toggle("is-dashboard", resolved.type === "makro-ringkasan");
     // Mode Makro tanpa sidebar: navigasi bagian lewat kartu dashboard & dropdown breadcrumb
