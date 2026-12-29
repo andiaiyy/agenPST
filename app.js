@@ -2200,7 +2200,7 @@
     `;
 
     dom.readerContainer.innerHTML = html;
-    document.title = "SOP & FAQ PST · BPS Kabupaten Bone (Edisi Desember 2026)";
+    document.title = "SOP & FAQ · MACCA PST";
     renderSopNavList();
     bindSopNav();
     stageIn(dom.readerContainer.querySelectorAll(".sopnav-head, .sopnav-tools, .sopnav-item"), 60, 28);
@@ -2451,7 +2451,7 @@
       </div>
     `;
 
-    document.title = `${topic.jenis} ${topic.nomor}: ${topic.judul} · PST BPS Kabupaten Bone`;
+    document.title = `${topic.jenis} ${topic.nomor}: ${topic.judul} · MACCA PST`;
     bindTopicInteractions(topic);
   }
 
@@ -3463,7 +3463,7 @@
       <div class="qr-list">${qrRows}</div>
     `;
 
-    document.title = "Cheat Sheet Indikator Makro 2026 · PST BPS Kabupaten Bone";
+    document.title = "Cheat Sheet Indikator Makro 2026 · MACCA PST";
     bindMakroDashboard();
     bindQrHelp();
     bindInfoHelps(dom.readerContainer.querySelector(".dash-head"));
@@ -3900,7 +3900,7 @@
 
     `;
 
-    document.title = `Makro ${topic.nomor}: ${topic.judul} · PST BPS Kabupaten Bone`;
+    document.title = `Makro ${topic.nomor}: ${topic.judul} · MACCA PST`;
 
     bindInfoHelps(dom.readerContainer);
     playMakroSheetIntro();
@@ -4319,7 +4319,7 @@
       </section>
     `;
 
-    document.title = "Cari · PST BPS Kabupaten Bone";
+    document.title = "Cari · MACCA PST";
     bindLanding();
     // Stage the focus: judul → kotak cari
     stageIn(
