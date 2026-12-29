@@ -4286,8 +4286,21 @@
     return `${topic.jenis} ${topic.nomor} · ${topic.bagianJudul}`;
   }
 
+  // Di halaman Cari, bilah tab mode (tombol yang sama) pindah ke dalam kartu cari,
+  // di bawah kotak ketik; di halaman lain kembali ke kepala situs.
+  // Harus dipanggil dengan false SEBELUM isi reader diganti, agar tombolnya tidak ikut terhapus.
+  function placeModeTabs(onLanding) {
+    const nav = document.querySelector(".topbar-tabs");
+    const header = document.querySelector(".topbar");
+    if (!nav || !header) return;
+    const slot = onLanding ? document.getElementById("landingModes") : null;
+    if (slot) slot.appendChild(nav);
+    else if (nav.parentElement !== header) header.appendChild(nav);
+  }
+
   function renderLanding() {
     destroyActiveCharts();
+    placeModeTabs(false);
     dom.readerContainer.innerHTML = `
       <section class="landing">
         <div class="landing-inner">
@@ -4295,6 +4308,8 @@
           <div class="landing-box-wrap">
           <div class="landing-aura" aria-hidden="true"><span class="aura-b"></span><span class="aura-g"></span><span class="aura-o"></span></div>
           <form class="landing-box" id="landingForm" role="search" autocomplete="off">
+            <div class="landing-field">
+            <svg class="landing-field-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line></svg>
             <label class="sr-only" for="landingInput">Cari di SOP, FAQ, dan Indikator Makro</label>
             <input
               id="landingInput"
@@ -4307,12 +4322,12 @@
               aria-expanded="false"
               aria-controls="landingResults"
             />
-            <div class="landing-box-foot">
-              <button type="submit" class="landing-go" aria-label="Buka hasil teratas">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-              </button>
+            <button type="submit" class="landing-go" aria-label="Buka hasil teratas">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+            </button>
             </div>
             <div class="landing-results hidden" id="landingResults" role="listbox" aria-label="Hasil pencarian"></div>
+            <div class="landing-modes" id="landingModes"></div>
           </form>
           </div>
         </div>
@@ -4320,6 +4335,7 @@
     `;
 
     document.title = "Cari · MACCA PST";
+    placeModeTabs(true);
     bindLanding();
     // Stage the focus: judul → kotak cari
     stageIn(
@@ -4504,6 +4520,7 @@
   function handleRouteChange() {
     const resolved = resolveHash(window.location.hash);
 
+    placeModeTabs(false);
     document.body.classList.toggle("is-landing", resolved.type === "cari");
     document.body.classList.toggle("is-dashboard", resolved.type === "makro-ringkasan");
     // Mode Makro tanpa sidebar: navigasi bagian lewat kartu dashboard & dropdown breadcrumb
