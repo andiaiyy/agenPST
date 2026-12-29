@@ -3366,6 +3366,19 @@
       </div>`;
   }
 
+  // Interpretasi di tampilan besar: selalu terlihat, di bawah grafik
+  function vizxTafsirHtml(spec) {
+    const t = TAFSIR && TAFSIR.charts && TAFSIR.charts[spec.id];
+    if (!t) return "";
+    const src = (t.src || []).map((k) => (TAFSIR.sumber && TAFSIR.sumber[k]) || k);
+    return `
+      <section class="vizx-tafsir" aria-label="Interpretasi grafik">
+        <h3>Artinya</h3><p>${escapeHtml(t.arti)}</p>
+        <h3>Interpretasi</h3><p>${escapeHtml(t.tafsir)}</p>
+        <h3>Sumber</h3><ul>${src.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+      </section>`;
+  }
+
   // Geser pop-up ke dalam layar sebelum animasinya diukur
   function placeInViewport(pop) {
     pop.style.left = "";
@@ -3730,6 +3743,7 @@
                 }`
           }
           ${spec.note ? `<p class="viz-note">${escapeHtml(spec.note)}</p>` : ""}
+          ${vizxTafsirHtml(spec)}
           <details class="vizx-data"${F === "tile" ? " open" : ""}>
             <summary>Tabel data</summary>
             ${vizDataTableHtml(spec)}

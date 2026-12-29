@@ -5654,3 +5654,21 @@ body.medit-open { overflow: hidden; }
 .viz-tafsir-pop ul { font-size: 0.74rem; line-height: 1.45; color: var(--text-muted); }
 @media (max-width: 600px) { .viz-tafsir-pop { left: 0; right: auto; } }
 @media print { .viz-tafsir-btn { text-decoration: none; } }
+.vizx-tafsir {
+  margin: 14px 0 12px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--viz-accent) 18%, var(--border-color));
+  border-left: 3px solid var(--viz-accent);
+  border-radius: 10px;
+  background: var(--viz-accent-soft);
+}
+.vizx-tafsir h3 {
+  margin: 0 0 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.vizx-tafsir p { margin: 0 0 10px; font-size: 0.88rem; line-height: 1.6; color: var(--text-primary); max-width: 75ch; }
+.vizx-tafsir ul { margin: 0; padding-left: 18px; font-size: 0.76rem; line-height: 1.45; color: var(--text-muted); }
