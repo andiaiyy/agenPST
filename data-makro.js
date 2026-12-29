@@ -747,7 +747,7 @@ window.PST_MAKRO_DATA = {
         {
           "grup": "Tabel 3.2 · TPT & TPAK menurut jenis kelamin",
           "tabel": ["Tabel 3.2 — Tingkat Pengangguran Terbuka (TPT) dan Tingkat Partisipasi Angkatan Kerja (TPAK) Kabupaten Bone Menurut Jenis Kelamin, 2020–2024 (grafik mencakup 2020–2026; 2026 hanya total)."],
-          "catatan": ["Status data terbaru: pada dokumen tahun **2026**, **rincian menurut jenis kelamin untuk TPT dan TPAK 2026 belum tersedia** (hanya tersedia angka total: TPT 2026 = **2,40%** dan TPAK 2026 = **64,76%**)."]
+          "catatan": ["Angka 2026 bersumber dari BRS Keadaan Ketenagakerjaan Kabupaten Bone Agustus 2026: TPT total **2,40%** (laki-laki **2,16%**, perempuan **2,80%**) dan TPAK total **64,76%** (laki-laki **83,16%**, perempuan **47,38%**)."]
         },
         {
           "grup": "Tabel 3.1 · Penduduk 15+ menurut kegiatan seminggu lalu (L + P)",
