@@ -3346,14 +3346,8 @@ body.is-landing .reader-container {
 .landing-box-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 6px 12px 12px 22px;
-}
-
-.landing-hint {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--text-muted);
 }
 
 .landing-go {
@@ -3438,38 +3432,6 @@ body.is-landing .reader-container {
   color: var(--text-muted);
 }
 
-/* Chips */
-.landing-chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 26px;
-}
-
-.landing-chip {
-  padding: 8px 16px;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
-  color: var(--text-muted);
-  font-size: 0.86rem;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.landing-chip:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-  background: var(--bg-surface);
-}
-
-.landing-scope {
-  margin: 22px 0 0;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
 /* Digit-mosaic charts */
 .landing-art {
   position: absolute;
@@ -3497,12 +3459,6 @@ body.is-landing .reader-container {
   top: 16%;
   left: 3%;
   animation-delay: -3s;
-}
-
-.landing-motif.m-bottom-left {
-  bottom: 6%;
-  left: 12%;
-  animation-delay: -6s;
 }
 
 .landing-motif.m-bottom-right {
@@ -3549,10 +3505,6 @@ body.is-landing .reader-container {
   .landing-motif.m-left {
     top: 8%;
     left: -40px;
-  }
-
-  .landing-motif.m-bottom-left {
-    left: -20px;
   }
 
   .landing-motif.m-top {
@@ -5420,7 +5372,6 @@ body.medit-open { overflow: hidden; }
   .medit-foot-r .btn-sm { flex: 1; min-height: 44px; }
 }
 @media (pointer: coarse) {
-  .landing-chip,
   .sopnav-pill { min-height: 44px; }
   .qr-sum { min-height: 50px; }
   .crumb-btn { min-height: 40px; }

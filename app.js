@@ -2877,7 +2877,7 @@
   // Doherty: setiap tombol membalas sentuhan di frame yang sama (mengecil sedikit),
   // lalu memantul balik saat dilepas.
   const PRESS_SEL =
-    ".btn-primary, .btn-outline, .btn-danger-outline, .copy-btn, .icon-btn, .viz-dl, .landing-chip, .qr-help, .mode-tab, .filter-pill, .landing-go, .medit-x, .dash-kpi, .sopnav-sum, .sopnav-link, .sopnav-pill, .sopnav-check, .crumb-btn, .qr-sum, .landing-row, .landing-more";
+    ".btn-primary, .btn-outline, .btn-danger-outline, .copy-btn, .icon-btn, .viz-dl, .qr-help, .mode-tab, .filter-pill, .landing-go, .medit-x, .dash-kpi, .sopnav-sum, .sopnav-link, .sopnav-pill, .sopnav-check, .crumb-btn, .qr-sum, .landing-row, .landing-more";
 
   function bindPressFeedback() {
     let pressed = null;
@@ -4281,13 +4281,6 @@
   // Landing Page (#cari): one search box over every SOP/FAQ topic and every
   // Indikator Makro bagian, on a field of digit-mosaic charts.
   // =========================================================================
-  const LANDING_SUGGESTIONS = [
-    "Inflasi y-on-y",
-    "Cara minta data mikro",
-    "IPM Kabupaten Bone",
-    "Tarif layanan",
-  ];
-
   // Mosaic motifs: g = grey cell, d = ink cell, p = pink cell, . = empty
   const LANDING_MOTIFS = [
     {
@@ -4314,19 +4307,6 @@
         "gg......",
         "g.......",
         "gggggggg",
-      ],
-    },
-    {
-      cls: "m-bottom-left",
-      rows: [
-        "...ggg...",
-        ".ggggppp.",
-        ".gggpppp.",
-        "ggggpppp.",
-        "ggggddddd",
-        ".gggdddd.",
-        ".gggddd..",
-        "...ggg...",
       ],
     },
     {
@@ -4393,10 +4373,6 @@
 
   function renderLanding() {
     destroyActiveCharts();
-    const chipsHtml = LANDING_SUGGESTIONS.map(
-      (s) => `<button type="button" class="landing-chip" data-landing-chip="${escapeHtml(s)}">${escapeHtml(s)}</button>`
-    ).join("");
-
     dom.readerContainer.innerHTML = `
       <section class="landing">
         <div class="landing-art" aria-hidden="true">${landingArtHtml()}</div>
@@ -4418,7 +4394,6 @@
               aria-controls="landingResults"
             />
             <div class="landing-box-foot">
-              <span class="landing-hint">esc hapus · ↑↓ pilih · ↵ buka</span>
               <button type="submit" class="landing-go" aria-label="Buka hasil teratas">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
               </button>
@@ -4426,8 +4401,6 @@
             <div class="landing-results hidden" id="landingResults" role="listbox" aria-label="Hasil pencarian"></div>
           </form>
           </div>
-          <div class="landing-chips">${chipsHtml}</div>
-          <p class="landing-scope">${allTopics.length} pokok bahasan SOP &amp; FAQ · ${allMakroTopics.length} bagian Indikator Makro</p>
         </div>
       </section>
     `;
@@ -4435,9 +4408,9 @@
     document.title = "Cari · PST BPS Kabupaten Bone";
     bindLanding();
     startLandingArt();
-    // Stage the focus: judul → kotak cari → saran → cakupan
+    // Stage the focus: judul → kotak cari
     stageIn(
-      dom.readerContainer.querySelectorAll(".landing-title, .landing-box, .landing-chip, .landing-scope"),
+      dom.readerContainer.querySelectorAll(".landing-title, .landing-box"),
       40,
       45
     );
@@ -4566,14 +4539,6 @@
     results.addEventListener("mousemove", (e) => {
       const row = e.target.closest("[data-landing-row]");
       if (row) select(visibleRows().indexOf(row));
-    });
-
-    dom.readerContainer.querySelectorAll("[data-landing-chip]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        input.value = chip.getAttribute("data-landing-chip");
-        run();
-        input.focus();
-      });
     });
 
     if (!isMobileViewport()) input.focus();
