@@ -62,7 +62,7 @@
     idg: ["gender", "ipg", "ikg", "belum rilis"],
     pdrb: ["ekonomi", "adhb", "adhk", "triwulanan", "neraca wilayah", "bintang", "q-to-q", "y-on-y", "c-to-c"],
     ekonomi: ["pdrb", "pertumbuhan ekonomi", "6,03", "16.827,86"],
-    inflasi: ["ihk", "shk", "watampone", "tahun dasar", "115,77", "104,35", "3,63", "tabel 6.5"],
+    inflasi: ["ihk", "shk", "watampone", "tahun dasar", "115,77", "104,35", "3,47", "tabel 6.5"],
     ihk: ["inflasi", "shk", "tahun dasar", "januari 2024", "115,77", "104,35"],
     miskin: ["kemiskinan", "susenas", "p0", "p1", "p2", "gini", "8,99"],
     kemiskinan: ["susenas", "p0", "p1", "p2", "gini", "garis kemiskinan", "8,99"],

@@ -129,12 +129,12 @@ window.PST_MAKRO_DATA = {
     {
       "id": "kpi-07",
       "topik": "Inflasi",
-      "indikator": "Inflasi y-on-y Oktober",
+      "indikator": "Inflasi y-on-y November",
       "satuan": "%",
-      "nilai": "3,63%",
+      "nilai": "3,47%",
       "periode": "2026",
-      "pembanding": "3,28% (Okt 2025)",
-      "trendText": "▲ +0,35 poin vs Okt 2025",
+      "pembanding": "2,63% (Nov 2025)",
+      "trendText": "▲ +0,84 poin vs Nov 2025",
       "trendTone": "warning",
       "sumber": "Survei Harga Konsumen",
       "sourceChip": "SHK (Watampone)",
@@ -730,8 +730,8 @@ window.PST_MAKRO_DATA = {
       "icon": "briefcase",
       "statusBadges": [
         {
-          "label": "Rincian JK 2026 Belum Tersedia",
-          "tone": "red"
+          "label": "Sakernas Agustus 2026",
+          "tone": "green"
         }
       ],
       "kpiUtama": {
@@ -785,12 +785,12 @@ window.PST_MAKRO_DATA = {
           "datasets": [
             {
               "label": "Laki-laki",
-              "data": [3.37, 3.46, 2.22, 2.27, 1.66, 3.4, null],
+              "data": [3.37, 3.46, 2.22, 2.27, 1.66, 3.4, 2.16],
               "tone": "a"
             },
             {
               "label": "Perempuan",
-              "data": [2.98, 5.21, 2.34, 3.94, 3.3, 1.68, null],
+              "data": [2.98, 5.21, 2.34, 3.94, 3.3, 1.68, 2.8],
               "tone": "a2"
             },
             {
@@ -798,8 +798,7 @@ window.PST_MAKRO_DATA = {
               "data": [3.2, 4.15, 2.27, 2.88, 2.28, 2.75, 2.4],
               "tone": "ink"
             }
-          ],
-          "note": "2026: hanya angka total yang tersedia."
+          ]
         },
         {
           "id": "ch-03-002",
@@ -814,12 +813,12 @@ window.PST_MAKRO_DATA = {
           "datasets": [
             {
               "label": "Laki-laki",
-              "data": [71.85, 84.84, 84.21, 82.22, 82.44, 83, null],
+              "data": [71.85, 84.84, 84.21, 82.22, 82.44, 83, 83.16],
               "tone": "a"
             },
             {
               "label": "Perempuan",
-              "data": [50.64, 48.78, 52.72, 44.38, 47.12, 46.99, null],
+              "data": [50.64, 48.78, 52.72, 44.38, 47.12, 46.99, 47.38],
               "tone": "a2"
             },
             {
@@ -1026,7 +1025,7 @@ window.PST_MAKRO_DATA = {
         {
           "id": "ch-03-011",
           "group": "Tabel 3.3 · Penduduk bekerja menurut pendidikan tertinggi",
-          "title": "Tidak/belum tamat SD",
+          "title": "SD ke bawah",
           "unit": "orang",
           "decimals": 0,
           "kind": "bar",
@@ -1353,7 +1352,7 @@ window.PST_MAKRO_DATA = {
           ]
         }
       ],
-      "templatePenjelasan": "Berdasarkan Survei Angkatan Kerja Nasional (Sakernas) BPS, Tingkat Pengangguran Terbuka (TPT) Kabupaten Bone tahun 2026 adalah 2,40% (dibandingkan tahun 2020 sebesar 3,20%) dan TPAK 2026 sebesar 64,76%. Sakernas merupakan rujukan tunggal untuk indikator ketenagakerjaan. Sebagai catatan, untuk data tahun 2026 rincian TPT dan TPAK menurut jenis kelamin belum tersedia dan baru tersedia angka total."
+      "templatePenjelasan": "Berdasarkan Survei Angkatan Kerja Nasional (Sakernas) BPS, Tingkat Pengangguran Terbuka (TPT) Kabupaten Bone tahun 2026 adalah 2,40% (dibandingkan tahun 2020 sebesar 3,20%) dan TPAK 2026 sebesar 64,76%. Sakernas merupakan rujukan tunggal untuk indikator ketenagakerjaan. Menurut jenis kelamin, TPT laki-laki 2026 sebesar 2,16% dan perempuan 2,80%, sedangkan TPAK laki-laki 83,16% dan perempuan 47,38%."
     },
     {
       "id": "makro-04",
@@ -3474,9 +3473,9 @@ window.PST_MAKRO_DATA = {
         }
       ],
       "kpiUtama": {
-        "label": "Inflasi y-on-y Oktober (2026)",
-        "nilai": "3,63%",
-        "pembanding": "3,28% (Okt 2025)"
+        "label": "Inflasi y-on-y November (2026)",
+        "nilai": "3,47%",
+        "pembanding": "2,63% (Nov 2025)"
       },
       "periodeRilis": "Bulanan",
       "sumberSurvei": ["Survei Harga Konsumen (SHK) — Badan Pusat Statistik.", "Publikasi Inflasi Watampone dan Publikasi Kabupaten Bone Dalam Angka 2026."],
@@ -3499,8 +3498,8 @@ window.PST_MAKRO_DATA = {
           "catatan": ["**Catatan verifikasi Tabel 6.5 (Wajib Perhatian Agen PST):** Judul Tabel 6.5 adalah *Inflasi Tahun Kalender (y-to-d) Kabupaten Bone menurut kelompok/subkelompok pengeluaran tahun 2026*, namun **angka UMUM di tabel ini sama persis dengan inflasi y-on-y 2026 (Tabel 6.4)**. Judul atau isinya perlu dicek lagi di spreadsheet sumber sebelum dikutip sebagai y-to-d."]
         },
         {
-          "grup": "Andil komoditas dominan, September 2026 (persen poin)",
-          "tabel": ["Andil/sumbangan 10 komoditas dominan terhadap inflasi y-on-y & m-to-m di Watampone pada September 2026."],
+          "grup": "Andil komoditas dominan, November 2026 (persen poin)",
+          "tabel": ["Andil/sumbangan komoditas dominan terhadap inflasi y-on-y & m-to-m di Watampone pada November 2026 (BRS No. 16/12/7311, 1 Desember 2026)."],
           "catatan": []
         }
       ],
@@ -3509,18 +3508,18 @@ window.PST_MAKRO_DATA = {
           "id": "ch-08-001",
           "better": "down",
           "group": "Gambar 6.1 & Tabel 6.1–6.4 · Inflasi & IHK",
-          "title": "Inflasi y-on-y bulanan, Jan 2020–Okt 2026",
+          "title": "Inflasi y-on-y bulanan, Jan 2020–Nov 2026",
           "unit": "%",
           "decimals": 2,
           "kind": "line",
           "span": 3,
           "spark": true,
-          "labels": ["Jan 20", "Feb 20", "Mar 20", "Apr 20", "Mei 20", "Jun 20", "Jul 20", "Agu 20", "Sep 20", "Okt 20", "Nov 20", "Des 20", "Jan 21", "Feb 21", "Mar 21", "Apr 21", "Mei 21", "Jun 21", "Jul 21", "Agu 21", "Sep 21", "Okt 21", "Nov 21", "Des 21", "Jan 22", "Feb 22", "Mar 22", "Apr 22", "Mei 22", "Jun 22", "Jul 22", "Agu 22", "Sep 22", "Okt 22", "Nov 22", "Des 22", "Jan 23", "Feb 23", "Mar 23", "Apr 23", "Mei 23", "Jun 23", "Jul 23", "Agu 23", "Sep 23", "Okt 23", "Nov 23", "Des 23", "Jan 24", "Feb 24", "Mar 24", "Apr 24", "Mei 24", "Jun 24", "Jul 24", "Agu 24", "Sep 24", "Okt 24", "Nov 24", "Des 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "Mei 25", "Jun 25", "Jul 25", "Agu 25", "Sep 25", "Okt 25", "Nov 25", "Des 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "Mei 26", "Jun 26", "Jul 26", "Agu 26", "Sep 26", "Okt 26"],
+          "labels": ["Jan 20", "Feb 20", "Mar 20", "Apr 20", "Mei 20", "Jun 20", "Jul 20", "Agu 20", "Sep 20", "Okt 20", "Nov 20", "Des 20", "Jan 21", "Feb 21", "Mar 21", "Apr 21", "Mei 21", "Jun 21", "Jul 21", "Agu 21", "Sep 21", "Okt 21", "Nov 21", "Des 21", "Jan 22", "Feb 22", "Mar 22", "Apr 22", "Mei 22", "Jun 22", "Jul 22", "Agu 22", "Sep 22", "Okt 22", "Nov 22", "Des 22", "Jan 23", "Feb 23", "Mar 23", "Apr 23", "Mei 23", "Jun 23", "Jul 23", "Agu 23", "Sep 23", "Okt 23", "Nov 23", "Des 23", "Jan 24", "Feb 24", "Mar 24", "Apr 24", "Mei 24", "Jun 24", "Jul 24", "Agu 24", "Sep 24", "Okt 24", "Nov 24", "Des 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "Mei 25", "Jun 25", "Jul 25", "Agu 25", "Sep 25", "Okt 25", "Nov 25", "Des 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "Mei 26", "Jun 26", "Jul 26", "Agu 26", "Sep 26", "Okt 26", "Nov 26"],
           "datasets": [
             {
               "label": "Inflasi y-on-y",
               "tone": "a",
-              "data": [1.65, 2.48, 2.76, 2.49, 1.99, 1.63, 2.01, 1.08, 1.05, 1.64, 1.7, 1.89, 1.52, 1.81, 0.51, 2.28, 2.42, 2.37, 1.89, 1.81, 2.06, 1.45, 1.38, 2.26, 2.61, 2.22, 3.45, 3.88, 4.34, 5.34, 6.02, 5.57, 6.62, 6.21, 6.03, 5.52, 5.67, 5.45, 4.87, 3.87, 3.34, 2.16, 1.68, 2.29, 1.61, 2.43, 2.79, 2.84, 2.31, 2.8, 2.56, 2.7, 2.49, 2.45, 2.13, 2.02, 1.53, 1.33, 1.49, 1.11, 0.29, -1.08, 0.56, 1.55, 1.55, 1.64, 2.87, 2.93, 3.11, 3.28, 2.63, 2.81, 4.33, 5.87, 4.7, 3.54, 3.53, 3.76, 2.5, 2.71, 3.34, 3.63]
+              "data": [1.65, 2.48, 2.76, 2.49, 1.99, 1.63, 2.01, 1.08, 1.05, 1.64, 1.7, 1.89, 1.52, 1.81, 0.51, 2.28, 2.42, 2.37, 1.89, 1.81, 2.06, 1.45, 1.38, 2.26, 2.61, 2.22, 3.45, 3.88, 4.34, 5.34, 6.02, 5.57, 6.62, 6.21, 6.03, 5.52, 5.67, 5.45, 4.87, 3.87, 3.34, 2.16, 1.68, 2.29, 1.61, 2.43, 2.79, 2.84, 2.31, 2.8, 2.56, 2.7, 2.49, 2.45, 2.13, 2.02, 1.53, 1.33, 1.49, 1.11, 0.29, -1.08, 0.56, 1.55, 1.55, 1.64, 2.87, 2.93, 3.11, 3.28, 2.63, 2.81, 4.33, 5.87, 4.7, 3.54, 3.53, 3.76, 2.5, 2.71, 3.34, 3.63, 3.47]
             }
           ],
           "note": "Puncak 6,62% (Sep 2022), terendah −1,08% (Feb 2025). Jan 2024: tahun dasar IHK berganti.",
@@ -3541,7 +3540,7 @@ window.PST_MAKRO_DATA = {
               ["Agustus", 1.08, 1.81, 5.57, 2.29, 2.02, 2.93, 2.71],
               ["September", 1.05, 2.06, 6.62, 1.61, 1.53, 3.11, 3.34],
               ["Oktober", 1.64, 1.45, 6.21, 2.43, 1.33, 3.28, 3.63],
-              ["November", 1.7, 1.38, 6.03, 2.79, 1.49, 2.63, null],
+              ["November", 1.7, 1.38, 6.03, 2.79, 1.49, 2.63, 3.47],
               ["Desember", 1.89, 2.26, 5.52, 2.84, 1.11, 2.81, null]
             ]
           }
@@ -3578,7 +3577,7 @@ window.PST_MAKRO_DATA = {
               ["Agustus", 1.44, 1.35, 4.63, 1.43, 0.72, 2.53, 2.42],
               ["September", 1.12, 1.28, 5.6, 1.68, 0.51, 2.49, 3.01],
               ["Oktober", 1.52, 1.08, 4.99, 1.91, 0.53, 2.68, 3.49],
-              ["November", 1.68, 1.17, 4.89, 2.18, 0.89, 2.4, null],
+              ["November", 1.68, 1.17, 4.89, 2.18, 0.89, 2.4, 3.06],
               ["Desember", 1.89, 2.26, 5.52, 2.84, 1.11, 2.81, null]
             ]
           }
@@ -3586,21 +3585,21 @@ window.PST_MAKRO_DATA = {
         {
           "id": "ch-08-003",
           "group": "Gambar 6.1 & Tabel 6.1–6.4 · Inflasi & IHK",
-          "title": "IHK bulanan, Jan 2020–Okt 2026",
+          "title": "IHK bulanan, Jan 2020–Nov 2026",
           "decimals": 2,
           "kind": "line",
           "span": 4,
-          "labels": ["Jan 20", "Feb 20", "Mar 20", "Apr 20", "Mei 20", "Jun 20", "Jul 20", "Agu 20", "Sep 20", "Okt 20", "Nov 20", "Des 20", "Jan 21", "Feb 21", "Mar 21", "Apr 21", "Mei 21", "Jun 21", "Jul 21", "Agu 21", "Sep 21", "Okt 21", "Nov 21", "Des 21", "Jan 22", "Feb 22", "Mar 22", "Apr 22", "Mei 22", "Jun 22", "Jul 22", "Agu 22", "Sep 22", "Okt 22", "Nov 22", "Des 22", "Jan 23", "Feb 23", "Mar 23", "Apr 23", "Mei 23", "Jun 23", "Jul 23", "Agu 23", "Sep 23", "Okt 23", "Nov 23", "Des 23", "Jan 24", "Feb 24", "Mar 24", "Apr 24", "Mei 24", "Jun 24", "Jul 24", "Agu 24", "Sep 24", "Okt 24", "Nov 24", "Des 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "Mei 25", "Jun 25", "Jul 25", "Agu 25", "Sep 25", "Okt 25", "Nov 25", "Des 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "Mei 26", "Jun 26", "Jul 26", "Agu 26", "Sep 26", "Okt 26"],
+          "labels": ["Jan 20", "Feb 20", "Mar 20", "Apr 20", "Mei 20", "Jun 20", "Jul 20", "Agu 20", "Sep 20", "Okt 20", "Nov 20", "Des 20", "Jan 21", "Feb 21", "Mar 21", "Apr 21", "Mei 21", "Jun 21", "Jul 21", "Agu 21", "Sep 21", "Okt 21", "Nov 21", "Des 21", "Jan 22", "Feb 22", "Mar 22", "Apr 22", "Mei 22", "Jun 22", "Jul 22", "Agu 22", "Sep 22", "Okt 22", "Nov 22", "Des 22", "Jan 23", "Feb 23", "Mar 23", "Apr 23", "Mei 23", "Jun 23", "Jul 23", "Agu 23", "Sep 23", "Okt 23", "Nov 23", "Des 23", "Jan 24", "Feb 24", "Mar 24", "Apr 24", "Mei 24", "Jun 24", "Jul 24", "Agu 24", "Sep 24", "Okt 24", "Nov 24", "Des 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "Mei 25", "Jun 25", "Jul 25", "Agu 25", "Sep 25", "Okt 25", "Nov 25", "Des 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "Mei 26", "Jun 26", "Jul 26", "Agu 26", "Sep 26", "Okt 26", "Nov 26"],
           "datasets": [
             {
               "label": "IHK seri baru (mulai Jan 2024)",
               "tone": "a",
-              "data": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 104.35, 104.75, 105.03, 105.57, 105.56, 105.42, 105.12, 104.83, 104.61, 104.63, 105.01, 105.24, 104.65, 103.62, 105.62, 107.21, 107.2, 107.15, 108.14, 107.9, 107.86, 108.06, 107.77, 108.2, 109.18, 109.7, 110.58, 111, 110.98, 111.18, 110.84, 110.82, 111.46, 111.98]
+              "data": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 104.35, 104.75, 105.03, 105.57, 105.56, 105.42, 105.12, 104.83, 104.61, 104.63, 105.01, 105.24, 104.65, 103.62, 105.62, 107.21, 107.2, 107.15, 108.14, 107.9, 107.86, 108.06, 107.77, 108.2, 109.18, 109.7, 110.58, 111, 110.98, 111.18, 110.84, 110.82, 111.46, 111.98, 111.51]
             },
             {
               "label": "IHK seri lama (s.d. Des 2023)",
               "tone": "mute",
-              "data": [102.84, 103.08, 103.1, 103.32, 103.54, 103.69, 104.05, 103.85, 103.53, 103.94, 104.1, 104.32, 104.4, 104.95, 104.85, 105.68, 106.05, 106.15, 106.02, 105.73, 105.66, 105.45, 105.54, 106.68, 107.12, 107.28, 108.47, 109.78, 110.65, 111.82, 112.4, 111.62, 112.65, 112, 111.9, 112.57, 113.19, 113.13, 113.75, 114.03, 114.35, 114.23, 114.29, 114.18, 114.46, 114.72, 115.02, 115.77, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
+              "data": [102.84, 103.08, 103.1, 103.32, 103.54, 103.69, 104.05, 103.85, 103.53, 103.94, 104.1, 104.32, 104.4, 104.95, 104.85, 105.68, 106.05, 106.15, 106.02, 105.73, 105.66, 105.45, 105.54, 106.68, 107.12, 107.28, 108.47, 109.78, 110.65, 111.82, 112.4, 111.62, 112.65, 112, 111.9, 112.57, 113.19, 113.13, 113.75, 114.03, 114.35, 114.23, 114.29, 114.18, 114.46, 114.72, 115.02, 115.77, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
             }
           ],
           "note": "Jan 2024 tahun dasar IHK berganti, jadi seri lama dan baru tidak disambung.",
@@ -3623,7 +3622,7 @@ window.PST_MAKRO_DATA = {
               ["Agustus", 103.85, 105.73, 111.62, 114.18, 104.83, 107.9, 110.82],
               ["September", 103.53, 105.66, 112.65, 114.46, 104.61, 107.86, 111.46],
               ["Oktober", 103.94, 105.45, 112, 114.72, 104.63, 108.06, 111.98],
-              ["November", 104.1, 105.54, 111.9, 115.02, 105.01, 107.77, null],
+              ["November", 104.1, 105.54, 111.9, 115.02, 105.01, 107.77, 111.51],
               ["Desember", 104.32, 106.68, 112.57, 115.77, 105.24, 108.2, null]
             ]
           }
@@ -3642,7 +3641,7 @@ window.PST_MAKRO_DATA = {
             {
               "label": "2026",
               "tone": "a",
-              "data": [0.91, 1.39, 2.2, 2.59, 2.57, 2.75, 2.44, 2.42, 3.01, 3.49, null, null]
+              "data": [0.91, 1.39, 2.2, 2.59, 2.57, 2.75, 2.44, 2.42, 3.01, 3.49, 3.06, null]
             },
             {
               "label": "2025",
@@ -3671,7 +3670,7 @@ window.PST_MAKRO_DATA = {
               ["Agustus", 1.44, 1.35, 4.63, 1.43, 0.72, 2.53, 2.42],
               ["September", 1.12, 1.28, 5.6, 1.68, 0.51, 2.49, 3.01],
               ["Oktober", 1.52, 1.08, 4.99, 1.91, 0.53, 2.68, 3.49],
-              ["November", 1.68, 1.17, 4.89, 2.18, 0.89, 2.4, null],
+              ["November", 1.68, 1.17, 4.89, 2.18, 0.89, 2.4, 3.06],
               ["Desember", 1.89, 2.26, 5.52, 2.84, 1.11, 2.81, null]
             ]
           }
@@ -3686,11 +3685,11 @@ window.PST_MAKRO_DATA = {
           "kind": "bar",
           "signed": true,
           "span": 2,
-          "labels": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt"],
+          "labels": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov"],
           "datasets": [
             {
               "label": "m-to-m 2026",
-              "data": [0.91, 0.48, 0.8, 0.38, -0.02, 0.18, -0.31, -0.02, 0.58, 0.47],
+              "data": [0.91, 0.48, 0.8, 0.38, -0.02, 0.18, -0.31, -0.02, 0.58, 0.47, -0.42],
               "tone": "a"
             }
           ],
@@ -3709,7 +3708,7 @@ window.PST_MAKRO_DATA = {
               ["Agustus", -0.19, -0.27, -0.69, -0.1, -0.28, -0.22, -0.02],
               ["September", -0.31, -0.07, 0.92, 0.25, -0.21, -0.04, 0.58],
               ["Oktober", 0.4, -0.2, -0.58, 0.23, 0.02, 0.19, 0.47],
-              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, null],
+              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, -0.42],
               ["Desember", 0.21, 1.08, 0.6, 0.65, 0.22, 0.4, null]
             ]
           }
@@ -3749,7 +3748,7 @@ window.PST_MAKRO_DATA = {
               ["Agustus", -0.19, -0.27, -0.69, -0.1, -0.28, -0.22, -0.02],
               ["September", -0.31, -0.07, 0.92, 0.25, -0.21, -0.04, 0.58],
               ["Oktober", 0.4, -0.2, -0.58, 0.23, 0.02, 0.19, 0.47],
-              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, null],
+              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, -0.42],
               ["Desember", 0.21, 1.08, 0.6, 0.65, 0.22, 0.4, null]
             ]
           }
@@ -3789,7 +3788,7 @@ window.PST_MAKRO_DATA = {
               ["Agustus", -0.19, -0.27, -0.69, -0.1, -0.28, -0.22, -0.02],
               ["September", -0.31, -0.07, 0.92, 0.25, -0.21, -0.04, 0.58],
               ["Oktober", 0.4, -0.2, -0.58, 0.23, 0.02, 0.19, 0.47],
-              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, null],
+              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, -0.42],
               ["Desember", 0.21, 1.08, 0.6, 0.65, 0.22, 0.4, null]
             ]
           }
@@ -3829,7 +3828,7 @@ window.PST_MAKRO_DATA = {
               ["Agustus", -0.19, -0.27, -0.69, -0.1, -0.28, -0.22, -0.02],
               ["September", -0.31, -0.07, 0.92, 0.25, -0.21, -0.04, 0.58],
               ["Oktober", 0.4, -0.2, -0.58, 0.23, 0.02, 0.19, 0.47],
-              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, null],
+              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, -0.42],
               ["Desember", 0.21, 1.08, 0.6, 0.65, 0.22, 0.4, null]
             ]
           }
@@ -3869,7 +3868,7 @@ window.PST_MAKRO_DATA = {
               ["Agustus", -0.19, -0.27, -0.69, -0.1, -0.28, -0.22, -0.02],
               ["September", -0.31, -0.07, 0.92, 0.25, -0.21, -0.04, 0.58],
               ["Oktober", 0.4, -0.2, -0.58, 0.23, 0.02, 0.19, 0.47],
-              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, null],
+              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, -0.42],
               ["Desember", 0.21, 1.08, 0.6, 0.65, 0.22, 0.4, null]
             ]
           }
@@ -3909,7 +3908,7 @@ window.PST_MAKRO_DATA = {
               ["Agustus", -0.19, -0.27, -0.69, -0.1, -0.28, -0.22, -0.02],
               ["September", -0.31, -0.07, 0.92, 0.25, -0.21, -0.04, 0.58],
               ["Oktober", 0.4, -0.2, -0.58, 0.23, 0.02, 0.19, 0.47],
-              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, null],
+              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, -0.42],
               ["Desember", 0.21, 1.08, 0.6, 0.65, 0.22, 0.4, null]
             ]
           }
@@ -3949,7 +3948,7 @@ window.PST_MAKRO_DATA = {
               ["Agustus", -0.19, -0.27, -0.69, -0.1, -0.28, -0.22, -0.02],
               ["September", -0.31, -0.07, 0.92, 0.25, -0.21, -0.04, 0.58],
               ["Oktober", 0.4, -0.2, -0.58, 0.23, 0.02, 0.19, 0.47],
-              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, null],
+              ["November", 0.15, 0.09, -0.09, 0.26, 0.36, -0.27, -0.42],
               ["Desember", 0.21, 1.08, 0.6, 0.65, 0.22, 0.4, null]
             ]
           }
@@ -3977,7 +3976,7 @@ window.PST_MAKRO_DATA = {
           "id": "ch-08-013",
           "better": "down",
           "group": "Tabel 6.5 · Inflasi y-to-d menurut kelompok pengeluaran, 2026",
-          "title": "y-to-d bulanan · kelompok penggerak",
+          "title": "Inflasi bulanan 2026 · kelompok penggerak",
           "unit": "%",
           "decimals": 2,
           "kind": "line",
@@ -4012,7 +4011,7 @@ window.PST_MAKRO_DATA = {
               "tone": "a3"
             }
           ],
-          "note": "Kolom UMUM pada tabel ini sama dengan inflasi y-on-y 2026 (catatan dokumen sumber)."
+          "note": "Januari–September berupa inflasi y-on-y, Oktober berupa y-to-d (sesuai dokumen sumber)."
         },
         {
           "id": "ch-08-014",
@@ -4036,7 +4035,7 @@ window.PST_MAKRO_DATA = {
         },
         {
           "id": "ch-08-015",
-          "group": "Andil komoditas dominan, September 2026 (persen poin)",
+          "group": "Andil komoditas dominan, November 2026 (persen poin)",
           "title": "Andil y-on-y · pendorong & penahan",
           "unit": "persen poin",
           "decimals": 2,
@@ -4044,18 +4043,18 @@ window.PST_MAKRO_DATA = {
           "signed": true,
           "span": 2,
           "height": 400,
-          "labels": ["Emas Perhiasan", "Ikan Bandeng / Ikan Bolu", "Ikan Cakalang / Ikan Sisik", "Minyak Goreng", "Cabai Rawit", "Ikan Layang / Ikan Benggol", "Ikan Kembung / Gembung / Banyar", "Daging Ayam Ras", "Udang Basah", "Bahan Bakar Rumah Tangga", "Labu Parang / Manis / Merah", "Pisang", "Ikan Mujair", "Beras", "Wortel", "Terong", "Tempe", "Bawang Merah", "Telur Ayam Ras", "Tomat"],
+          "labels": ["Tomat", "Ikan Layang / Ikan Benggol", "Cabai Rawit", "Minyak Goreng", "Ikan Cakalang / Ikan Sisik", "Bayam", "Wortel", "Cabai Merah", "Sepeda Motor", "Kangkung", "Ikan Belanak", "Tahu Mentah", "Minyak Rambut", "Anggur", "Tempe", "Bawang Merah", "Beras", "Telur Ayam Ras"],
           "datasets": [
             {
               "label": "Andil y-on-y",
-              "data": [0.46, 0.25, 0.21, 0.21, 0.17, 0.16, 0.15, 0.15, 0.15, 0.08, -0.01, -0.01, -0.01, -0.02, -0.02, -0.02, -0.02, -0.06, -0.06, -0.23],
+              "data": [0.33, 0.3, 0.23, 0.22, 0.14, 0.13, 0.11, 0.1, 0.09, 0.09, -0.01, -0.01, -0.01, -0.01, -0.01, -0.02, -0.02, -0.07],
               "tone": "a"
             }
           ]
         },
         {
           "id": "ch-08-016",
-          "group": "Andil komoditas dominan, September 2026 (persen poin)",
+          "group": "Andil komoditas dominan, November 2026 (persen poin)",
           "title": "Andil m-to-m · pendorong & penahan",
           "unit": "persen poin",
           "decimals": 2,
@@ -4063,17 +4062,17 @@ window.PST_MAKRO_DATA = {
           "signed": true,
           "span": 2,
           "height": 400,
-          "labels": ["Cabai Rawit", "Ikan Bandeng / Ikan Bolu", "Bahan Bakar Rumah Tangga", "Tomat", "Ikan Cakalang / Ikan Sisik", "Telur Ayam Ras", "Kangkung", "Minuman Ringan", "Air Kemasan", "Cabai Merah", "Tempe", "Jagung Manis", "Jeruk Nipis / Limau", "Bawang Merah"],
+          "labels": ["Tomat", "Bayam", "Kangkung", "Wortel", "Mie Kering Instan", "Sigaret Kretek Mesin (SKM)", "Kacang Panjang", "Telur Ayam Ras", "Bahan Bakar Rumah Tangga", "Daging Ayam Ras", "Beras", "Ikan Kembung / Gembung / Banyar", "Cabai Rawit", "Cabai Merah", "Ikan Cakalang / Ikan Sisik", "Ikan Bandeng / Ikan Bolu", "Emas Perhiasan"],
           "datasets": [
             {
               "label": "Andil m-to-m",
-              "data": [0.11, 0.07, 0.06, 0.05, 0.05, 0.04, 0.02, 0.02, 0.02, 0.02, -0.01, -0.01, -0.01, -0.01],
+              "data": [0.08, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, -0.03, -0.04, -0.04, -0.04, -0.04, -0.05, -0.05, -0.06, -0.11, -0.13],
               "tone": "a"
             }
           ]
         }
       ],
-      "templatePenjelasan": "Berdasarkan Survei Harga Konsumen (SHK) BPS, inflasi tahunan (y-on-y) Kabupaten Bone (diwakili pemantauan harga di Watampone) pada Oktober 2026 sebesar 3,63% (dibandingkan Oktober 2025 sebesar 3,28%). Sebagai catatan teknis penting: pada Januari 2024 terjadi perubahan tahun dasar IHK sehingga angka indeks tampak turun dari 115,77 (Des 2023) ke 104,35 (Jan 2024)—hal ini bukan deflasi ekstrem melainkan pergantian seri tahun dasar baru."
+      "templatePenjelasan": "Berdasarkan Survei Harga Konsumen (SHK) BPS, inflasi tahunan (y-on-y) Kabupaten Bone (diwakili pemantauan harga di Watampone) pada November 2026 sebesar 3,47% (dibandingkan November 2025 sebesar 2,63%). Sebagai catatan teknis penting: pada Januari 2024 terjadi perubahan tahun dasar IHK sehingga angka indeks tampak turun dari 115,77 (Des 2023) ke 104,35 (Jan 2024)—hal ini bukan deflasi ekstrem melainkan pergantian seri tahun dasar baru."
     },
     {
       "id": "makro-09",
@@ -4265,7 +4264,7 @@ window.PST_MAKRO_DATA = {
           "datasets": [
             {
               "label": "Produksi padi",
-              "data": [771449, 808285, 915980, 847495, 754643, 852127, 745475],
+              "data": [771449, 808285, 915980, 847495, 754643, 893811, 745475],
               "tone": "a"
             }
           ]
@@ -4283,10 +4282,11 @@ window.PST_MAKRO_DATA = {
           "datasets": [
             {
               "label": "Produksi beras",
-              "data": [491490, 514958, 583571, 539939, 480783, 542890, 427780],
+              "data": [442685, 463823, 525622, 486323, 433041, 512901, 427780],
               "tone": "a2"
             }
-          ]
+          ],
+          "note": "Seluruh seri memakai faktor konversi gabah ke beras terbaru (publikasi Luas Panen dan Produksi Padi 2026); angka 2020–2024 dihitung ulang dari produksi GKG."
         },
         {
           "id": "ch-10-003",
@@ -4301,7 +4301,7 @@ window.PST_MAKRO_DATA = {
           "datasets": [
             {
               "label": "Luas panen",
-              "data": [164096, 165260, 186093, 170329, 157900, 168610, 153648],
+              "data": [164096, 165260, 186093, 170329, 157900, 183673, 153648],
               "tone": "ink"
             }
           ]

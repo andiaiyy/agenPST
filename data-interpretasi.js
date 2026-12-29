@@ -14,7 +14,8 @@ window.PST_MAKRO_TAFSIR = {
     IMSE25: "Indikator Makro Sosial Ekonomi Kabupaten Bone 2025, BPS Kabupaten Bone",
     PDRBLU: "PDRB Kabupaten Bone Menurut Lapangan Usaha 2021–2025, BPS Kabupaten Bone",
     PDRBP: "PDRB Kabupaten Bone Menurut Pengeluaran 2021–2025, BPS Kabupaten Bone",
-    INF25: "Inflasi Watampone 2025, BPS Kabupaten Bone"
+    INF25: "Inflasi Watampone 2025, BPS Kabupaten Bone",
+    INF11: "BRS No. 16/12/7311, Perkembangan Indeks Harga Konsumen Watampone November 2026 (1 Desember 2026)"
   },
   charts: {
     // 01 Kependudukan
@@ -99,7 +100,7 @@ window.PST_MAKRO_TAFSIR = {
     // 03 Ketenagakerjaan
     "ch-03-001": {
       arti: "Persentase pengangguran terhadap angkatan kerja (Sakernas Agustus).",
-      tafsir: "TPT Agustus 2026 sebesar 2,40%, turun 0,35 poin dari 2025; dari setiap 100 angkatan kerja sekitar 2 orang menganggur (10,29 ribu orang). Menurut BRS, TPT laki-laki turun menjadi 2,16% (−1,24 poin), sedangkan TPT perempuan naik menjadi 2,80% (+1,13 poin); rincian 2026 ini belum masuk ke grafik.",
+      tafsir: "TPT Agustus 2026 sebesar 2,40%, turun 0,35 poin dari 2025; dari setiap 100 angkatan kerja sekitar 2 orang menganggur (10,29 ribu orang). Menurut BRS, TPT laki-laki turun menjadi 2,16% (−1,24 poin), sedangkan TPT perempuan naik menjadi 2,80% (+1,13 poin), sehingga TPT perempuan kembali lebih tinggi dari laki-laki seperti pada 2021–2024.",
       src: ["TPT", "DATA"]
     },
     "ch-03-002": {
@@ -624,8 +625,8 @@ window.PST_MAKRO_TAFSIR = {
     // 08 Inflasi
     "ch-08-001": {
       arti: "Perubahan Indeks Harga Konsumen (IHK) Watampone dibanding bulan yang sama tahun sebelumnya (y-on-y).",
-      tafsir: "Inflasi Oktober 2026 sebesar 3,63% (IHK 108,06 menjadi 111,98), naik dari 3,34% di September. Sepanjang 2026 puncaknya terjadi pada Februari (5,87%) dan terendah Juli (2,50%). Penyumbang utama adalah kelompok makanan, minuman, dan tembakau (andil 2,52 poin).",
-      src: ["INF", "DATA"]
+      tafsir: "Inflasi November 2026 sebesar 3,47% (IHK 107,77 menjadi 111,51), sedikit turun dari 3,63% di Oktober tetapi jauh di atas November 2025 (2,63%). Sepanjang 2026 puncaknya terjadi pada Februari (5,87%) dan terendah Juli (2,50%). Penyumbang utama adalah kelompok makanan, minuman, dan tembakau (inflasi 7,17%, andil 2,61 poin).",
+      src: ["INF11", "DATA"]
     },
     "ch-08-002": {
       arti: "Inflasi y-on-y bulan Desember, yaitu inflasi satu tahun kalender.",
@@ -639,13 +640,13 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-08-004": {
       arti: "Perubahan IHK dibanding Desember tahun sebelumnya (tahun kalender, y-to-d).",
-      tafsir: "Inflasi y-to-d Oktober 2026 sebesar 3,49%, lebih tinggi dari Oktober 2025 (2,68%) dan Oktober 2024 (0,53%). Tekanan harga 2026 paling kuat dalam tiga tahun terakhir.",
-      src: ["INF", "DATA"]
+      tafsir: "Inflasi y-to-d November 2026 sebesar 3,06%, turun dari 3,49% di Oktober karena deflasi bulanan, tetapi tetap lebih tinggi dari November 2025 (2,40%) dan November 2024 (0,89%). Tekanan harga 2026 paling kuat dalam tiga tahun terakhir.",
+      src: ["INF11", "DATA"]
     },
     "ch-08-005": {
       arti: "Perubahan IHK dibanding bulan sebelumnya (m-to-m), 2026.",
-      tafsir: "Inflasi bulanan tertinggi terjadi pada Januari (0,91%) dan Maret (0,80%). Oktober 2026 inflasi 0,47%, didorong tomat (andil 0,17 poin), cabai merah (0,08), dan wortel (0,07).",
-      src: ["INF", "DATA"]
+      tafsir: "Inflasi bulanan tertinggi terjadi pada Januari (0,91%) dan Maret (0,80%). November 2026 justru deflasi 0,42%, terdalam sepanjang 2026, karena turunnya harga emas perhiasan (andil −0,13 poin), ikan bandeng (−0,11), dan ikan cakalang (−0,06); tomat masih menjadi pendorong (0,08).",
+      src: ["INF11", "DATA"]
     },
     "ch-08-006": {
       arti: "Inflasi m-to-m setiap bulan tahun 2020.",
@@ -693,14 +694,14 @@ window.PST_MAKRO_TAFSIR = {
       src: ["INF", "DATA"]
     },
     "ch-08-015": {
-      arti: "Sumbangan (persen poin) komoditas terhadap inflasi y-on-y; positif = pendorong, negatif = penahan (data September 2026).",
-      tafsir: "Pada September 2026 pendorong utama adalah emas perhiasan (0,46 poin), ikan bandeng (0,25), ikan cakalang (0,21), dan minyak goreng (0,21); penahan terbesar tomat (−0,23). Menurut BRS Oktober 2026, pendorong utama bergeser ke cabai rawit (0,25), ikan cakalang (0,22), dan minyak goreng (0,21).",
-      src: ["DATA", "INF"]
+      arti: "Sumbangan (persen poin) komoditas terhadap inflasi y-on-y; positif = pendorong, negatif = penahan (data November 2026).",
+      tafsir: "Pada November 2026 pendorong utama inflasi tahunan adalah tomat (0,33 poin), ikan layang (0,30), cabai rawit (0,23), dan minyak goreng (0,22), hampir seluruhnya bahan makanan. Penahan terbesar telur ayam ras (−0,07), disusul beras dan bawang merah (masing-masing −0,02). Dibanding September, emas perhiasan dan ikan bandeng tidak lagi menjadi pendorong utama.",
+      src: ["DATA", "INF11"]
     },
     "ch-08-016": {
-      arti: "Sumbangan (persen poin) komoditas terhadap inflasi m-to-m (data September 2026).",
-      tafsir: "Pada September 2026 cabai rawit menjadi pendorong terbesar (0,11 poin), disusul ikan bandeng (0,07) dan bahan bakar rumah tangga (0,06). Komoditas hortikultura dan ikan segar paling sering menggerakkan inflasi bulanan.",
-      src: ["DATA"]
+      arti: "Sumbangan (persen poin) komoditas terhadap inflasi m-to-m (data November 2026).",
+      tafsir: "Pada November 2026 penahan jauh lebih kuat daripada pendorong: emas perhiasan (−0,13 poin), ikan bandeng (−0,11), dan ikan cakalang (−0,06) membuat IHK turun 0,42%. Pendorong terbesar hanya tomat (0,08) serta sayuran seperti bayam, kangkung, dan wortel (masing-masing 0,02). Komoditas hortikultura dan ikan segar paling sering menggerakkan inflasi bulanan.",
+      src: ["DATA", "INF11"]
     },
 
     // 09 Pariwisata
@@ -733,7 +734,7 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-10-002": {
       arti: "Produksi beras hasil konversi dari produksi gabah, untuk konsumsi pangan penduduk.",
-      tafsir: "Produksi beras 2026 sebesar 427,78 ribu ton, turun dari 512,90 ribu ton (2025, angka revisi), searah dengan turunnya produksi gabah.",
+      tafsir: "Produksi beras 2026 sebesar 427,78 ribu ton, turun dari 512,90 ribu ton (2025, angka revisi), searah dengan turunnya produksi gabah. Seluruh seri memakai faktor konversi gabah ke beras terbaru, sehingga angka 2020–2024 lebih rendah daripada yang terbit sebelumnya; puncaknya tetap 2022 (525,62 ribu ton).",
       src: ["PADI"]
     },
     "ch-10-003": {
