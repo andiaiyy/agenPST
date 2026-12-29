@@ -9,7 +9,12 @@ window.PST_MAKRO_TAFSIR = {
     TW3: "BRS No. 17/12/7311, Pertumbuhan Ekonomi Kabupaten Bone Triwulan III-2026 (7 Desember 2026)",
     TPT: "BRS No. 18/12/7311, Keadaan Ketenagakerjaan Kabupaten Bone Agustus 2026 (15 Desember 2026)",
     INF: "BRS Perkembangan Indeks Harga Konsumen Watampone Oktober 2026 (2 November 2026)",
-    PADI: "Luas Panen dan Produksi Padi di Kabupaten Bone 2026 (Angka Sementara), BPS Kabupaten Bone"
+    PADI: "Luas Panen dan Produksi Padi di Kabupaten Bone 2026 (Angka Sementara), BPS Kabupaten Bone",
+    BDA: "Kabupaten Bone Dalam Angka 2026, BPS Kabupaten Bone",
+    IMSE25: "Indikator Makro Sosial Ekonomi Kabupaten Bone 2025, BPS Kabupaten Bone",
+    PDRBLU: "PDRB Kabupaten Bone Menurut Lapangan Usaha 2021–2025, BPS Kabupaten Bone",
+    PDRBP: "PDRB Kabupaten Bone Menurut Pengeluaran 2021–2025, BPS Kabupaten Bone",
+    INF25: "Inflasi Watampone 2025, BPS Kabupaten Bone"
   },
   charts: {
     // 01 Kependudukan
@@ -20,18 +25,18 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-01-002": {
       arti: "Rata-rata persentase pertambahan penduduk per tahun.",
-      tafsir: "Laju pertumbuhan terus melambat, dari 1,19% (2021) menjadi 0,86% (2026). Penduduk masih bertambah sekitar 7 ribu jiwa per tahun, tetapi dengan kecepatan yang makin pelan.",
-      src: ["DATA"]
+      tafsir: "Laju pada grafik adalah rata-rata pertumbuhan per tahun sejak SP2020 (September 2020), sehingga tampak turun dari 1,19% (2021) menjadi 0,86% (2026). Dihitung dari tahun ke tahun, pertumbuhan penduduk hampir datar: 0,89% (2021) sampai 0,83% (2026), atau bertambah sekitar 7 ribu jiwa per tahun. Pada 2024–2025 penduduk Bone tumbuh 0,84%, lebih lambat dari Sulawesi Selatan (1,05%).",
+      src: ["DATA", "IMSE25", "BDA"]
     },
     "ch-01-003": {
       arti: "Jumlah penduduk per kilometer persegi luas wilayah (luas Bone 4.559 km²).",
-      tafsir: "Kepadatan naik dari 176 menjadi 185 jiwa/km² (2020–2026) karena penduduk bertambah sementara luas wilayah tetap. Bone termasuk tiga kabupaten terluas di Sulawesi Selatan (27 kecamatan), sehingga kepadatannya masih tergolong sedang.",
-      src: ["DATA", "SD"]
+      tafsir: "Kepadatan naik dari 176 menjadi 185 jiwa/km² (2020–2026) karena penduduk bertambah sementara luas wilayah tetap. Antarkecamatan bedanya sangat jauh: Tanete Riattang paling padat (2.252 jiwa/km²), sedangkan Bontocani paling jarang (39 jiwa/km²) pada 2025.",
+      src: ["DATA", "SD", "BDA"]
     },
     "ch-01-004": {
       arti: "Banyaknya penduduk laki-laki untuk setiap 100 penduduk perempuan.",
-      tafsir: "Nilai 96,20 (2026) berarti ada sekitar 96 laki-laki untuk setiap 100 perempuan. Rasio naik perlahan dari 95,51 (2020), sehingga selisih jumlah perempuan dan laki-laki menyempit dari 18,4 ribu menjadi 16,3 ribu jiwa.",
-      src: ["DATA"]
+      tafsir: "Nilai 96,20 (2026) berarti ada sekitar 96 laki-laki untuk setiap 100 perempuan. Rasio naik perlahan dari 95,51 (2020), sehingga selisih jumlah perempuan dan laki-laki menyempit dari 18,4 ribu menjadi 16,3 ribu jiwa. Menurut umur (2025), laki-laki lebih banyak pada usia 20–34 tahun (rasio 104,2), sedangkan pada usia 65 tahun ke atas perempuan jauh lebih banyak (rasio 72,9).",
+      src: ["DATA", "IMSE25"]
     },
     "ch-01-005": {
       arti: "Perbandingan penduduk usia nonproduktif (0–14 dan 65 tahun ke atas) terhadap penduduk usia produktif (15–64 tahun), per 100 orang.",
@@ -55,15 +60,15 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-01-009": {
       arti: "Penduduk menurut kelompok umur besar: anak (0–14), usia produktif (15–64), dan lansia (65+).",
-      tafsir: "Usia produktif bertambah dari 549,24 ribu menjadi 578,59 ribu, lansia dari 67,57 ribu menjadi 81,52 ribu (naik 20,6%), sedangkan anak-anak stabil di kisaran 182–185 ribu. Lansia adalah kelompok yang tumbuh paling cepat.",
-      src: ["DATA"]
+      tafsir: "Usia produktif bertambah dari 549,24 ribu menjadi 578,59 ribu, lansia dari 67,57 ribu menjadi 81,52 ribu (naik 20,6%), sedangkan anak-anak stabil di kisaran 182–185 ribu. Lansia adalah kelompok yang tumbuh paling cepat; pada 2025 penduduk berumur 60 tahun ke atas sudah 13,85% dari total penduduk.",
+      src: ["DATA", "IMSE25"]
     },
 
     // 02 Kemiskinan & Ketimpangan
     "ch-02-001": {
       arti: "Persentase penduduk yang rata-rata pengeluaran per kapita per bulannya di bawah garis kemiskinan (P0, Susenas Maret).",
-      tafsir: "Persentase penduduk miskin turun dari 10,68% (2020) menjadi 8,99% (2026), terendah dalam periode ini. Penurunan terbesar terjadi pada 2024 (turun 0,95 poin); setelah itu melambat, hanya turun 0,14 poin pada 2026.",
-      src: ["DATA", "KONSEP"]
+      tafsir: "Persentase penduduk miskin turun dari 10,68% (2020) menjadi 8,99% (2026), terendah dalam periode ini. Penurunan terbesar terjadi pada 2024 (turun 0,95 poin); setelah itu melambat, hanya turun 0,14 poin pada 2026. Pada 2025 persentase penduduk miskin Bone (9,13%) masih di atas Sulawesi Selatan (7,60%), tertinggi ke-9 dari 24 kabupaten/kota.",
+      src: ["DATA", "KONSEP", "BDA"]
     },
     "ch-02-002": {
       arti: "Banyaknya penduduk dengan pengeluaran per kapita di bawah garis kemiskinan.",
@@ -263,8 +268,8 @@ window.PST_MAKRO_TAFSIR = {
     // 05 Pertumbuhan Ekonomi & PDRB Tahunan
     "ch-05-001": {
       arti: "Pertumbuhan PDRB atas dasar harga konstan 2010 dibanding tahun sebelumnya (* angka sementara, ** angka sangat sementara).",
-      tafsir: "Ekonomi Bone tumbuh 6,03% pada 2025, tertinggi sejak 2020 dan di atas Sulawesi Selatan (5,43%); Bone berada di peringkat 8 se-provinsi (tertinggi Sidenreng Rappang 7,71%). Pertumbuhan tertinggi dicapai Jasa Lainnya (11,15%), Jasa Keuangan (8,98%), Industri Pengolahan (8,23%), dan Pertanian (7,36%).",
-      src: ["PDRB", "SD"]
+      tafsir: "Ekonomi Bone tumbuh 6,03% pada 2025, tertinggi sejak 2020 dan di atas Sulawesi Selatan (5,43%); Bone tercepat ke-8 dari 24 kabupaten/kota (tertinggi Sidenreng Rappang 7,71%). Pertanian menjadi motor utama dengan sumbangan 3,45 poin, didukung cuaca normal yang membuat produksi padi naik 18,44% dan jagung 10,13%.",
+      src: ["PDRB", "PDRBLU", "SD"]
     },
     "ch-05-002": {
       arti: "ADHB = nilai tambah pada harga berlaku (menggambarkan besar dan struktur ekonomi); ADHK 2010 = nilai tambah pada harga tetap 2010 (untuk mengukur pertumbuhan riil).",
@@ -283,13 +288,13 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-05-005": {
       arti: "Pertumbuhan riil (ADHK) setiap lapangan usaha tahun 2025.",
-      tafsir: "Tertinggi Jasa Lainnya (11,15%), Jasa Keuangan (8,98%), Industri Pengolahan (8,23%), dan Pertanian (7,36%); hanya Pertambangan yang terkontraksi (−0,37%). Karena porsinya besar, pertumbuhan pertanian 7,36% menjadi penyumbang terbesar pertumbuhan ekonomi 2025.",
-      src: ["PDRB", "DATA"]
+      tafsir: "Tertinggi Jasa Lainnya (11,15%), seiring perjalanan wisatawan nusantara yang bertambah 20,19%, disusul Jasa Keuangan (8,98%), Industri Pengolahan (8,23%), dan Pertanian (7,36%). Hanya Pertambangan yang terkontraksi (−0,37%) karena tambang batu bara di Lamuru tutup dan pajak mineral bukan logam menurun. Karena porsinya besar, Pertanian menyumbang 3,45 poin dari pertumbuhan 6,03%.",
+      src: ["PDRB", "PDRBLU"]
     },
     "ch-05-006": {
       arti: "Nilai tambah lapangan usaha Pertanian, Kehutanan, dan Perikanan (ADHB dan ADHK).",
-      tafsir: "Nilai tambahnya mencapai Rp26,72 triliun (ADHB) pada 2025 dan tumbuh riil 7,36%, naik dari 6,22% pada 2024.",
-      src: ["PDRB", "DATA"]
+      tafsir: "Nilai tambahnya mencapai Rp26,72 triliun (ADHB) pada 2025 dan tumbuh riil 7,36%, naik dari 6,22% pada 2024. Selain padi, Bone memiliki 249 ribu ekor sapi potong dan produksi perikanan 716 ribu ton (2025).",
+      src: ["PDRB", "DATA", "BDA"]
     },
     "ch-05-007": {
       arti: "Nilai tambah lapangan usaha Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor.",
@@ -313,13 +318,13 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-05-011": {
       arti: "Porsi setiap komponen pengeluaran dalam PDRB ADHB 2025.",
-      tafsir: "Konsumsi rumah tangga 57,84% dan PMTB (investasi fisik) 34,27% menjadi penggerak utama, konsumsi pemerintah 8,60%. Jumlah komponen melebihi 100% karena net ekspor negatif (sekitar −2,1% PDRB): kebutuhan barang dan jasa Bone sebagian besar masih dipasok dari luar daerah.",
+      tafsir: "Konsumsi rumah tangga 57,84% dan PMTB (investasi fisik) 34,27% menjadi penggerak utama, konsumsi pemerintah 8,60%. Jumlah komponen melebihi 100% karena net ekspor atas dasar harga berlaku negatif (sekitar −2,1% PDRB).",
       src: ["PDRB", "DATA"]
     },
     "ch-05-012": {
       arti: "Pertumbuhan riil (ADHK) setiap komponen pengeluaran tahun 2025.",
-      tafsir: "Konsumsi rumah tangga tumbuh 4,71%, PMTB 3,47%, dan LNPRT 1,70%, sedangkan konsumsi pemerintah terkontraksi 1,33%, satu-satunya komponen yang turun.",
-      src: ["PDRB"]
+      tafsir: "Konsumsi rumah tangga tumbuh 4,71%, PMTB 3,47%, dan LNPRT 1,70%, sedangkan konsumsi pemerintah terkontraksi 1,33%, satu-satunya komponen yang turun, antara lain karena program efisiensi anggaran pemerintah pusat selama 2025.",
+      src: ["PDRB", "PDRBP"]
     },
     "ch-05-013": {
       arti: "Nilai konsumsi rumah tangga, PMTB, dan konsumsi pemerintah atas dasar harga berlaku.",
@@ -333,8 +338,8 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-05-015": {
       arti: "Perubahan inventori = perubahan stok barang; net ekspor = ekspor dikurangi impor, termasuk perdagangan antardaerah.",
-      tafsir: "Net ekspor selalu negatif, terdalam pada 2024 (−Rp2,42 triliun), lalu menyempit menjadi −Rp1,14 triliun (2025). Artinya Bone lebih banyak mendatangkan barang dan jasa dari luar daerah daripada menjualnya ke luar.",
-      src: ["DATA"]
+      tafsir: "Atas dasar harga berlaku net ekspor selalu negatif, terdalam pada 2024 (−Rp2,42 triliun) lalu menyempit menjadi −Rp1,14 triliun (2025). Atas dasar harga konstan, net ekspor 2025 justru positif (Rp1.049 miliar), jadi angka negatif ini perlu dibaca hati-hati. Pada 2025 Bone antara lain mengirim 2.787 ekor sapi ke luar daerah.",
+      src: ["DATA", "PDRBP", "BDA"]
     },
     "ch-05-016": {
       arti: "Nilai komponen pengeluaran atas dasar harga konstan 2010 (pertumbuhan riil).",
@@ -455,7 +460,7 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-06-023": {
       arti: "Porsi setiap komponen pengeluaran dalam PDRB ADHB per triwulan.",
-      tafsir: "Di setiap triwulan IV porsi konsumsi rumah tangga, PMTB, dan pemerintah naik, sementara komponen lainnya (net ekspor dan inventori) turun tajam sampai −15% hingga −23%: saat produksi lokal turun, kebutuhan dipenuhi dari luar daerah.",
+      tafsir: "Di setiap triwulan IV porsi konsumsi rumah tangga, PMTB, dan pemerintah naik, sementara komponen lainnya (net ekspor dan inventori) turun tajam sampai −15% hingga −23%, bertepatan dengan rendahnya produksi sektor primer di akhir tahun.",
       src: ["DATA"]
     },
     "ch-06-024": {
@@ -485,8 +490,8 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-06-029": {
       arti: "Pertumbuhan y-on-y konsumsi pemerintah.",
-      tafsir: "Terkontraksi pada tiga triwulan pertama 2025 (−2,99%, −6,01%, −3,16%), bertepatan dengan kebijakan efisiensi belanja pemerintah tahun 2025, lalu tumbuh 4,96% di triwulan IV.",
-      src: ["DATA"]
+      tafsir: "Terkontraksi pada tiga triwulan pertama 2025 (−2,99%, −6,01%, −3,16%), sejalan dengan program efisiensi anggaran pemerintah pusat tahun 2025, lalu tumbuh 4,96% di triwulan IV.",
+      src: ["DATA", "PDRBP"]
     },
     "ch-06-030": {
       arti: "Pertumbuhan y-on-y PMTB.",
@@ -624,8 +629,8 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-08-002": {
       arti: "Inflasi y-on-y bulan Desember, yaitu inflasi satu tahun kalender.",
-      tafsir: "Tertinggi pada 2022 (5,52%), tahun kenaikan harga BBM, dan terendah pada 2024 (1,11%). Inflasi 2025 kembali naik menjadi 2,81%.",
-      src: ["DATA"]
+      tafsir: "Tertinggi pada 2022 (5,52%), tahun kenaikan harga BBM, dan terendah pada 2024 (1,11%). Inflasi 2025 kembali naik menjadi 2,81%, sedikit di bawah gabungan Sulawesi Selatan (2,84%) dan nasional (2,92%).",
+      src: ["DATA", "INF25"]
     },
     "ch-08-003": {
       arti: "Indeks harga barang dan jasa yang dikonsumsi rumah tangga di Watampone.",
@@ -669,8 +674,8 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-08-011": {
       arti: "Inflasi m-to-m setiap bulan tahun 2025.",
-      tafsir: "Deflasi dalam pada Januari–Februari (−0,56% dan −0,98%), bertepatan dengan diskon tarif listrik awal 2025, lalu inflasi melonjak pada Maret (1,93%) dan April (1,51%) setelah diskon berakhir.",
-      src: ["DATA"]
+      tafsir: "Deflasi dalam pada Januari–Februari (−0,56% dan −0,98%), karena diskon tarif listrik (kelompok perumahan turun 16,86% y-on-y pada Februari 2025), lalu inflasi melonjak pada Maret (1,93%) dan April (1,51%) setelah diskon berakhir.",
+      src: ["DATA", "INF25"]
     },
     "ch-08-012": {
       arti: "Inflasi y-to-d per kelompok pengeluaran, Oktober 2026.",
@@ -679,8 +684,8 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-08-013": {
       arti: "Perkembangan inflasi bulanan 2026 untuk kelompok-kelompok penggerak.",
-      tafsir: "Kelompok perumahan, air, listrik, dan bahan bakar sempat tinggi di awal 2026 (sampai 21,58% di Februari) karena tahun sebelumnya ada diskon tarif listrik, lalu normal sejak April. Kelompok makanan kembali naik ke 6,98% di Oktober.",
-      src: ["DATA"]
+      tafsir: "Kelompok perumahan, air, listrik, dan bahan bakar sempat tinggi di awal 2026 (sampai 21,58% di Februari) karena efek basis: pada awal 2025 kelompok ini turun tajam akibat diskon tarif listrik, lalu normal sejak April. Kelompok makanan kembali naik ke 6,98% di Oktober.",
+      src: ["DATA", "INF25"]
     },
     "ch-08-014": {
       arti: "Inflasi y-on-y per subkelompok pengeluaran, Oktober 2026.",
@@ -701,7 +706,7 @@ window.PST_MAKRO_TAFSIR = {
     // 09 Pariwisata
     "ch-09-001": {
       arti: "Jumlah kunjungan wisatawan ke objek wisata di Kabupaten Bone menurut asal wisatawan.",
-      tafsir: "Kunjungan 2025 mencapai 117,8 ribu (lokal 70.657, domestik 47.105, mancanegara 62), dua kali lipat dari 2023 dan tertinggi dalam periode ini.",
+      tafsir: "Kunjungan 2025 mencapai 117,8 ribu (lokal 70.657, domestik 47.105, mancanegara 62), naik 40,3% dari 2024, dua kali lipat dari 2023, dan tertinggi dalam periode ini.",
       src: ["DATA"]
     },
     "ch-09-002": {
@@ -711,8 +716,8 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-09-003": {
       arti: "Persentase kamar hotel yang terisi terhadap kamar yang tersedia.",
-      tafsir: "TPK hotel nonbintang 2025 sebesar 20,77% (gabungan 23,59%): rata-rata hanya sekitar 1 dari 4–5 kamar yang terisi. Okupansi akomodasi tertinggi terjadi pada Oktober (24,27%).",
-      src: ["DATA", "SD"]
+      tafsir: "TPK hotel nonbintang 2025 sebesar 20,77% (gabungan 23,59%): rata-rata hanya sekitar 1 dari 4–5 kamar yang terisi. Okupansi akomodasi tertinggi terjadi pada Oktober (24,27%). Pada 2025 Bone memiliki 2 hotel berbintang dan 33 akomodasi lainnya (540 kamar); TPK hotel berbintang 2025 tidak dapat dirilis.",
+      src: ["DATA", "SD", "BDA"]
     },
     "ch-09-004": {
       arti: "Rata-rata jumlah malam tamu menginap di hotel.",
@@ -733,8 +738,8 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-10-003": {
       arti: "Luas lahan padi yang dipanen dalam satu tahun (sawah yang panen lebih dari sekali dihitung berulang).",
-      tafsir: "Luas panen 2026 sebesar 153,65 ribu hektare, turun 16,35% dari 183,67 ribu hektare (Sulawesi Selatan turun 9,25%); Bone masih menyumbang 16,25% luas panen provinsi. Penurunan luas panen hampir sama dengan penurunan produksi, jadi turunnya produksi terutama karena luas panen berkurang, bukan karena hasil per hektare.",
-      src: ["PADI"]
+      tafsir: "Luas panen 2026 sebesar 153,65 ribu hektare, turun 16,35% dari 183,67 ribu hektare (Sulawesi Selatan turun 9,25%); Bone masih menyumbang 16,25% luas panen provinsi. Penurunan luas panen hampir sama dengan penurunan produksi, jadi turunnya produksi terutama karena luas panen berkurang; produktivitas relatif tetap (48,66 kuintal/ha pada 2025 dan sekitar 48,5 kuintal/ha pada 2026).",
+      src: ["PADI", "IMSE25"]
     },
     "ch-10-004": {
       arti: "Luas sawah (lahan baku) yang ditetapkan Kementerian ATR/BPN.",
