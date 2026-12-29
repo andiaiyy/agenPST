@@ -5,6 +5,7 @@
 !app.js
 !data.js
 !data-makro.js
+!data-interpretasi.js
 !viz-core.js
 !vendor/
 !vendor/chart.umd.js

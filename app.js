@@ -2864,6 +2864,7 @@
       }
       pop.hidden = false;
       btn.setAttribute("aria-expanded", "true");
+      if (o.place) o.place(pop);
       morphBox(pop, btn, { radius: o.radius });
       if (o.onOpen) o.onOpen(pop);
       window.addEventListener("hashchange", close, { once: true });
@@ -3343,6 +3344,97 @@
       bindPopover(wrap.querySelector("button[aria-controls]"), wrap.querySelector(".qr-help-pop"), { radius: 12 });
     });
   }
+
+  // Interpretasi per grafik: muncul saat kursor di atas judul grafik (desktop) atau judul diketuk (HP)
+  const TAFSIR = window.PST_MAKRO_TAFSIR || null;
+
+  function vizTitleHtml(ch) {
+    const t = TAFSIR && TAFSIR.charts && TAFSIR.charts[ch.id];
+    const title = escapeHtml(ch.title);
+    if (!t) return `<h3 class="viz-title" title="${title}">${title}</h3>`;
+    const id = `tafsir-${ch.id}`;
+    const src = (t.src || []).map((k) => (TAFSIR.sumber && TAFSIR.sumber[k]) || k);
+    return `
+      <div class="qr-help-wrap viz-tafsir js-tafsir">
+        <h3 class="viz-title"><button type="button" class="viz-tafsir-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="${id}">${title}</button></h3>
+        <div class="qr-help-pop viz-tafsir-pop" id="${id}" role="dialog" aria-label="Interpretasi: ${title}" hidden>
+          <p class="viz-tafsir-head">${title}</p>
+          <h3>Artinya</h3><p>${escapeHtml(t.arti)}</p>
+          <h3>Interpretasi</h3><p>${escapeHtml(t.tafsir)}</p>
+          <h3>Sumber</h3><ul>${src.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
+        </div>
+      </div>`;
+  }
+
+  // Geser pop-up ke dalam layar sebelum animasinya diukur
+  function placeInViewport(pop) {
+    pop.style.left = "";
+    pop.style.right = "";
+    const vw = document.documentElement.clientWidth;
+    const r = pop.getBoundingClientRect();
+    let shift = 0;
+    if (r.right > vw - 8) shift = vw - 8 - r.right;
+    if (r.left + shift < 8) shift = 8 - r.left;
+    if (shift) {
+      pop.style.left = `${pop.offsetLeft + shift}px`;
+      pop.style.right = "auto";
+    }
+  }
+
+  function bindTafsirs(root) {
+    if (!root) return;
+    root.querySelectorAll(".js-tafsir").forEach((wrap) => {
+      if (wrap.dataset.bound) return;
+      wrap.dataset.bound = "1";
+      const btn = wrap.querySelector(".viz-tafsir-btn");
+      const pop = wrap.querySelector(".qr-help-pop");
+      bindPopover(btn, pop, { radius: 12, place: placeInViewport });
+      const isOpen = () => btn.getAttribute("aria-expanded") === "true";
+      let viaHover = false;
+      let synthetic = false;
+      let tIn = 0;
+      let tOut = 0;
+      const toggle = () => {
+        synthetic = true;
+        btn.click();
+        synthetic = false;
+      };
+      // Klik saat pop-up terbuka karena hover: biarkan tetap terbuka (disematkan)
+      wrap.addEventListener(
+        "click",
+        (e) => {
+          if (synthetic || !btn.contains(e.target)) return;
+          if (viaHover && isOpen()) {
+            viaHover = false;
+            e.stopPropagation();
+            return;
+          }
+          viaHover = false;
+        },
+        true
+      );
+      wrap.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        clearTimeout(tOut);
+        if (isOpen()) return;
+        tIn = setTimeout(() => {
+          if (isOpen()) return;
+          viaHover = true;
+          toggle();
+        }, 180);
+      });
+      wrap.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "mouse") return;
+        clearTimeout(tIn);
+        if (!viaHover || !isOpen()) return;
+        tOut = setTimeout(() => {
+          if (!viaHover || !isOpen()) return;
+          viaHover = false;
+          toggle();
+        }, 220);
+      });
+    });
+  }
   function bindMakroDashboard() {
     const root = dom.readerContainer.querySelector(".dash");
     if (!root) return;
@@ -3760,7 +3852,7 @@
                       (ch) => `
                     <figure class="viz-card span-${ch.span || 1} viz-form-${window.PSTViz.form(ch)}" style="--h:${vizDefaultHeight(ch)}px;">
                       <figcaption class="viz-head">
-                        <h3 class="viz-title" title="${escapeHtml(ch.title)}">${escapeHtml(ch.title)}</h3>
+                        ${vizTitleHtml(ch)}
                         ${ch.unit ? `<span class="viz-unit">${escapeHtml(ch.unit)}</span>` : ""}
                         ${ch.zoom ? `<button type="button" class="viz-zoom-reset" data-zoom-reset="${ch.id}" hidden>Reset zoom</button>` : ""}
                         <button type="button" class="viz-x" data-expand-chart="${ch.id}" title="Perbesar" aria-label="Perbesar grafik ${escapeHtml(ch.title)}">
@@ -3903,6 +3995,7 @@
     document.title = `Makro ${topic.nomor}: ${topic.judul} · MACCA PST`;
 
     bindInfoHelps(dom.readerContainer);
+    bindTafsirs(dom.readerContainer);
     playMakroSheetIntro();
 
     // Render Chart.js visualizations

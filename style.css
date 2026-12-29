@@ -5608,3 +5608,49 @@ body.medit-open { overflow: hidden; }
     color: var(--text-muted);
   }
 }
+
+/* Interpretasi per grafik: judul grafik jadi pemicu pop-up (hover di desktop, ketuk di HP) */
+.viz-tafsir { min-width: 0; flex: 0 1 auto; display: flex; }
+.viz-tafsir .viz-title { min-width: 0; }
+.viz-tafsir-btn {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: help;
+  text-decoration: underline dotted color-mix(in srgb, var(--viz-accent) 55%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.viz-tafsir-btn:hover,
+.viz-tafsir-btn[aria-expanded="true"] { color: var(--viz-accent); text-decoration-color: var(--viz-accent); }
+.viz-tafsir-btn:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: 2px; border-radius: 4px; }
+.viz-card:has(.viz-tafsir-btn[aria-expanded="true"]) { z-index: 6; }
+.viz-tafsir-pop {
+  left: 0;
+  top: calc(100% + 6px);
+  width: min(400px, calc(100vw - 16px));
+  white-space: normal;
+  cursor: auto;
+}
+.viz-tafsir-pop .viz-tafsir-head { margin: 0 0 10px; font-size: 0.86rem; font-weight: 700; line-height: 1.35; color: var(--text-primary); }
+.viz-tafsir-pop h3 {
+  margin: 0 0 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.viz-tafsir-pop p { margin: 0 0 10px; font-size: 0.82rem; line-height: 1.55; color: var(--text-primary); }
+.viz-tafsir-pop ul { font-size: 0.74rem; line-height: 1.45; color: var(--text-muted); }
+@media (max-width: 600px) { .viz-tafsir-pop { left: 0; right: auto; } }
+@media print { .viz-tafsir-btn { text-decoration: none; } }
