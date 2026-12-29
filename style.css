@@ -82,8 +82,8 @@
   --radius-md: 10px;
   --radius-lg: 14px;
   --sidebar-width: 320px;
-  --topbar-row: 48px;
-  --tabbar-row: 58px;
+  --topbar-row: 60px;
+  --tabbar-row: 0px;
   --topbar-height: calc(var(--topbar-row) + var(--tabbar-row));
   --ribbon-height: 0px;
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif;
@@ -259,16 +259,31 @@ button, input, textarea {
   --seg-active-ink: #111111;
 }
 
+/* Satu baris dengan judul dan tombol tema: kapsul di tengah kepala situs */
 .topbar-tabs {
-  flex: 0 0 100%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
+  align-items: center;
   justify-content: center;
-  height: var(--tabbar-row);
+  height: var(--topbar-row);
+}
+/* HP: judul + kapsul + tombol tema tidak muat satu baris; kapsul turun tepat di bawah judul */
+@media (max-width: 639px) {
+  :root { --topbar-row: 50px; --tabbar-row: 54px; }
+  .topbar-tabs {
+    position: static;
+    transform: none;
+    flex: 0 0 100%;
+    align-items: flex-start;
+    height: var(--tabbar-row);
+  }
 }
 
 .mode-switcher {
   display: inline-flex;
-  align-self: flex-start;
   max-width: 100%;
   padding: 5px;
   gap: 4px;
@@ -3450,6 +3465,8 @@ body.is-landing .topbar-left { display: none; }
 }
 
 .landing-modes .topbar-tabs {
+  position: static;
+  transform: none;
   flex: none;
   height: auto;
 }
