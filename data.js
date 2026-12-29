@@ -1632,43 +1632,43 @@ window.PST_HANDBOOK_DATA = {
                                                                          [
                                                                              "Statistik Sosial",
                                                                              "Penduduk, pendidikan, kesehatan, kemiskinan, IPM, ketenagakerjaan",
-                                                                             "[isi]",
-                                                                             "[isi]"
+                                                                             "Sri Wahyuningsih, SST, M.Si.",
+                                                                             "0852-1111-7998"
                                                                          ],
                                                                          [
                                                                              "Statistik Produksi",
                                                                              "Pertanian, peternakan, perikanan, industri, konstruksi",
-                                                                             "[isi]",
-                                                                             "[isi]"
+                                                                             "Syahriani S, S.Si, M.Si",
+                                                                             "0811-3373-018"
                                                                          ],
                                                                          [
                                                                              "Statistik Distribusi",
                                                                              "Harga, inflasi Watampone, perdagangan, jasa",
-                                                                             "[isi]",
-                                                                             "[isi]"
+                                                                             "Syamsinar, S.Si., M.Pd.",
+                                                                             "0858-1464-9800"
                                                                          ],
                                                                          [
                                                                              "Neraca Wilayah dan Analisis Statistik",
                                                                              "PDRB, indikator makro ekonomi",
-                                                                             "[isi]",
-                                                                             "[isi]"
+                                                                             "A. Syahriani, S.Si M.Si",
+                                                                             "0896-7891-3808"
                                                                          ],
                                                                          [
                                                                              "IPDS",
                                                                              "Website, publikasi, peta wilkerstat, layanan PST",
-                                                                             "[isi]",
-                                                                             "[isi]"
+                                                                             "Ryanda Inggita Sistha, SST",
+                                                                             "0856-3654-380"
                                                                          ],
                                                                          [
                                                                              "Supervisor PST",
                                                                              "Pengaduan, kasus khusus, eskalasi",
-                                                                             "[isi]",
-                                                                             "[isi]"
+                                                                             "Andi Bulkis, S.Sos",
+                                                                             "0852-9877-3200"
                                                                          ]
                                                                      ]
                                                         }
                                                     ],
-                                         "plainText":  "Fungsi | Contoh data | Nama petugas | Kontak\nStatistik Sosial | Penduduk, pendidikan, kesehatan, kemiskinan, IPM, ketenagakerjaan | [isi] | [isi]\nStatistik Produksi | Pertanian, peternakan, perikanan, industri, konstruksi | [isi] | [isi]\nStatistik Distribusi | Harga, inflasi Watampone, perdagangan, jasa | [isi] | [isi]\nNeraca Wilayah dan Analisis Statistik | PDRB, indikator makro ekonomi | [isi] | [isi]\nIPDS | Website, publikasi, peta wilkerstat, layanan PST | [isi] | [isi]\nSupervisor PST | Pengaduan, kasus khusus, eskalasi | [isi] | [isi]"
+                                         "plainText":  "Fungsi | Contoh data | Nama petugas | Kontak\nStatistik Sosial | Penduduk, pendidikan, kesehatan, kemiskinan, IPM, ketenagakerjaan | Sri Wahyuningsih, SST, M.Si. | 0852-1111-7998\nStatistik Produksi | Pertanian, peternakan, perikanan, industri, konstruksi | Syahriani S, S.Si, M.Si | 0811-3373-018\nStatistik Distribusi | Harga, inflasi Watampone, perdagangan, jasa | Syamsinar, S.Si., M.Pd. | 0858-1464-9800\nNeraca Wilayah dan Analisis Statistik | PDRB, indikator makro ekonomi | A. Syahriani, S.Si M.Si | 0896-7891-3808\nIPDS | Website, publikasi, peta wilkerstat, layanan PST | Ryanda Inggita Sistha, SST | 0856-3654-380\nSupervisor PST | Pengaduan, kasus khusus, eskalasi | Andi Bulkis, S.Sos | 0852-9877-3200"
                                      },
                                      {
                                          "id":  "bab-11-57",

@@ -578,7 +578,7 @@
     if (["17", "41"].includes(num)) {
       badges.push({ label: "Rahasia · Pasal 21 UU 16/1997", tone: "red" });
     }
-    if (["04", "21", "26", "29", "31", "56"].includes(num)) {
+    if (["04", "21", "26", "29", "31"].includes(num)) {
       badges.push({ label: "Perlu Konfirmasi / Isian Lokal", tone: "amber" });
     }
     return badges;
