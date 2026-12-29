@@ -3292,7 +3292,12 @@ body.is-landing .reader-container {
   z-index: 2;
   width: min(620px, calc(100% - 40px));
   margin: 0 auto;
-  padding: clamp(120px, 24vh, 220px) 0 96px;
+  /* Judul + kartu cari tepat di tengah layar (saat diam). Pakai jarak atas, bukan flex-center,
+     agar judul tidak melompat ke atas ketika daftar hasil muncul di bawah kotak ketik.
+     --landing-block = tinggi judul + kartu, diukur di browser. */
+  --landing-block: 240px;
+  padding: max(32px, calc((100vh - var(--ribbon-height) - var(--landing-block)) / 2)) 0 96px;
+  padding-top: max(32px, calc((100svh - var(--ribbon-height) - var(--landing-block)) / 2));
   text-align: center;
 }
 
@@ -3473,7 +3478,7 @@ body.is-landing .topbar-left { display: none; }
 
 @media (max-width: 600px) {
   .landing-inner {
-    padding-top: 22vh;
+    --landing-block: 210px;
   }
 
   .landing-box {
@@ -3484,6 +3489,12 @@ body.is-landing .topbar-left { display: none; }
   .landing-field {
     min-height: 52px;
     padding-left: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .landing-inner {
+    --landing-block: 248px;
   }
 }
 
