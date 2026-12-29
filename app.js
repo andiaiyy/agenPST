@@ -3359,7 +3359,7 @@
         <h3 class="viz-title"><button type="button" class="viz-tafsir-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="${id}">${title}</button></h3>
         <div class="qr-help-pop viz-tafsir-pop" id="${id}" role="dialog" aria-label="Interpretasi: ${title}" hidden>
           <p class="viz-tafsir-head">${title}</p>
-          <h3>Interpretasi</h3><p>${escapeHtml(t.tafsir)}</p>
+          <p>${escapeHtml(t.tafsir)}</p>
           <h3>Sumber</h3><ul>${src.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
         </div>
       </div>`;
@@ -3372,7 +3372,7 @@
     const src = (t.src || []).map((k) => (TAFSIR.sumber && TAFSIR.sumber[k]) || k);
     return `
       <section class="vizx-tafsir" aria-label="Interpretasi grafik">
-        <h3>Interpretasi</h3><p>${escapeHtml(t.tafsir)}</p>
+        <p>${escapeHtml(t.tafsir)}</p>
         <h3>Sumber</h3><ul>${src.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
       </section>`;
   }
