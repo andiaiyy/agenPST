@@ -4304,7 +4304,7 @@
     dom.readerContainer.innerHTML = `
       <section class="landing">
         <div class="landing-inner">
-          <h1 class="landing-title">Tanya pedoman.</h1>
+          <h1 class="landing-title">Tanya MACCA PST</h1>
           <div class="landing-box-wrap">
           <div class="landing-aura" aria-hidden="true"><span class="aura-b"></span><span class="aura-g"></span><span class="aura-o"></span></div>
           <form class="landing-box" id="landingForm" role="search" autocomplete="off">
