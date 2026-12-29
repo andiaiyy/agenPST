@@ -3404,7 +3404,17 @@ body.is-landing .reader-container {
 }
 
 /* Dua pilihan mode di bawah kotak ketik: ikon di atas label, tanpa kapsul */
-body.is-landing { --topbar-height: var(--topbar-row); }
+/* Halaman Cari tanpa kepala situs (judulnya sudah "Tanya MACCA PST"):
+   hanya tombol tema yang mengambang di kanan atas */
+body.is-landing { --topbar-height: 0px; }
+body.is-landing .topbar {
+  left: auto;
+  height: auto;
+  padding: 6px 12px;
+  background: transparent;
+  border-bottom: 0;
+}
+body.is-landing .topbar-left { display: none; }
 
 .landing-box {
   padding: 14px;
