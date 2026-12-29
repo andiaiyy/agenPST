@@ -4076,8 +4076,107 @@
     return Number(v).toLocaleString("id-ID", { maximumFractionDigits: 6 });
   }
 
+  // Edit Data dikunci kata sandi (disimpan sebagai hash SHA-256); terbuka sampai tab ditutup
+  const EDIT_PASS_HASH = "df3e59b66c429e0d09d2029c923425c39d57c2e05b7a1a1329ceaa3630b294aa";
+  const EDIT_UNLOCK_KEY = "pst_makro_edit_ok";
+
+  function isEditUnlocked() {
+    try {
+      return sessionStorage.getItem(EDIT_UNLOCK_KEY) === EDIT_PASS_HASH;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function sha256Hex(text) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function askEditPassword(origin, onOk) {
+    const existing = document.querySelector(".medit-backdrop");
+    if (existing) existing.remove();
+    const lastFocus = document.activeElement;
+    const wrap = document.createElement("div");
+    wrap.className = "medit-backdrop";
+    wrap.innerHTML = `
+      <form class="medit medit-pass" role="dialog" aria-modal="true" aria-labelledby="meditPassTitle" novalidate>
+        <header class="medit-head">
+          <div>
+            <p class="medit-kicker">Edit Data</p>
+            <h2 class="medit-title" id="meditPassTitle">Masukkan kata sandi</h2>
+          </div>
+          <button type="button" class="medit-x" data-act="cancel" aria-label="Tutup">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </header>
+        <div class="medit-body">
+          <label class="medit-pick"><span>Kata sandi</span><input type="password" data-pass autocomplete="current-password" required /></label>
+          <p class="medit-pass-err" data-err role="alert" hidden>Kata sandi salah.</p>
+        </div>
+        <footer class="medit-foot">
+          <div class="medit-foot-l"></div>
+          <div class="medit-foot-r">
+            <button type="button" class="btn-outline btn-sm" data-act="cancel">Batal</button>
+            <button type="submit" class="btn-primary btn-sm">Buka</button>
+          </div>
+        </footer>
+      </form>`;
+    document.body.appendChild(wrap);
+    document.body.classList.add("medit-open");
+    const form = wrap.querySelector("form");
+    const input = wrap.querySelector("[data-pass]");
+    const err = wrap.querySelector("[data-err]");
+    morphBox(form, origin, { radius: 16 });
+    input.focus({ preventScroll: true });
+
+    const close = () => {
+      document.removeEventListener("keydown", onKey);
+      wrap.remove();
+      if (!document.querySelector(".medit-backdrop")) document.body.classList.remove("medit-open");
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    wrap.addEventListener("click", (e) => {
+      if (e.target === wrap || e.target.closest("[data-act='cancel']")) {
+        close();
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+    });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let ok = false;
+      try {
+        ok = (await sha256Hex(input.value)) === EDIT_PASS_HASH;
+      } catch (_) {
+        ok = false;
+      }
+      if (!ok) {
+        err.hidden = false;
+        input.value = "";
+        input.focus();
+        return;
+      }
+      try {
+        sessionStorage.setItem(EDIT_UNLOCK_KEY, EDIT_PASS_HASH);
+      } catch (_) {}
+      close();
+      onOk();
+    });
+  }
+
   function openMakroEditor(topic, origin) {
     if (!topic || !Array.isArray(topic.charts)) return;
+    if (!isEditUnlocked()) {
+      askEditPassword(origin, () => openMakroEditor(topic, origin));
+      return;
+    }
     const existing = document.querySelector(".medit-backdrop");
     if (existing) existing.remove();
 
