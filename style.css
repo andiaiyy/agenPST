@@ -229,16 +229,24 @@ button, input, textarea {
 .topbar-left { flex: 1 1 auto; }
 .topbar-right { flex: 0 0 auto; justify-content: flex-end; }
 
+/* Sama dengan judul halaman Cari: teks putih di blok merah bata yang sedikit miring */
 .site-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--text-primary);
+  display: inline-block;
+  padding: 0.08em 0.3em 0.14em;
+  background: #8b2a1e;
+  color: #ffffff;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+  transform: rotate(-2deg);
+  transition: background-color 0.16s ease;
 }
-.site-title:hover { color: var(--text-secondary); text-decoration: none; }
-.site-title:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: 3px; border-radius: 4px; }
+.site-title:hover { background: #a03424; color: #ffffff; text-decoration: none; }
+.site-title:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: 3px; }
 
 /* Bilah tab mode: kapsul abu-abu, ikon di samping label; tab aktif = pil gelap
    (mode gelap: kebalikannya, pil terang). Dipakai di kepala situs dan di kartu Cari. */
