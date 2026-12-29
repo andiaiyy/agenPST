@@ -914,8 +914,8 @@
   // =========================================================================
   function makroChartPalette(isDark) {
     return isDark
-      ? { a: "#8098ff", a2: "#5468c4", a3: "#2f3a6e", ink: "#eef0f6", mute: "#525c70", neg: "#fb923c", text: "#cbd2e1", soft: "#8792a8", grid: "rgba(148,163,184,0.14)", axis: "rgba(148,163,184,0.3)", inkLine: "#c3ccff", card: "#1a1d26", shadow: "rgba(0,0,0,0.45)" }
-      : { a: "#3d5cff", a2: "#9fb2ff", a3: "#d9e1ff", ink: "#141a2e", mute: "#c3c9d6", neg: "#ff8a4c", text: "#3b4459", soft: "#8a93a8", grid: "rgba(61,92,255,0.10)", axis: "rgba(20,26,46,0.15)", inkLine: "#1f2a6b", card: "#ffffff", shadow: "rgba(40,56,140,0.22)" };
+      ? { a: "#5aa2ff", a2: "#2f6fc4", a3: "#1d3a63", ink: "#eef0f6", mute: "#525c70", neg: "#fb923c", text: "#cbd2e1", soft: "#8792a8", grid: "rgba(148,163,184,0.14)", axis: "rgba(148,163,184,0.3)", inkLine: "#bcdcff", card: "#1a1d26", shadow: "rgba(0,0,0,0.45)" }
+      : { a: "#1a66db", a2: "#8ab8f5", a3: "#d4e5fc", ink: "#141a2e", mute: "#c3c9d6", neg: "#ff8a4c", text: "#3b4459", soft: "#8a93a8", grid: "rgba(31,111,235,0.10)", axis: "rgba(20,26,46,0.15)", inkLine: "#0b3d82", card: "#ffffff", shadow: "rgba(25,75,150,0.22)" };
   }
 
   function hexAlpha(hex, alpha) {
@@ -2599,7 +2599,7 @@
     const color =
       tone ||
       getComputedStyle(document.documentElement).getPropertyValue("--viz-accent").trim() ||
-      "#3d5cff";
+      "#1a66db";
     const big = el.offsetWidth > 180;
     el.animate(
       [
