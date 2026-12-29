@@ -1798,11 +1798,6 @@ window.PST_HANDBOOK_DATA = {
                                                                               "plain":  "Buku tamu elektronik dan tautan SKD/SKM siap."
                                                                           },
                                                                           {
-                                                                              "id":  "check-59-5",
-                                                                              "text":  "Publikasi terbaru terpajang di rak.",
-                                                                              "plain":  "Publikasi terbaru terpajang di rak."
-                                                                          },
-                                                                          {
                                                                               "id":  "check-59-6",
                                                                               "text":  "WhatsApp layanan dan email sudah dicek.",
                                                                               "plain":  "WhatsApp layanan dan email sudah dicek."
@@ -1820,7 +1815,7 @@ window.PST_HANDBOOK_DATA = {
                                                                       ]
                                                         }
                                                     ],
-                                         "plainText":  "Ruang PST bersih, rapi, dan papan informasi terpasang.\nKomputer layanan menyala dan internet lancar.\nWebsite BPS, PST online, dan Silastik bisa dibuka.\nBuku tamu elektronik dan tautan SKD/SKM siap.\nPublikasi terbaru terpajang di rak.\nWhatsApp layanan dan email sudah dicek.\nRekap harian terisi sebelum layanan ditutup.\nPesan online yang belum selesai sudah ditandai."
+                                         "plainText":  "Ruang PST bersih, rapi, dan papan informasi terpasang.\nKomputer layanan menyala dan internet lancar.\nWebsite BPS, PST online, dan Silastik bisa dibuka.\nBuku tamu elektronik dan tautan SKD/SKM siap.\nWhatsApp layanan dan email sudah dicek.\nRekap harian terisi sebelum layanan ditutup.\nPesan online yang belum selesai sudah ditandai."
                                      },
                                      {
                                          "id":  "bab-11-60",
