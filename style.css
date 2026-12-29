@@ -83,7 +83,7 @@
   --radius-lg: 14px;
   --sidebar-width: 320px;
   --topbar-row: 48px;
-  --tabbar-row: 74px;
+  --tabbar-row: 58px;
   --topbar-height: calc(var(--topbar-row) + var(--tabbar-row));
   --ribbon-height: 0px;
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif;
@@ -240,7 +240,25 @@ button, input, textarea {
 .site-title:hover { color: var(--text-secondary); text-decoration: none; }
 .site-title:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: 3px; border-radius: 4px; }
 
-/* Bilah tab: kapsul, ikon di atas label; tab aktif gelap dengan ikon terisi */
+/* Bilah tab mode: kapsul abu-abu, ikon di samping label; tab aktif = pil gelap
+   (mode gelap: kebalikannya, pil terang). Dipakai di kepala situs dan di kartu Cari. */
+:root {
+  --seg-bg: #ececec;
+  --seg-border: #e2e2e2;
+  --seg-ink: #1a1a1a;
+  --seg-hover: rgba(0, 0, 0, 0.05);
+  --seg-active-bg: #1c1c1e;
+  --seg-active-ink: #ffffff;
+}
+[data-theme="dark"] {
+  --seg-bg: #1f1f1f;
+  --seg-border: #2c2c2c;
+  --seg-ink: #e5e5e5;
+  --seg-hover: rgba(255, 255, 255, 0.06);
+  --seg-active-bg: #f5f5f5;
+  --seg-active-ink: #111111;
+}
+
 .topbar-tabs {
   flex: 0 0 100%;
   display: flex;
@@ -249,45 +267,51 @@ button, input, textarea {
 }
 
 .mode-switcher {
-  display: flex;
+  display: inline-flex;
   align-self: flex-start;
-  width: min(440px, 100%);
+  max-width: 100%;
   padding: 5px;
   gap: 4px;
-  border-radius: 24px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 24px -14px rgba(0, 0, 0, 0.22);
+  border-radius: 999px;
+  background: var(--seg-bg);
+  border: 1px solid var(--seg-border);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 18px -10px rgba(0, 0, 0, 0.18);
 }
 
 .mode-tab {
-  flex: 1 1 0;
+  flex: 0 1 auto;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 5px 8px 4px;
+  gap: 8px;
+  padding: 8px 18px;
   border: 0;
-  border-radius: 19px;
+  border-radius: 999px;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--seg-ink);
   font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
-  transition: color 0.16s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
-.mode-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mode-tab svg { flex: 0 0 auto; }
+.mode-tab svg { flex: 0 0 auto; width: 18px; height: 18px; }
+.mode-tab span { overflow: hidden; text-overflow: ellipsis; }
 .mode-tab .ico-fill { display: none; }
-.mode-tab:hover { color: var(--text-secondary); }
-.mode-tab.active { color: var(--text-primary); font-weight: 750; }
+.mode-tab:hover { background: var(--seg-hover); }
+.mode-tab.active {
+  background: var(--seg-active-bg);
+  color: var(--seg-active-ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
 .mode-tab.active .ico-line { display: none; }
 .mode-tab.active .ico-fill { display: block; }
-.mode-tab:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: -2px; }
+.mode-tab:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: 2px; }
+@media (max-width: 400px) {
+  .mode-tab { gap: 6px; padding: 8px 12px; font-size: 0.85rem; }
+}
 
 /* Reading Progress Bar */
 .reading-progress-track {
@@ -3403,7 +3427,6 @@ body.is-landing .reader-container {
   color: var(--text-muted);
 }
 
-/* Dua pilihan mode di bawah kotak ketik: ikon di atas label, tanpa kapsul */
 /* Halaman Cari tanpa kepala situs (judulnya sudah "Tanya MACCA PST"):
    hanya tombol tema yang mengambang di kanan atas */
 body.is-landing { --topbar-height: 0px; }
@@ -3421,41 +3444,15 @@ body.is-landing .topbar-left { display: none; }
   border-radius: 32px;
 }
 
+/* Pilihan mode di bawah kotak ketik: kapsul yang sama dengan kepala situs, di tengah */
 .landing-modes {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .landing-modes .topbar-tabs {
   flex: none;
   height: auto;
 }
-
-.landing-modes .mode-switcher {
-  width: 100%;
-  padding: 0;
-  gap: 8px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.landing-modes .mode-tab {
-  gap: 6px;
-  min-height: 72px;
-  padding: 10px 8px;
-  border-radius: 22px;
-  font-size: 0.86rem;
-  transition: color 0.16s ease, background-color 0.16s ease;
-}
-
-.landing-modes .mode-tab:hover {
-  background: var(--bg-hover);
-  color: var(--text-primary);
-}
-
-.landing-modes .mode-tab:hover .ico-line { display: none; }
-.landing-modes .mode-tab:hover .ico-fill { display: block; }
 
 @media (max-width: 600px) {
   .landing-inner {
