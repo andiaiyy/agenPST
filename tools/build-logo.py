@@ -9,7 +9,7 @@ Hasil di assets/ (masing-masing versi gelap dan -light untuk mode terang):
   macca-pst-header[-light].gif  kepala situs: ditambatkan di kiri, diputar sekali, berhenti di logo M
   macca-pst[-light].png         gambar diam (logo utuh) untuk pengguna "kurangi gerakan"
 
-Mode terang: piksel krem di luar kotak biru (teks dan kotak pembuka) diganti tinta gelap;
+Mode terang: piksel krem di luar kotak biru (teks dan kotak pembuka) diganti abu-abu;
 krem di dalam kotak biru (batang logo) dibiarkan.
 
 Jika animasi sumber diganti dengan urutan berbeda, sesuaikan nomor frame di bawah.
@@ -28,7 +28,7 @@ INTRO_END = 41   # frame terakhir kotak pembuka -> logo M (masih di tengah kanva
 FULL_END = 95    # frame logo utuh setelah efek glitch: akhir versi halaman Cari
 MARK_END = 126   # frame logo M setelah teks menyusut: akhir versi kepala situs
 PAD = 15         # jarak kiri logo pada versi kepala situs (piksel kanvas)
-INK = (17, 17, 17)  # --text-primary mode terang
+INK = (110, 110, 110)  # --text-muted mode terang (#6e6e6e)
 
 
 def load_frames(path):
