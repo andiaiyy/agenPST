@@ -5742,6 +5742,8 @@ body.medit-open { overflow: hidden; }
   width: 100%;
   height: 40px;
   padding: 0 16px;
+  /* Warna pil sama, tapi beralas latar kepala situs agar animasi logo di HP tidak tembus */
+  background: linear-gradient(var(--pill-bg), var(--pill-bg)), var(--bg-body);
 }
 body.is-landing .topbar-search { display: none; }
 .topbar-results {
@@ -5758,9 +5760,11 @@ body.is-landing .topbar-search { display: none; }
   z-index: 1100;
 }
 @media (max-width: 639px) {
-  /* HP: logo dan tombol tema selebar isinya, kotak cari mengisi sisa baris (tidak turun baris) */
-  .topbar-left, .topbar-right { flex: 0 0 auto; }
-  .topbar-search { flex: 1 1 0; margin: 0 10px; }
+  /* HP: sisi kiri (logo M) dan kanan (tombol tema) sama lebar agar kotak cari tepat di tengah layar.
+     Gambar logo lebih lebar dari logo M (ruang animasi teks), jadi sisanya meluap ke bawah kotak cari. */
+  .topbar-left, .topbar-right { flex: 0 0 40px; }
+  .topbar-left { overflow: visible; }
+  .topbar-search { flex: 1 1 0; margin: 0 10px; z-index: 1; }
   .topbar-search-field { height: 38px; padding: 0 13px; }
   .topbar-search-field .search-pill-input { font-size: 16px; } /* iOS: tanpa zoom otomatis saat fokus */
   .topbar-results {
