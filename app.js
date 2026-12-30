@@ -4453,18 +4453,16 @@
     else if (nav.parentElement !== header) header.appendChild(nav);
   }
 
-  // Logo MACCA PST (dibangun oleh tools/build-logo.py): GIF diputar sekali tanpa ulang,
-  // versi gelap/terang mengikuti tema. Halaman Cari berhenti di logo utuh, kepala situs di logo M.
+  // Logo MACCA PST halaman Cari (dibangun oleh tools/build-logo.py): GIF diputar sekali tanpa ulang,
+  // versi gelap/terang mengikuti tema, berhenti di logo utuh. Kepala situs memakai logo M diam (index.html).
   // Browser memutar GIF dengan URL yang sama hanya sekali, jadi untuk memutar ulang (tiap kali
   // halaman Cari dibuka, atau tema diganti) dipakai object URL baru dari blob yang sama.
   const LOGO_FILES = {
     landing: { dark: "assets/macca-pst-once.gif", light: "assets/macca-pst-once-light.gif" },
-    header: { dark: "assets/macca-pst-header.gif", light: "assets/macca-pst-header-light.gif" },
     still: { dark: "assets/macca-pst.png", light: "assets/macca-pst-light.png" },
   };
   const logoBlobs = new Map();
   const logoObjectUrls = new WeakMap();
-  let headerLogoShown = false;
 
   function logoTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -4499,17 +4497,8 @@
     }
   }
 
-  // Kepala situs tersembunyi di halaman Cari, jadi logonya baru dipasang saat kepala situs
-  // pertama kali tampil.
-  function showHeaderLogo() {
-    if (headerLogoShown) return;
-    headerLogoShown = true;
-    showLogo(document.querySelector(".site-title img"), "header", false);
-  }
-
   // Tema diganti: tukar ke logo versi tema baru (animasinya diputar sekali lagi)
   function refreshLogosForTheme() {
-    if (headerLogoShown) showLogo(document.querySelector(".site-title img"), "header", true);
     showLogo(document.querySelector(".landing-brand img"), "landing", true);
   }
 
@@ -4809,7 +4798,6 @@
     document.body.classList.toggle("is-dashboard", resolved.type === "makro-ringkasan");
     // Mode Makro tanpa sidebar: navigasi bagian lewat kartu dashboard & dropdown breadcrumb
     document.body.classList.toggle("is-makro", String(resolved.type).startsWith("makro"));
-    if (resolved.type !== "cari") showHeaderLogo();
 
     if (resolved.type === "cari") {
       state.activeRoute = "cari";

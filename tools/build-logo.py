@@ -4,10 +4,10 @@ Bangun berkas logo situs dari satu GIF animasi sumber (assets/macca-pst.gif).
 Pakai:  python tools/build-logo.py [path-gif-sumber]
         (tanpa argumen: memakai assets/macca-pst.gif)
 
-Hasil di assets/ (masing-masing versi gelap dan -light untuk mode terang):
-  macca-pst-once[-light].gif    halaman Cari: diputar sekali, berhenti di logo utuh
-  macca-pst-header[-light].gif  kepala situs: ditambatkan di kiri, diputar sekali, berhenti di logo M
-  macca-pst[-light].png         gambar diam (logo utuh) untuk pengguna "kurangi gerakan"
+Hasil di assets/:
+  macca-pst-once[-light].gif    halaman Cari: diputar sekali, berhenti di logo utuh (gelap / terang)
+  macca-pst[-light].png         gambar diam (logo utuh) untuk pengguna "kurangi gerakan" (gelap / terang)
+  macca-pst-mark.png            kepala situs: logo M diam, dipotong pas (sama untuk kedua tema)
 
 Mode terang: piksel krem di luar kotak biru (teks dan kotak pembuka) diganti abu-abu;
 krem di dalam kotak biru (batang logo) dibiarkan.
@@ -26,8 +26,7 @@ OUT = ROOT / "assets"
 
 INTRO_END = 41   # frame terakhir kotak pembuka -> logo M (masih di tengah kanvas)
 FULL_END = 95    # frame logo utuh setelah efek glitch: akhir versi halaman Cari
-MARK_END = 126   # frame logo M setelah teks menyusut: akhir versi kepala situs
-PAD = 15         # jarak kiri logo pada versi kepala situs (piksel kanvas)
+MARK_END = 126   # frame logo M setelah teks menyusut: sumber logo kepala situs
 INK = (110, 110, 110)  # --text-muted mode terang (#6e6e6e)
 
 
@@ -89,20 +88,9 @@ def save_gif(arrays, durations, dst):
     print(f"{dst.name}: {out[0].size[0]}x{out[0].size[1]}, {len(out)} frame, {dst.stat().st_size // 1024} KB")
 
 
-def header_frames(frames):
-    """Logo ditambatkan di kiri: logo M tidak berpindah saat teks melebar lalu menyusut."""
-    mark_left = bbox_left(frames[INTRO_END][0])[0]
-    shifts = []
-    for i, (a, _) in enumerate(frames[:MARK_END + 1]):
-        shifts.append(mark_left - PAD if i <= INTRO_END else bbox_left(a)[0] - PAD)
-    width = max(bbox_left(a)[1] - s for (a, _), s in zip(frames, shifts)) + PAD
-    out = []
-    for (a, _), s in zip(frames, shifts):
-        canvas = np.zeros((a.shape[0], width, 4), np.uint8)
-        src = a[:, max(s, 0):max(s, 0) + width]
-        canvas[:, max(-s, 0):max(-s, 0) + src.shape[1]] = src[:, :width - max(-s, 0)]
-        out.append(canvas)
-    return out
+def crop_alpha(a):
+    ys, xs = np.nonzero(a[..., 3])
+    return a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 
 
 def main():
@@ -111,12 +99,13 @@ def main():
     durs = [d for _, d in frames]
 
     once = [a for a, _ in frames[:FULL_END + 1]]
-    head = header_frames(frames)
     for suffix, conv in (("", lambda a: a), ("-light", to_light)):
         save_gif([conv(a) for a in once], durs[:FULL_END + 1], OUT / f"macca-pst-once{suffix}.gif")
-        save_gif([conv(a) for a in head], durs[:MARK_END + 1], OUT / f"macca-pst-header{suffix}.gif")
         Image.fromarray(conv(frames[FULL_END][0])).save(OUT / f"macca-pst{suffix}.png", optimize=True)
         print(f"macca-pst{suffix}.png")
+    # Logo M hanya kotak biru dengan batang krem di dalamnya, jadi tidak perlu versi terang
+    Image.fromarray(crop_alpha(frames[MARK_END][0])).save(OUT / "macca-pst-mark.png", optimize=True)
+    print("macca-pst-mark.png")
 
 
 if __name__ == "__main__":

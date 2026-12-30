@@ -238,14 +238,13 @@ button, input, textarea {
 }
 .site-title img {
   display: block;
-  height: 40px;
+  height: 36px;
   width: auto;
   transition: opacity 0.16s ease;
 }
-.site-title img:not([src]) { visibility: hidden; }
 .site-title:hover img { opacity: 0.75; }
 .site-title:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: 3px; }
-@media (max-width: 639px) { .site-title img { height: 34px; } }
+@media (max-width: 639px) { .site-title img { height: 32px; } }
 
 /* Bilah tab mode: teks polos, tab nonaktif abu-abu, tab aktif lebih gelap dengan garis bawah
    yang duduk di garis batas bawah kepala situs. Dipakai juga di kartu Cari.
@@ -5760,10 +5759,8 @@ body.is-landing .topbar-search { display: none; }
   z-index: 1100;
 }
 @media (max-width: 639px) {
-  /* HP: sisi kiri (logo M) dan kanan (tombol tema) sama lebar agar kotak cari tepat di tengah layar.
-     Gambar logo lebih lebar dari logo M (ruang animasi teks), jadi sisanya meluap ke bawah kotak cari. */
+  /* HP: sisi kiri (logo M) dan kanan (tombol tema) sama lebar agar kotak cari tepat di tengah layar */
   .topbar-left, .topbar-right { flex: 0 0 40px; }
-  .topbar-left { overflow: visible; }
   .topbar-search { flex: 1 1 0; margin: 0 10px; z-index: 1; }
   .topbar-search-field { height: 38px; padding: 0 13px; }
   .topbar-search-field .search-pill-input { font-size: 16px; } /* iOS: tanpa zoom otomatis saat fokus */
