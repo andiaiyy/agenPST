@@ -3302,17 +3302,21 @@ body.is-landing .reader-container {
   z-index: 2;
   width: min(620px, calc(100% - 40px));
   margin: 0 auto;
-  /* Judul + kartu cari tepat di tengah layar (saat diam). Pakai jarak atas, bukan flex-center,
-     agar judul tidak melompat ke atas ketika daftar hasil muncul di bawah kotak ketik.
-     --landing-block = tinggi judul + kartu, diukur di browser. */
-  --landing-block: 326px;
-  padding: max(32px, calc((100vh - var(--ribbon-height) - var(--landing-block)) / 2)) 0 96px;
-  padding-top: max(32px, calc((100svh - var(--ribbon-height) - var(--landing-block)) / 2));
+  /* Logo di tengah separuh atas layar (garis 25%), kartu cari di tengah layar (garis 50%).
+     Pakai jarak atas, bukan flex-center, agar judul tidak melompat ketika daftar hasil muncul
+     di bawah kotak ketik. --landing-logo / --landing-card = tinggi logo / kartu, diukur di browser. */
+  --landing-logo: 154px;
+  --landing-card: 144px;
+  --landing-vh: calc(100vh - var(--ribbon-height));
+  padding: max(24px, calc(var(--landing-vh) / 4 - var(--landing-logo) / 2)) 0 96px;
   text-align: center;
+}
+@supports (height: 100svh) {
+  .landing-inner { --landing-vh: calc(100svh - var(--ribbon-height)); }
 }
 
 .landing-title {
-  margin: 0 0 28px;
+  margin: 0 0 max(24px, calc(var(--landing-vh) / 4 - (var(--landing-logo) + var(--landing-card)) / 2));
   font-size: clamp(2.6rem, 6vw, 4rem);
   font-weight: 400;
   letter-spacing: -0.035em;
@@ -3501,7 +3505,8 @@ body.is-landing .topbar-left { display: none; }
 
 @media (max-width: 600px) {
   .landing-inner {
-    --landing-block: 260px;
+    --landing-logo: 100px;
+    --landing-card: 132px;
   }
 
   .landing-box {
@@ -3515,11 +3520,6 @@ body.is-landing .topbar-left { display: none; }
   }
 }
 
-@media (max-width: 360px) {
-  .landing-inner {
-    --landing-block: 260px;
-  }
-}
 
 /* ==========================================================================
    Tree Sidebar
