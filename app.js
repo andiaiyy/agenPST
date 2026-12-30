@@ -4459,7 +4459,7 @@
     dom.readerContainer.innerHTML = `
       <section class="landing">
         <div class="landing-inner">
-          <h1 class="landing-title">Tanya <span class="landing-brand">MACCA PST</span></h1>
+          <h1 class="landing-title">Tanya <picture class="landing-brand"><source srcset="assets/macca-pst.png" media="(prefers-reduced-motion: reduce)" /><img src="assets/macca-pst.gif" alt="MACCA PST" width="1200" height="375" /></picture></h1>
           <div class="landing-box-wrap">
           <div class="landing-aura" aria-hidden="true"><span class="aura-b"></span><span class="aura-g"></span><span class="aura-o"></span></div>
           <form class="landing-box" id="landingForm" role="search" autocomplete="off">
