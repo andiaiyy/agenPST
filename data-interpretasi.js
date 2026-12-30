@@ -200,17 +200,17 @@ window.PST_MAKRO_TAFSIR = {
     },
     "ch-03-021": {
       arti: "Penduduk yang berusaha dibantu buruh tetap atau buruh dibayar (pemberi kerja).",
-      tafsir: "Berjumlah 12,52 ribu orang (3,0% pekerja) pada 2025. Jumlah pemberi kerja yang kecil menunjukkan usaha di Bone mayoritas berskala mikro.",
-      src: ["DATA"]
+      tafsir: "Berjumlah 12,52 ribu orang (3,0% pekerja) pada 2025 dan turun menjadi 7,57 ribu (1,81%) pada Agustus 2026. Jumlah pemberi kerja yang kecil menunjukkan usaha di Bone mayoritas berskala mikro.",
+      src: ["DATA", "TPT"]
     },
     "ch-03-022": {
       arti: "Penduduk yang bekerja pada orang lain atau instansi dengan menerima upah atau gaji tetap.",
-      tafsir: "Berjumlah 131,17 ribu orang (31,9%) pada 2025, naik tajam dari 106,68 ribu (2024). BRS Agustus 2026 mencatat porsinya naik lagi menjadi 37,21% (+5,29 poin), sehingga pekerja formal meningkat menjadi 39,02% (+4,05 poin).",
+      tafsir: "Berjumlah 131,17 ribu orang (31,9%) pada 2025, naik tajam dari 106,68 ribu (2024). BRS Agustus 2026 mencatat porsinya naik lagi menjadi 37,21% (155,54 ribu orang, +5,29 poin), sehingga pekerja formal meningkat dari 28,42% (2024) menjadi 39,02% (+4,05 poin dalam setahun). Buruh bertambah 24,37 ribu orang, jauh lebih banyak dari tambahan seluruh penduduk bekerja (7,11 ribu), sementara pekerja bebas berkurang 11,86 ribu dan pemberi kerja dengan buruh tetap berkurang 4,95 ribu; jadi kenaikan ini lebih banyak berasal dari pergeseran status daripada lapangan kerja baru. BRS tidak menyebut penyebabnya; porsi pekerja di sektor jasa ikut naik dari 36,97% (2024) menjadi 42,62% (2026).",
       src: ["DATA", "TPT"]
     },
     "ch-03-023": {
       arti: "Penduduk yang bekerja pada orang lain tanpa majikan tetap dengan upah harian atau borongan (pertanian maupun nonpertanian).",
-      tafsir: "Berjumlah 28,11 ribu orang (2025), melonjak dari 18,33 ribu (2024). Pada Agustus 2026 porsinya turun 2,95 poin, berpindah ke status buruh/karyawan.",
+      tafsir: "Berjumlah 28,11 ribu orang (2025), melonjak dari 18,33 ribu (2024). Pada Agustus 2026 turun menjadi 16,25 ribu orang (3,89%, −2,95 poin), sejalan dengan bertambahnya buruh/karyawan.",
       src: ["DATA", "TPT"]
     },
     "ch-03-024": {
@@ -222,32 +222,32 @@ window.PST_MAKRO_TAFSIR = {
     // 04 Pembangunan Manusia & Gender
     "ch-04-001": {
       arti: "Indeks gabungan capaian pembangunan manusia dari tiga dimensi: umur panjang dan hidup sehat, pengetahuan, dan standar hidup layak.",
-      tafsir: "IPM 2026 sebesar 72,60, naik 0,97 poin dan masuk kategori tinggi (70–80). Pertumbuhannya tertinggi se-Sulawesi Selatan, tetapi levelnya masih di bawah provinsi: pada 2025 Bone berada di peringkat 23 dari 24 kabupaten/kota (71,63 berbanding 75,92 untuk Sulawesi Selatan).",
+      tafsir: "IPM 2026 sebesar 72,60, naik 0,97 poin dan masuk kategori tinggi (70–80). Pertumbuhannya tertinggi se-Sulawesi Selatan, tetapi levelnya masih di bawah IPM provinsi (76,66): Bone tetap di peringkat 23 dari 24 kabupaten/kota, hanya di atas Jeneponto (71,12). Selisih dengan Sulawesi Selatan menyempit dari 4,29 poin (2025) menjadi 4,06 poin (2026).",
       src: ["IPM", "SD"]
     },
     "ch-04-002": {
       arti: "Persentase kenaikan IPM dibanding tahun sebelumnya.",
-      tafsir: "Pertumbuhan IPM 2026 sebesar 1,35%, tertinggi dalam periode ini; rata-rata 2022–2026 sebesar 1,08% per tahun. Laju ini lebih cepat dari Sulawesi Selatan (0,97%), artinya Bone sedang mengejar ketertinggalan.",
+      tafsir: "Pertumbuhan IPM 2026 sebesar 1,35%, tertinggi dalam periode ini dan tertinggi dari 24 kabupaten/kota di Sulawesi Selatan; rata-rata 2022–2026 sebesar 1,08% per tahun. Laju ini lebih cepat dari Sulawesi Selatan (0,97%), artinya Bone sedang mengejar ketertinggalan.",
       src: ["IPM", "DATA"]
     },
     "ch-04-003": {
       arti: "Perkiraan rata-rata lama hidup (tahun) bayi yang lahir pada tahun tersebut.",
-      tafsir: "UHH 2026 mencapai 74,09 tahun, naik 0,25 tahun. Sejak 2020 (72,39) bertambah 1,70 tahun, mencerminkan perbaikan kesehatan yang konsisten.",
+      tafsir: "UHH 2026 mencapai 74,09 tahun, naik 0,25 tahun. Sejak 2020 (72,39) bertambah 1,70 tahun, mencerminkan perbaikan kesehatan yang konsisten. Ini komponen IPM yang paling dekat dengan provinsi: hanya 0,28 tahun di bawah Sulawesi Selatan (74,37), peringkat 17 dari 24 kabupaten/kota.",
       src: ["IPM", "DATA"]
     },
     "ch-04-004": {
       arti: "Lama sekolah (tahun) yang diharapkan akan dirasakan anak usia 7 tahun di masa mendatang.",
-      tafsir: "HLS 2026 sebesar 13,04 tahun (naik 0,01), setara tamat SMA ditambah sekitar satu tahun. Kenaikannya sangat lambat sejak 2021, sekitar 0,01 tahun per tahun, sehingga dimensi ini paling tertinggal.",
+      tafsir: "HLS 2026 sebesar 13,04 tahun (naik 0,01), setara tamat SMA ditambah sekitar satu tahun. Angka ini di bawah Sulawesi Selatan (13,57 tahun), peringkat 20 dari 24 kabupaten/kota. Kenaikannya paling lambat di antara komponen IPM, sekitar 0,01 tahun per tahun sejak 2021.",
       src: ["IPM", "DATA"]
     },
     "ch-04-005": {
       arti: "Rata-rata jumlah tahun pendidikan formal yang telah dijalani penduduk berumur 25 tahun ke atas.",
-      tafsir: "RLS 2026 sebesar 7,95 tahun, naik 0,25 tahun (tumbuh 3,25%, komponen IPM dengan pertumbuhan tertinggi). Meski begitu, rata-rata penduduk dewasa baru bersekolah sampai kelas 8 (kelas 2 SMP).",
+      tafsir: "RLS 2026 sebesar 7,95 tahun, naik 0,25 tahun (tumbuh 3,25%, komponen IPM dengan pertumbuhan tertinggi). Meski begitu, rata-rata penduduk dewasa baru bersekolah sampai kelas 8 (kelas 2 SMP). RLS adalah komponen yang paling tertinggal dari provinsi: 1,24 tahun di bawah Sulawesi Selatan (9,19 tahun), peringkat 21 dari 24 kabupaten/kota.",
       src: ["IPM"]
     },
     "ch-04-006": {
       arti: "Pengeluaran riil per kapita per tahun yang disesuaikan dengan paritas daya beli, dalam ribu rupiah.",
-      tafsir: "Pengeluaran per kapita 2026 sebesar Rp11,09 juta per tahun, naik Rp556 ribu (5,28%). Bersama RLS, komponen ini menjadi pendorong utama kenaikan IPM 2026.",
+      tafsir: "Pengeluaran per kapita 2026 sebesar Rp11,09 juta per tahun, naik Rp556 ribu (5,28%). Bersama RLS, komponen ini menjadi pendorong utama kenaikan IPM 2026, tetapi juga yang tertinggal jauh dari provinsi: baru 83% dari Sulawesi Selatan (Rp13,29 juta), peringkat 21 dari 24 kabupaten/kota.",
       src: ["IPM"]
     },
     "ch-04-007": {
