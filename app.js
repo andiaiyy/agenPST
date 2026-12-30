@@ -4523,7 +4523,7 @@
           <div class="landing-box-wrap">
           <div class="landing-aura" aria-hidden="true"><span class="aura-b"></span><span class="aura-g"></span><span class="aura-o"></span></div>
           <form class="landing-box" id="landingForm" role="search" autocomplete="off">
-            <div class="landing-field">
+            <div class="landing-field search-pill">
             <svg class="landing-field-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line></svg>
             <label class="sr-only" for="landingInput">Cari di SOP, FAQ, dan Indikator Makro</label>
             <input
@@ -4562,10 +4562,57 @@
   }
 
   function bindLanding() {
-    const form = document.getElementById("landingForm");
-    const input = document.getElementById("landingInput");
-    const results = document.getElementById("landingResults");
-    if (!form || !input || !results) return;
+    bindSearchBox({
+      form: document.getElementById("landingForm"),
+      input: document.getElementById("landingInput"),
+      results: document.getElementById("landingResults"),
+      rowPrefix: "landing-row",
+      autofocus: !isMobileViewport(),
+    });
+  }
+
+  // Kotak cari di kepala situs (halaman SOP & FAQ dan Indikator Makro): mesin cari yang sama
+  // dengan halaman Cari; hasilnya pop-up di bawah kotak, tertutup setelah dipilih atau klik di luar.
+  function bindHeaderSearch() {
+    const form = document.getElementById("headerSearchForm");
+    if (!form) return;
+    const box = bindSearchBox({
+      form,
+      input: document.getElementById("headerSearchInput"),
+      results: document.getElementById("headerResults"),
+      rowPrefix: "header-row",
+      autofocus: false,
+      resetOnOpen: true,
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (!form.contains(e.target)) box.close();
+    });
+  }
+
+  // Saat meninggalkan halaman Cari, kotak cari "terbang" dari kartu Cari ke kepala situs
+  function flyHeaderSearch(fromRect) {
+    const field = document.querySelector(".topbar-search-field");
+    if (!fromRect || !field || !canAnimate(field)) return;
+    const to = field.getBoundingClientRect();
+    if (!to.width) return;
+    const parent = field.parentElement.getBoundingClientRect();
+    // Kotak dipusatkan vertikal di wadahnya, jadi puncaknya ikut bergeser saat tingginya dianimasikan
+    const startTop = parent.top + (parent.height - fromRect.height) / 2;
+    field.animate(
+      [
+        {
+          width: `${fromRect.width}px`,
+          height: `${fromRect.height}px`,
+          transform: `translate(${fromRect.left - to.left}px, ${fromRect.top - startTop}px)`,
+        },
+        { width: `${to.width}px`, height: `${to.height}px`, transform: "none" },
+      ],
+      { duration: 460, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+    );
+  }
+
+  function bindSearchBox({ form, input, results, rowPrefix, autofocus, resetOnOpen }) {
+    if (!form || !input || !results) return { close() {} };
 
     let selected = 0;
     let selPos = 0;
@@ -4607,7 +4654,7 @@
           .map((item, i) => {
             const excerpt = (item.excerpt || "").replace(/\*\*/g, "");
             return `
-            <a class="landing-row" id="landing-row-${i}" role="option" data-landing-row="${i}" href="#${item.topic.id}"${i >= LANDING_VISIBLE ? " hidden" : ""}>
+            <a class="landing-row" id="${rowPrefix}-${i}" role="option" data-landing-row="${i}" href="#${item.topic.id}"${i >= LANDING_VISIBLE ? " hidden" : ""}>
               <span class="landing-row-label">${escapeHtml(landingResultLabel(item.topic))}</span>
               <span class="landing-row-title">${applySafeHighlight(escapeHtml(item.topic.judul), query)}</span>
               ${excerpt ? `<span class="landing-row-excerpt">${applySafeHighlight(escapeHtml(excerpt), query)}</span>` : ""}
@@ -4633,10 +4680,18 @@
       const item = items[idx];
       if (!item) return;
       state.activeHighlightQuery = input.value.trim();
+      if (resetOnOpen) {
+        input.value = "";
+        run();
+        input.blur();
+      }
       window.location.hash = `#${item.topic.id}`;
     };
 
     let debounce = null;
+    input.addEventListener("focus", () => {
+      if (input.value.trim().length >= 2 && results.classList.contains("hidden")) run();
+    });
     input.addEventListener("input", () => {
       clearTimeout(debounce);
       debounce = setTimeout(run, 70);
@@ -4650,6 +4705,7 @@
         e.preventDefault();
         select(selPos - 1);
       } else if (e.key === "Escape") {
+        if (!input.value && resetOnOpen) input.blur();
         input.value = "";
         run();
       }
@@ -4686,7 +4742,15 @@
       if (row) select(visibleRows().indexOf(row));
     });
 
-    if (!isMobileViewport()) input.focus();
+    if (autofocus) input.focus();
+
+    return {
+      close() {
+        clearTimeout(debounce);
+        results.classList.add("hidden");
+        input.setAttribute("aria-expanded", "false");
+      },
+    };
   }
 
   // =========================================================================
@@ -4735,6 +4799,10 @@
 
   function handleRouteChange() {
     const resolved = resolveHash(window.location.hash);
+    const landingField = document.body.classList.contains("is-landing")
+      ? document.querySelector(".landing-field")
+      : null;
+    const landingFieldRect = landingField ? landingField.getBoundingClientRect() : null;
 
     placeModeTabs(false);
     document.body.classList.toggle("is-landing", resolved.type === "cari");
@@ -4782,6 +4850,7 @@
     triggerFadeIn();
     window.scrollTo(0, 0);
     updateReadingProgress();
+    if (resolved.type !== "cari") flyHeaderSearch(landingFieldRect);
 
     // Scroll active sidebar link into view gently
     if (resolved.type === "topic") {
@@ -4971,6 +5040,7 @@
     if (dom.modeBtnMakro) {
       dom.modeBtnMakro.addEventListener("click", () => switchAppMode("makro"));
     }
+    bindHeaderSearch();
 
     // Sidebar toggle & mobile backdrop
     dom.sidebarToggleBtn.addEventListener("click", toggleSidebar);

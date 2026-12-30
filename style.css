@@ -226,8 +226,7 @@ button, input, textarea {
   min-width: 0;
   height: var(--topbar-row);
 }
-.topbar-left { flex: 1 1 auto; }
-.topbar-right { flex: 0 0 auto; justify-content: flex-end; }
+.topbar-right { justify-content: flex-end; }
 
 /* Logo MACCA PST (animasi GIF, latar transparan, warna krem).
    Mode terang: krem tak terlihat di latar abu muda, jadi logonya dihitamkan. */
@@ -249,26 +248,19 @@ button, input, textarea {
 @media (max-width: 639px) { .site-title img { height: 34px; } }
 
 /* Bilah tab mode: teks polos, tab nonaktif abu-abu, tab aktif lebih gelap dengan garis bawah
-   yang duduk di garis batas bawah kepala situs. Dipakai juga di kartu Cari. */
+   yang duduk di garis batas bawah kepala situs. Dipakai juga di kartu Cari.
+   Kepala situs dua baris: [logo | kotak cari | tombol tema], lalu bilah tab di bawahnya. */
+:root { --tabbar-row: 44px; }
 .topbar-tabs {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
   align-items: stretch;
   justify-content: center;
-  height: var(--topbar-row);
+  flex: 0 0 100%;
+  height: var(--tabbar-row);
 }
-/* HP: judul + tab + tombol tema tidak muat satu baris; tab turun ke baris kedua kepala situs */
+.topbar-left, .topbar-right { flex: 1 1 0; }
 @media (max-width: 639px) {
-  :root { --topbar-row: 50px; --tabbar-row: 44px; }
-  .topbar-tabs {
-    position: static;
-    transform: none;
-    flex: 0 0 100%;
-    height: var(--tabbar-row);
-  }
+  :root { --topbar-row: 56px; }
 }
 
 .mode-switcher {
@@ -5690,3 +5682,92 @@ body.medit-open { overflow: hidden; }
 .medit-pass input[type="password"]:focus { outline: 2px solid color-mix(in srgb, var(--viz-accent) 55%, transparent); outline-offset: 0; border-color: var(--viz-accent); }
 .medit-pass-err { margin: 0; font-size: 0.8rem; font-weight: 600; color: #dc2626; }
 [data-theme="dark"] .medit-pass-err { color: #f87171; }
+
+/* =========================================================================
+   Kotak cari berbentuk pil "terbenam": latar sedikit lebih gelap, bayangan dalam di tepi atas,
+   kilau tipis di tepi bawah. Dipakai di kartu Cari dan di tengah kepala situs.
+   ========================================================================= */
+:root {
+  --pill-bg: rgba(0, 0, 0, 0.055);
+  --pill-shade: rgba(0, 0, 0, 0.16);
+  --pill-rim: rgba(255, 255, 255, 0.95);
+}
+[data-theme="dark"] {
+  --pill-bg: rgba(0, 0, 0, 0.34);
+  --pill-shade: rgba(0, 0, 0, 0.7);
+  --pill-rim: rgba(255, 255, 255, 0.08);
+}
+.search-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  box-shadow: inset 0 2px 5px var(--pill-shade), inset 0 1px 1px var(--pill-shade), 0 1px 0 var(--pill-rim);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.search-pill:focus-within {
+  box-shadow: inset 0 2px 5px var(--pill-shade), inset 0 1px 1px var(--pill-shade), 0 1px 0 var(--pill-rim),
+    0 0 0 3px color-mix(in srgb, var(--viz-accent) 28%, transparent);
+}
+.search-pill-icon { flex: 0 0 auto; color: var(--text-muted); }
+.search-pill-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.search-pill-input::placeholder, .landing-input::placeholder { color: var(--text-muted); opacity: 0.85; }
+.landing-field.search-pill { border: 0; }
+
+/* Kotak cari kepala situs: di tengah antara logo dan tombol tema */
+.topbar-search {
+  position: relative;
+  /* Dasar 0 agar baris tidak pernah patah; tumbuh 3x lebih cepat dari logo/tombol tema sampai
+     maksimal 560px, sisa ruang dibagi rata kiri-kanan sehingga kotak tetap di tengah */
+  flex: 3 1 0;
+  max-width: 560px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: var(--topbar-row);
+  margin: 0 16px;
+}
+.topbar-search-field {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+}
+body.is-landing .topbar-search { display: none; }
+.topbar-results {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 0;
+  right: 0;
+  margin-top: 0;
+  padding: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.35);
+  z-index: 1100;
+}
+@media (max-width: 639px) {
+  /* HP: logo dan tombol tema selebar isinya, kotak cari mengisi sisa baris (tidak turun baris) */
+  .topbar-left, .topbar-right { flex: 0 0 auto; }
+  .topbar-search { flex: 1 1 0; margin: 0 10px; }
+  .topbar-search-field { height: 38px; padding: 0 13px; }
+  .topbar-search-field .search-pill-input { font-size: 16px; } /* iOS: tanpa zoom otomatis saat fokus */
+  .topbar-results {
+    position: fixed;
+    top: calc(var(--ribbon-height) + var(--topbar-row) - 4px);
+    left: 10px;
+    right: 10px;
+  }
+}
+@media print { .topbar-search { display: none; } }
