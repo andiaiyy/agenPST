@@ -4752,9 +4752,33 @@ body.is-makro .app-layout.sidebar-collapsed .main-content {
 }
 .src-info-btn:hover .src-info-q,
 .src-info-btn[aria-expanded="true"] .src-info-q { background: var(--viz-accent); border-color: var(--viz-accent); color: #fff; }
-.topic-src { margin-top: 8px; }
 .topic-src .src-info-btn { font-size: 0.85rem; }
-@media (max-width: 600px) { .src-info .qr-help-pop { left: 0; right: auto; } }
+/* Sumber Informasi di ujung kanan atas: dashboard di samping judul, halaman bagian di akhir baris
+   tombol aksi. Pop-up dibuka ke kiri dari tepi kanan. */
+.dash-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.dash-head .dash-lede { margin: 0; flex: none; }
+.src-info.dash-lede .qr-help-pop,
+.src-info.topic-src .qr-help-pop { left: auto; right: -6px; }
+.topic-meta-row { justify-content: flex-end; }
+.topic-meta-row .topic-badges { margin-right: auto; }
+.topic-src { flex: none; }
+/* Layar sempit: tombol aksi turun ke baris sendiri, Sumber Informasi tetap di kanan atas */
+@media (max-width: 1023px) {
+  .topic-meta-row .topic-src { order: 1; }
+  .topic-meta-row .topic-actions { order: 2; width: 100%; }
+}
+/* HP: baris 1 = MAKRO NN + Sumber Informasi, baris 2 = label panjang, baris 3 = tombol aksi */
+@media (max-width: 600px) {
+  .topic-meta-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+  .topic-meta-row .topic-badges { display: contents; }
+  .topic-meta-row .thematic-pill { grid-column: 1; grid-row: 1; justify-self: start; }
+  .topic-meta-row .bagian-pill { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .topic-meta-row .topic-src { grid-column: 2; grid-row: 1; }
+  .topic-meta-row .topic-actions { grid-column: 1 / -1; grid-row: 3; width: auto; }
+  /* Dashboard: Sumber Informasi di kanan atas, judul memakai lebar penuh di bawahnya */
+  .dash-head { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+  .dash-head .dash-lede { align-self: flex-end; }
+}
 @media print { .src-info, .viz-group-help { display: none; } }
 .viz-grid {
   display: grid;

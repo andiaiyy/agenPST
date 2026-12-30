@@ -3935,6 +3935,7 @@
                 <span>Edit Data</span>
               </button>
             </div>
+            ${sumberInfoHtml("topicSrcPop", topic, highlightQuery, "topic-src")}
           </div>
 
           <h1 class="topic-title">
@@ -3942,7 +3943,6 @@
             <span>${highlightQuery ? applySafeHighlight(escapeHtml(topic.judul), highlightQuery) : escapeHtml(topic.judul)}</span>
           </h1>
           ${renderStatusBadgesHtml(topic.statusBadges)}
-          ${sumberInfoHtml("topicSrcPop", topic, highlightQuery, "topic-src")}
         </header>
 
         ${highlightBannerHtml}
