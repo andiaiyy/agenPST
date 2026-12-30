@@ -3500,7 +3500,7 @@ body.is-landing .topbar-left { display: none; }
 
 @media (max-width: 600px) {
   .landing-inner {
-    --landing-block: 270px;
+    --landing-block: 239px;
   }
 
   .landing-box {
@@ -3516,7 +3516,7 @@ body.is-landing .topbar-left { display: none; }
 
 @media (max-width: 360px) {
   .landing-inner {
-    --landing-block: 283px;
+    --landing-block: 239px;
   }
 }
 
