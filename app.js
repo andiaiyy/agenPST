@@ -3296,14 +3296,6 @@
     dashDetailTimer = setTimeout(settle, 220);
   }
 
-  function bindQrHelp() {
-    bindPopover(
-      dom.readerContainer.querySelector(".qr-head .qr-help"),
-      dom.readerContainer.querySelector("#qrHelpPop"),
-      { radius: 12 }
-    );
-  }
-
   // Pop-up info: "?" di judul grup grafik (tabel rujukan + catatan) dan "Sumber Informasi"
   function infoListHtml(title, items, q) {
     if (!items || !items.length) return "";
@@ -3508,33 +3500,6 @@
       return;
     }
 
-    const qrHead = MAKRO.quickReference.headers;
-    const qrRows = MAKRO.quickReference.rows
-      .map(
-        (r) => `
-          <details class="qr-item">
-            <summary class="qr-sum">
-              <span class="topic-color-dot" style="background:${r.color || "#005A9C"};"></span>
-              <span class="qr-sum-topic">${escapeHtml(r.topik)}</span>
-              <span class="qr-sum-hint">${escapeHtml(r.indikator)}</span>
-              <svg class="qr-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </summary>
-            <dl class="qr-body">
-              <div><dt>${escapeHtml(qrHead[1] || "Indikator Utama")}</dt><dd>${escapeHtml(r.indikator)}</dd></div>
-              <div><dt>${escapeHtml(qrHead[2] || "Sumber Data")}</dt><dd>${escapeHtml(r.sumber)}</dd></div>
-              <div><dt>${escapeHtml(qrHead[3] || "Periode Rilis")}</dt><dd>${escapeHtml(r.periode)}</dd></div>
-              <a href="#${r.targetId}" class="qr-open">Buka bagian →</a>
-            </dl>
-          </details>
-        `
-      )
-      .join("");
-
-    const catatanBacaHtml = MAKRO.meta.catatanBaca
-      .map((c) => `<li>${formatInlineText(c)}</li>`)
-      .join("");
-    const totalGrafik = allMakroTopics.reduce((n, t) => n + ((t.charts && t.charts.length) || 0), 0);
-
     dom.readerContainer.innerHTML = `
       <section class="dash">
         <header class="dash-head">
@@ -3552,25 +3517,11 @@
         </div>
       </section>
 
-      <div class="qr-head">
-        <h2 class="toc-section-title" id="dashQuickRef">Quick Reference — Indikator, Sumber Data &amp; Periode Rilis</h2>
-        <div class="qr-help-wrap">
-          <button type="button" class="qr-help" aria-haspopup="dialog" aria-expanded="false" aria-controls="qrHelpPop" aria-label="Catatan baca dokumen" title="Catatan baca dokumen"><span class="ico-stack" aria-hidden="true"><span class="ico ico-a">?</span><span class="ico ico-b">×</span></span></button>
-          <div class="qr-help-pop" id="qrHelpPop" role="dialog" aria-label="Catatan Baca Dokumen Indikator Makro" hidden>
-            <h3>Catatan Baca Dokumen</h3>
-            <p>${escapeHtml(MAKRO.meta.isiDokumen)}${totalGrafik ? ` Total ${totalGrafik} grafik.` : ""}</p>
-            <ul>${catatanBacaHtml}</ul>
-          </div>
-        </div>
-      </div>
-      <div class="qr-list">${qrRows}</div>
     `;
 
     document.title = "Cheat Sheet Indikator Makro 2026 · MACCA PST";
     bindMakroDashboard();
-    bindQrHelp();
     bindInfoHelps(dom.readerContainer.querySelector(".dash-head"));
-    bindSmoothDetails(dom.readerContainer.querySelector(".qr-list"), ".qr-item", { exclusive: true });
     playMakroDashboardIntro();
   }
 
