@@ -241,10 +241,8 @@ button, input, textarea {
   display: block;
   height: 40px;
   width: auto;
-  filter: brightness(0);
   transition: opacity 0.16s ease;
 }
-[data-theme="dark"] .site-title img { filter: none; }
 .site-title img:not([src]) { visibility: hidden; }
 .site-title:hover img { opacity: 0.75; }
 .site-title:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: 3px; }
@@ -3326,7 +3324,7 @@ body.is-landing .reader-container {
   color: var(--text-primary);
 }
 
-/* "MACCA PST": logo animasi yang sama dengan kepala situs (hitam di mode terang) */
+/* "MACCA PST": logo animasi (versi gelap/terang dipilih app.js sesuai tema) */
 .landing-brand {
   display: inline-block;
   vertical-align: middle;
@@ -3335,9 +3333,7 @@ body.is-landing .reader-container {
   display: block;
   height: 2.4em;
   width: auto;
-  filter: brightness(0);
 }
-[data-theme="dark"] .landing-brand img { filter: none; }
 
 /* Search card */
 .landing-box {

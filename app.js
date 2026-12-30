@@ -479,6 +479,7 @@
       try {
         localStorage.setItem(STORAGE_KEYS.THEME, theme);
       } catch (_) {}
+      refreshLogosForTheme();
       // Re-render active Chart.js charts so text/grid contrast updates immediately
       // (tanpa animasi masuk ulang, supaya pergantian tema terasa instan)
       skipChartAnimOnce = true;
@@ -4452,35 +4453,64 @@
     else if (nav.parentElement !== header) header.appendChild(nav);
   }
 
-  // Logo halaman Cari: GIF tanpa ulang (berhenti di logo utuh). Browser memutar GIF yang sama
-  // hanya sekali per URL, jadi setiap kunjungan berikutnya memakai object URL baru dari blob
-  // yang sama: animasi mulai lagi dari awal tanpa unduh ulang.
-  const LANDING_LOGO_SRC = "assets/macca-pst-once.gif";
-  let landingLogoBlob = null;
-  let landingLogoUrl = null;
+  // Logo MACCA PST (dibangun oleh tools/build-logo.py): GIF diputar sekali tanpa ulang,
+  // versi gelap/terang mengikuti tema. Halaman Cari berhenti di logo utuh, kepala situs di logo M.
+  // Browser memutar GIF dengan URL yang sama hanya sekali, jadi untuk memutar ulang (tiap kali
+  // halaman Cari dibuka, atau tema diganti) dipakai object URL baru dari blob yang sama.
+  const LOGO_FILES = {
+    landing: { dark: "assets/macca-pst-once.gif", light: "assets/macca-pst-once-light.gif" },
+    header: { dark: "assets/macca-pst-header.gif", light: "assets/macca-pst-header-light.gif" },
+    still: { dark: "assets/macca-pst.png", light: "assets/macca-pst-light.png" },
+  };
+  const logoBlobs = new Map();
+  const logoObjectUrls = new WeakMap();
+  let headerLogoShown = false;
 
-  function playLandingLogo(img) {
-    if (!img) return;
-    if (!landingLogoBlob) {
-      // Kunjungan pertama: src biasa sudah memutar animasinya; simpan blob untuk kunjungan berikutnya
-      fetch(LANDING_LOGO_SRC)
-        .then((r) => (r.ok ? r.blob() : null))
-        .then((b) => { if (b) landingLogoBlob = b; })
-        .catch(() => {});
-      return;
-    }
-    if (landingLogoUrl) URL.revokeObjectURL(landingLogoUrl);
-    landingLogoUrl = URL.createObjectURL(landingLogoBlob);
-    img.src = landingLogoUrl;
+  function logoTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
-  // Logo kepala situs: kepala situs tersembunyi di halaman Cari, jadi GIF-nya baru dipasang saat
-  // kepala situs pertama kali tampil. Diputar sekali lalu berhenti di logo M (tanpa ulang).
-  function showHeaderLogo() {
-    const img = document.querySelector(".site-title img[data-src]");
+  function showLogo(img, kind, replay) {
     if (!img) return;
-    img.src = img.dataset.src;
-    img.removeAttribute("data-src");
+    const theme = logoTheme();
+    const src = LOGO_FILES[kind][theme];
+    const source = img.parentElement && img.parentElement.querySelector("source");
+    if (source) source.srcset = LOGO_FILES.still[theme];
+    const oldUrl = logoObjectUrls.get(img);
+    if (oldUrl) {
+      URL.revokeObjectURL(oldUrl);
+      logoObjectUrls.delete(img);
+    }
+    const blob = replay && logoBlobs.get(src);
+    if (blob) {
+      const url = URL.createObjectURL(blob);
+      logoObjectUrls.set(img, url);
+      img.src = url;
+      return;
+    }
+    img.src = src;
+    if (!logoBlobs.has(src)) {
+      // Simpan salinan untuk pemutaran ulang berikutnya (tanpa unduh ulang)
+      logoBlobs.set(src, null);
+      fetch(src)
+        .then((r) => (r.ok ? r.blob() : null))
+        .then((b) => (b ? logoBlobs.set(src, b) : logoBlobs.delete(src)))
+        .catch(() => logoBlobs.delete(src));
+    }
+  }
+
+  // Kepala situs tersembunyi di halaman Cari, jadi logonya baru dipasang saat kepala situs
+  // pertama kali tampil.
+  function showHeaderLogo() {
+    if (headerLogoShown) return;
+    headerLogoShown = true;
+    showLogo(document.querySelector(".site-title img"), "header", false);
+  }
+
+  // Tema diganti: tukar ke logo versi tema baru (animasinya diputar sekali lagi)
+  function refreshLogosForTheme() {
+    if (headerLogoShown) showLogo(document.querySelector(".site-title img"), "header", true);
+    showLogo(document.querySelector(".landing-brand img"), "landing", true);
   }
 
   function renderLanding() {
@@ -4489,7 +4519,7 @@
     dom.readerContainer.innerHTML = `
       <section class="landing">
         <div class="landing-inner">
-          <h1 class="landing-title"><picture class="landing-brand"><source srcset="assets/macca-pst.png" media="(prefers-reduced-motion: reduce)" /><img src="${LANDING_LOGO_SRC}" alt="MACCA PST" width="1200" height="375" /></picture></h1>
+          <h1 class="landing-title"><picture class="landing-brand"><source media="(prefers-reduced-motion: reduce)" /><img alt="MACCA PST" width="1200" height="375" /></picture></h1>
           <div class="landing-box-wrap">
           <div class="landing-aura" aria-hidden="true"><span class="aura-b"></span><span class="aura-g"></span><span class="aura-o"></span></div>
           <form class="landing-box" id="landingForm" role="search" autocomplete="off">
@@ -4520,7 +4550,7 @@
     `;
 
     document.title = "Cari · MACCA PST";
-    playLandingLogo(dom.readerContainer.querySelector(".landing-brand img"));
+    showLogo(dom.readerContainer.querySelector(".landing-brand img"), "landing", true);
     placeModeTabs(true);
     bindLanding();
     // Stage the focus: judul → kotak cari
