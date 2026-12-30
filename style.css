@@ -5670,7 +5670,7 @@ body.medit-open { overflow: hidden; }
   text-transform: uppercase;
   color: var(--text-secondary);
 }
-.vizx-tafsir p { margin: 0 0 10px; font-size: 0.88rem; line-height: 1.6; color: var(--text-primary); max-width: 75ch; }
+.vizx-tafsir p { margin: 0 0 10px; font-size: 0.88rem; line-height: 1.6; color: var(--text-primary); }
 .vizx-tafsir ul { margin: 0; padding-left: 18px; font-size: 0.76rem; line-height: 1.45; color: var(--text-muted); }
 
 /* Kunci kata sandi Edit Data */
