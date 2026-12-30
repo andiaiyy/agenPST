@@ -2187,7 +2187,6 @@
       <section class="hero-banner">
         <div class="hero-kicker">Badan Pusat Statistik Kabupaten Bone</div>
         <h1 class="hero-title">SOP &amp; FAQ Pelayanan Statistik Terpadu (PST)</h1>
-        <p class="hero-subtitle">${escapeHtml(p.meta)}</p>
         <div class="hero-stats">
           <span class="hero-stat-pill">11 Bagian</span>
           <span class="hero-stat-pill">60 Pokok Bahasan (01–60)</span>
