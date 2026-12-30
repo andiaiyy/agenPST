@@ -10,5 +10,6 @@
 !vendor/
 !vendor/chart.umd.js
 !assets/
-!assets/macca-pst.gif
+!assets/macca-pst-header.gif
+!assets/macca-pst-once.gif
 !assets/macca-pst.png

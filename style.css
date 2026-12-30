@@ -245,6 +245,7 @@ button, input, textarea {
   transition: opacity 0.16s ease;
 }
 [data-theme="dark"] .site-title img { filter: none; }
+.site-title img:not([src]) { visibility: hidden; }
 .site-title:hover img { opacity: 0.75; }
 .site-title:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: 3px; }
 @media (max-width: 639px) { .site-title img { height: 34px; } }

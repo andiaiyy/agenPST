@@ -4453,13 +4453,44 @@
     else if (nav.parentElement !== header) header.appendChild(nav);
   }
 
+  // Logo halaman Cari: GIF tanpa ulang (berhenti di logo utuh). Browser memutar GIF yang sama
+  // hanya sekali per URL, jadi setiap kunjungan berikutnya memakai object URL baru dari blob
+  // yang sama: animasi mulai lagi dari awal tanpa unduh ulang.
+  const LANDING_LOGO_SRC = "assets/macca-pst-once.gif";
+  let landingLogoBlob = null;
+  let landingLogoUrl = null;
+
+  function playLandingLogo(img) {
+    if (!img) return;
+    if (!landingLogoBlob) {
+      // Kunjungan pertama: src biasa sudah memutar animasinya; simpan blob untuk kunjungan berikutnya
+      fetch(LANDING_LOGO_SRC)
+        .then((r) => (r.ok ? r.blob() : null))
+        .then((b) => { if (b) landingLogoBlob = b; })
+        .catch(() => {});
+      return;
+    }
+    if (landingLogoUrl) URL.revokeObjectURL(landingLogoUrl);
+    landingLogoUrl = URL.createObjectURL(landingLogoBlob);
+    img.src = landingLogoUrl;
+  }
+
+  // Logo kepala situs: kepala situs tersembunyi di halaman Cari, jadi GIF-nya baru dipasang saat
+  // kepala situs pertama kali tampil. Diputar sekali lalu berhenti di logo M (tanpa ulang).
+  function showHeaderLogo() {
+    const img = document.querySelector(".site-title img[data-src]");
+    if (!img) return;
+    img.src = img.dataset.src;
+    img.removeAttribute("data-src");
+  }
+
   function renderLanding() {
     destroyActiveCharts();
     placeModeTabs(false);
     dom.readerContainer.innerHTML = `
       <section class="landing">
         <div class="landing-inner">
-          <h1 class="landing-title"><picture class="landing-brand"><source srcset="assets/macca-pst.png" media="(prefers-reduced-motion: reduce)" /><img src="assets/macca-pst.gif" alt="MACCA PST" width="1200" height="375" /></picture></h1>
+          <h1 class="landing-title"><picture class="landing-brand"><source srcset="assets/macca-pst.png" media="(prefers-reduced-motion: reduce)" /><img src="${LANDING_LOGO_SRC}" alt="MACCA PST" width="1200" height="375" /></picture></h1>
           <div class="landing-box-wrap">
           <div class="landing-aura" aria-hidden="true"><span class="aura-b"></span><span class="aura-g"></span><span class="aura-o"></span></div>
           <form class="landing-box" id="landingForm" role="search" autocomplete="off">
@@ -4490,6 +4521,7 @@
     `;
 
     document.title = "Cari · MACCA PST";
+    playLandingLogo(dom.readerContainer.querySelector(".landing-brand img"));
     placeModeTabs(true);
     bindLanding();
     // Stage the focus: judul → kotak cari
@@ -4680,6 +4712,7 @@
     document.body.classList.toggle("is-dashboard", resolved.type === "makro-ringkasan");
     // Mode Makro tanpa sidebar: navigasi bagian lewat kartu dashboard & dropdown breadcrumb
     document.body.classList.toggle("is-makro", String(resolved.type).startsWith("makro"));
+    if (resolved.type !== "cari") showHeaderLogo();
 
     if (resolved.type === "cari") {
       state.activeRoute = "cari";
