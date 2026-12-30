@@ -860,7 +860,7 @@
     rows.push({ cells: ["Sel kosong = data tidak tersedia / belum rilis."], style: "note" });
     if (edited) rows.push({ cells: ["Perhatian: angka grafik ini telah diedit manual di browser ini (fitur Edit Data)."], style: "note" });
     rows.push({ cells: ["Sumber: BPS Kabupaten Bone — Indikator Makro Sosial Ekonomi Kabupaten Bone 2026"], style: "note" });
-    rows.push({ cells: [`Diunduh dari Cheat Sheet PST pada ${today}`], style: "note" });
+    rows.push({ cells: [`Diunduh dari MACCA PST pada ${today}`], style: "note" });
     const labelW = Math.min(48, Math.max(12, ...spec.labels.map((l) => String(l).length + 2)));
     const sheets = [
       {
@@ -1800,7 +1800,7 @@
   }
 
   // =========================================================================
-  // Mode Switcher (SOP & FAQ  <->  Cheat Sheet Indikator Makro)
+  // Mode Switcher (SOP & FAQ  <->  Indikator Makro)
   // =========================================================================
   function syncModeSwitcherUI() {
     const isMakro = state.activeMode === "makro" && Boolean(MAKRO);
@@ -3519,7 +3519,7 @@
 
     `;
 
-    document.title = "Cheat Sheet Indikator Makro 2026 · MACCA PST";
+    document.title = "Indikator Makro 2026 · MACCA PST";
     bindMakroDashboard();
     bindInfoHelps(dom.readerContainer.querySelector(".dash-head"));
     playMakroDashboardIntro();
@@ -3894,7 +3894,7 @@
 
     dom.readerContainer.innerHTML = `
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="#makro-ringkasan">Cheat Sheet Indikator Makro</a>
+        <a href="#makro-ringkasan">Indikator Makro</a>
         <span class="breadcrumb-sep">/</span>
         ${crumbDropHtml(`Bagian ${topic.nomor} · ${topic.judul}`, allMakroTopics, topic.id, "#makro-ringkasan", "Kembali ke dashboard →", `${allMakroTopics.length} bagian indikator makro`)}
       </nav>

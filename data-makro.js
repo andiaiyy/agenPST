@@ -16,7 +16,7 @@
  */
 window.PST_MAKRO_DATA = {
   "meta": {
-    "judul": "Cheat Sheet Indikator Makro Sosial Ekonomi",
+    "judul": "Indikator Makro Sosial Ekonomi",
     "wilayah": "Kabupaten Bone",
     "tahun": "2026",
     "subjudul": "Sumber Informasi",
