@@ -248,93 +248,71 @@ button, input, textarea {
 .site-title:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: 3px; }
 @media (max-width: 639px) { .site-title img { height: 34px; } }
 
-/* Bilah tab mode: kapsul abu-abu, ikon di samping label; tab aktif = pil gelap
-   (mode gelap: kebalikannya, pil terang). Dipakai di kepala situs dan di kartu Cari. */
-:root {
-  --seg-bg: #ececec;
-  --seg-border: #e2e2e2;
-  --seg-ink: #1a1a1a;
-  --seg-hover: rgba(0, 0, 0, 0.05);
-  --seg-active-bg: #1c1c1e;
-  --seg-active-ink: #ffffff;
-}
-[data-theme="dark"] {
-  --seg-bg: #1f1f1f;
-  --seg-border: #2c2c2c;
-  --seg-ink: #e5e5e5;
-  --seg-hover: rgba(255, 255, 255, 0.06);
-  --seg-active-bg: #f5f5f5;
-  --seg-active-ink: #111111;
-}
-
-/* Satu baris dengan judul dan tombol tema: kapsul di tengah kepala situs */
+/* Bilah tab mode: teks polos, tab nonaktif abu-abu, tab aktif lebih gelap dengan garis bawah
+   yang duduk di garis batas bawah kepala situs. Dipakai juga di kartu Cari. */
 .topbar-tabs {
   position: absolute;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   height: var(--topbar-row);
 }
-/* HP: judul + kapsul + tombol tema tidak muat satu baris; kapsul turun tepat di bawah judul */
+/* HP: judul + tab + tombol tema tidak muat satu baris; tab turun ke baris kedua kepala situs */
 @media (max-width: 639px) {
-  :root { --topbar-row: 50px; --tabbar-row: 54px; }
+  :root { --topbar-row: 50px; --tabbar-row: 44px; }
   .topbar-tabs {
     position: static;
     transform: none;
     flex: 0 0 100%;
-    align-items: flex-start;
     height: var(--tabbar-row);
   }
 }
 
 .mode-switcher {
-  display: inline-flex;
+  display: flex;
+  align-items: stretch;
   max-width: 100%;
-  padding: 5px;
-  gap: 4px;
-  border-radius: 999px;
-  background: var(--seg-bg);
-  border: 1px solid var(--seg-border);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 18px -10px rgba(0, 0, 0, 0.18);
+  gap: 32px;
 }
 
 .mode-tab {
+  position: relative;
   flex: 0 1 auto;
   min-width: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
+  padding: 0 4px;
   border: 0;
-  border-radius: 999px;
   background: transparent;
-  color: var(--seg-ink);
+  color: var(--text-muted);
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 650;
+  font-size: 0.95rem;
+  font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  transition: color 0.18s ease;
 }
-.mode-tab svg { flex: 0 0 auto; width: 18px; height: 18px; }
 .mode-tab span { overflow: hidden; text-overflow: ellipsis; }
-.mode-tab .ico-fill { display: none; }
-.mode-tab:hover { background: var(--seg-hover); }
-.mode-tab.active {
-  background: var(--seg-active-bg);
-  color: var(--seg-active-ink);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+.mode-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
 }
-.mode-tab.active .ico-line { display: none; }
-.mode-tab.active .ico-fill { display: block; }
-.mode-tab:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: 2px; }
-@media (max-width: 400px) {
-  .mode-tab { gap: 6px; padding: 8px 12px; font-size: 0.85rem; }
-}
+.mode-tab:hover { color: var(--text-primary); }
+.mode-tab.active { color: var(--text-primary); }
+.mode-tab.active::after { transform: scaleX(1); }
+.mode-tab:focus-visible { outline: 2px solid var(--viz-accent); outline-offset: -2px; border-radius: 4px; }
 
 /* Reading Progress Bar */
 .reading-progress-track {
@@ -3305,7 +3283,7 @@ body.is-landing .reader-container {
      Pakai jarak atas, bukan flex-center, agar judul tidak melompat ketika daftar hasil muncul
      di bawah kotak ketik. --landing-logo / --landing-card = tinggi logo / kartu, diukur di browser. */
   --landing-logo: 154px;
-  --landing-card: 144px;
+  --landing-card: 138px;
   --landing-vh: calc(100vh - var(--ribbon-height));
   --landing-gap: max(24px, calc(var(--landing-vh) / 4 - (var(--landing-logo) + var(--landing-card)) / 2));
   padding: max(16px, calc(var(--landing-vh) / 2 - var(--landing-card) / 2 - var(--landing-gap) - var(--landing-logo))) 0 96px;
@@ -3498,13 +3476,15 @@ body.is-landing .topbar-left { display: none; }
   position: static;
   transform: none;
   flex: none;
-  height: auto;
+  height: 40px;
 }
+/* Di halaman Cari belum ada mode aktif: garis bawah muncul saat kursor di atas tab */
+.landing-modes .mode-tab:hover::after { transform: scaleX(1); }
 
 @media (max-width: 600px) {
   .landing-inner {
     --landing-logo: 100px;
-    --landing-card: 132px;
+    --landing-card: 126px;
   }
 
   .landing-box {
