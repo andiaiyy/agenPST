@@ -18,7 +18,7 @@ window.PST_HANDBOOK_DATA = {
     "pengantar":  {
                       "title":  "SOP \u0026 FAQ",
                       "subtitle":  "Pelayanan Statistik Terpadu",
-                      "meta":  "BPS Kabupaten Bone · Panduan petugas front line PST · Edisi Desember 2026",
+                      "meta":  "Panduan petugas front line PST · Edisi Desember 2026",
                       "tentangJudul":  "Tentang Buku Ini",
                       "tentangIsi":  [
                                          "Buku ini adalah pegangan kerja untuk pegawai BPS Kabupaten Bone yang bertugas di garis depan Pelayanan Statistik Terpadu (PST), yaitu petugas yang pertama kali bertemu masyarakat yang datang ke kantor untuk mencari data. Isinya dibagi dua: SOP yang menjelaskan apa yang dikerjakan petugas langkah demi langkah, dan FAQ yang berisi jawaban siap pakai untuk pertanyaan yang paling sering muncul di meja layanan."
