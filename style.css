@@ -3302,13 +3302,15 @@ body.is-landing .reader-container {
   z-index: 2;
   width: min(620px, calc(100% - 40px));
   margin: 0 auto;
-  /* Logo di tengah separuh atas layar (garis 25%), kartu cari di tengah layar (garis 50%).
+  /* Kartu cari selalu tepat di tengah layar (garis 50%); logo di tengah separuh atas (garis 25%).
+     Di layar pendek jarak logo-kartu minimal 24px, dan logo yang naik, bukan kartunya.
      Pakai jarak atas, bukan flex-center, agar judul tidak melompat ketika daftar hasil muncul
      di bawah kotak ketik. --landing-logo / --landing-card = tinggi logo / kartu, diukur di browser. */
   --landing-logo: 154px;
   --landing-card: 144px;
   --landing-vh: calc(100vh - var(--ribbon-height));
-  padding: max(24px, calc(var(--landing-vh) / 4 - var(--landing-logo) / 2)) 0 96px;
+  --landing-gap: max(24px, calc(var(--landing-vh) / 4 - (var(--landing-logo) + var(--landing-card)) / 2));
+  padding: max(16px, calc(var(--landing-vh) / 2 - var(--landing-card) / 2 - var(--landing-gap) - var(--landing-logo))) 0 96px;
   text-align: center;
 }
 @supports (height: 100svh) {
@@ -3316,7 +3318,7 @@ body.is-landing .reader-container {
 }
 
 .landing-title {
-  margin: 0 0 max(24px, calc(var(--landing-vh) / 4 - (var(--landing-logo) + var(--landing-card)) / 2));
+  margin: 0 0 var(--landing-gap);
   font-size: clamp(2.6rem, 6vw, 4rem);
   font-weight: 400;
   letter-spacing: -0.035em;
