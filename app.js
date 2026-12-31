@@ -18,7 +18,6 @@
   // =========================================================================
   const STORAGE_KEYS = {
     THEME: "pst_bone_theme",
-    CHECKLIST: "pst_bone_checklist_59",
     ACTIVE_MODE: "pst_bone_active_mode",
   };
   // Panel Tanya SOP & FAQ (dengan Gemini API Key) sudah dihapus; key lama dibersihkan dari browser
@@ -250,7 +249,6 @@
     categoryFilter: "all", // 'all' | 'SOP' | 'FAQ' | 'Lampiran'
     sidebarDesktopCollapsed: false,
     mobileSidebarOpen: false,
-    checklist: loadChecklistState(),
   };
 
   // =========================================================================
@@ -274,8 +272,6 @@
     filterPills: document.querySelectorAll(".filter-pill"),
     sidebarNav: document.getElementById("sidebarNav"),
     navHomeLink: document.getElementById("navHomeLink"),
-    navChecklistShortcut: document.getElementById("navChecklistShortcut"),
-    sidebarChecklistBadge: document.getElementById("sidebarChecklistBadge"),
     expandAllBtn: document.getElementById("expandAllBtn"),
     collapseAllBtn: document.getElementById("collapseAllBtn"),
     mainContent: document.getElementById("mainContent"),
@@ -310,29 +306,6 @@
       .replace(/[^\p{L}\p{N}\s.,/-]/gu, " ")
       .replace(/\s+/g, " ")
       .trim();
-  }
-
-  function getTodayIso() {
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, "0");
-    const d = String(now.getDate()).padStart(2, "0");
-    return `${y}-${m}-${d}`;
-  }
-
-  function formatDateIndonesian(isoStr) {
-    try {
-      const parts = isoStr.split("-").map(Number);
-      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
-      return dt.toLocaleDateString("id-ID", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      });
-    } catch (_) {
-      return isoStr;
-    }
   }
 
   let toastTimer = null;
@@ -1701,48 +1674,6 @@
   }
 
   // =========================================================================
-  // Checklist Storage (Lampiran 59)
-  // =========================================================================
-  function getChecklistItems() {
-    const top59 = topicByNumber.get("59");
-    if (!top59) return [];
-    const block = top59.blocks.find((b) => b.type === "checklist");
-    return block ? block.items : [];
-  }
-
-  function loadChecklistState() {
-    const fallback = { date: getTodayIso(), checked: {} };
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.CHECKLIST);
-      if (!raw) return fallback;
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed.checked === "object") {
-        return { date: parsed.date || getTodayIso(), checked: parsed.checked };
-      }
-    } catch (_) {}
-    return fallback;
-  }
-
-  function saveChecklistState() {
-    try {
-      localStorage.setItem(STORAGE_KEYS.CHECKLIST, JSON.stringify(state.checklist));
-    } catch (_) {}
-    updateSidebarChecklistBadge();
-  }
-
-  function updateSidebarChecklistBadge() {
-    const items = getChecklistItems();
-    const total = items.length;
-    const done = items.filter((it) => Boolean(state.checklist.checked[it.id])).length;
-    dom.sidebarChecklistBadge.textContent = done === total && total > 0 ? `${done}/${total} ✓` : `${done}/${total}`;
-    dom.sidebarChecklistBadge.classList.toggle("done", done === total && total > 0);
-    document.querySelectorAll("[data-checklist-badge]").forEach((b) => {
-      b.textContent = dom.sidebarChecklistBadge.textContent;
-      b.classList.toggle("done", done === total && total > 0);
-    });
-  }
-
-  // =========================================================================
   // Sidebar Rendering & Filtering
   // =========================================================================
   function isMobileViewport() {
@@ -1990,10 +1921,6 @@
     '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function sopNavHtml() {
-    const items = getChecklistItems();
-    const total = items.length;
-    const done = items.filter((it) => Boolean(state.checklist.checked[it.id])).length;
-    const complete = total > 0 && done === total;
     const pills = SOP_NAV_FILTERS.map(([value, label]) => {
       const on = state.categoryFilter === value;
       return `<button type="button" class="sopnav-pill${on ? " active" : ""}" data-sopnav-filter="${value}" role="tab" aria-selected="${on}">${label}</button>`;
@@ -2002,11 +1929,6 @@
       <section class="sopnav" aria-labelledby="sopNavTitle">
         <div class="sopnav-head">
           <h2 class="toc-section-title" id="sopNavTitle">Bagian Pedoman</h2>
-          <a href="#bab-11-59" class="sopnav-check">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-            <span>Checklist Harian</span>
-            <span class="mini-badge${complete ? " done" : ""}" data-checklist-badge>${done}/${total}${complete ? " ✓" : ""}</span>
-          </a>
         </div>
         <div class="sopnav-tools">
           <label class="sopnav-search">
@@ -2195,9 +2117,8 @@
         <h1 class="hero-title">SOP &amp; FAQ Pelayanan Statistik Terpadu (PST)</h1>
         <div class="hero-stats">
           <span class="hero-stat-pill">11 Bagian</span>
-          <span class="hero-stat-pill">60 Pokok Bahasan (01–60)</span>
+          <span class="hero-stat-pill">${DATA.meta.totalTopik} Pokok Bahasan</span>
           <span class="hero-stat-pill">Template Siap Salin</span>
-          <span class="hero-stat-pill">Checklist Interaktif</span>
         </div>
       </section>
 
@@ -2359,57 +2280,6 @@
     `;
   }
 
-  function renderChecklistTopic(topic, highlightQuery) {
-    const items = getChecklistItems();
-    const total = items.length;
-    const done = items.filter((it) => Boolean(state.checklist.checked[it.id])).length;
-    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-
-    const listHtml = items
-      .map((it) => {
-        const isChecked = Boolean(state.checklist.checked[it.id]);
-        return `
-          <li class="checklist-item ${isChecked ? "checked" : ""}" data-check-row="${it.id}">
-            <label class="checklist-label">
-              <input
-                type="checkbox"
-                class="checklist-checkbox"
-                data-check-id="${it.id}"
-                ${isChecked ? "checked" : ""}
-              />
-              <span class="checklist-text">${formatInlineText(it.text, highlightQuery)}</span>
-            </label>
-          </li>
-        `;
-      })
-      .join("");
-
-    return `
-      <div class="checklist-panel">
-        <div class="checklist-header">
-          <div class="checklist-stats">
-            <span id="checklistProgressLabel" class="checklist-progress-label">
-              Progres Harian: ${done} dari ${total} selesai (${pct}%)
-            </span>
-            <span class="checklist-date">
-              Tersimpan otomatis di browser · ${escapeHtml(formatDateIndonesian(state.checklist.date))}
-            </span>
-          </div>
-          <button type="button" id="resetChecklistBtn" class="btn-danger-outline btn-sm">
-            Reset Harian
-          </button>
-        </div>
-        <div class="checklist-bar-track" aria-hidden="true">
-          <div id="checklistBarFill" class="checklist-bar-fill" style="width:${pct}%"></div>
-        </div>
-        <ul class="checklist-list">${listHtml}</ul>
-        <div id="checklistCompleteBanner" class="checklist-complete-banner ${done === total && total > 0 ? "" : "hidden"}">
-          &#10003; Seluruh checklist harian petugas PST telah selesai hari ini.
-        </div>
-      </div>
-    `;
-  }
-
   function renderTopic(topic) {
     const highlightQuery = state.activeHighlightQuery;
     let bodyHtml = "";
@@ -2417,8 +2287,6 @@
       bodyHtml = renderChatTemplatesTopic(topic, highlightQuery);
     } else if (topic.special === "letter-template") {
       bodyHtml = renderLetterTemplateTopic(topic, highlightQuery);
-    } else if (topic.special === "checklist") {
-      bodyHtml = renderChecklistTopic(topic, highlightQuery);
     } else {
       bodyHtml = renderStandardBlocks(topic, highlightQuery);
     }
@@ -2518,52 +2386,6 @@
           } else {
             showToast("Gagal menyalin surat ke clipboard");
           }
-        });
-      }
-    }
-
-    // Lampiran 59: Interactive Checklist persisted in localStorage
-    if (topic.special === "checklist") {
-      const checkboxes = dom.readerContainer.querySelectorAll("[data-check-id]");
-      const items = getChecklistItems();
-
-      const syncChecklistUi = () => {
-        const total = items.length;
-        const done = items.filter((it) => Boolean(state.checklist.checked[it.id])).length;
-        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-        const lbl = document.getElementById("checklistProgressLabel");
-        const bar = document.getElementById("checklistBarFill");
-        const banner = document.getElementById("checklistCompleteBanner");
-        if (lbl) lbl.textContent = `Progres Harian: ${done} dari ${total} selesai (${pct}%)`;
-        if (bar) bar.style.width = `${pct}%`;
-        if (banner) {
-          const show = done === total && total > 0;
-          const wasShown = !banner.classList.contains("hidden");
-          banner.classList.toggle("hidden", !show);
-          if (show && !wasShown) maskReveal(banner, { duration: 420 });
-        }
-      };
-
-      checkboxes.forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const id = cb.getAttribute("data-check-id");
-          state.checklist.date = getTodayIso();
-          state.checklist.checked[id] = cb.checked;
-          const row = dom.readerContainer.querySelector(`[data-check-row="${id}"]`);
-          if (row) row.classList.toggle("checked", cb.checked);
-          if (row && cb.checked) pulseConfirm(row, "#15803d");
-          saveChecklistState();
-          syncChecklistUi();
-        });
-      });
-
-      const resetBtn = document.getElementById("resetChecklistBtn");
-      if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-          state.checklist = { date: getTodayIso(), checked: {} };
-          saveChecklistState();
-          renderTopic(topic);
-          showToast("Checklist harian telah direset");
         });
       }
     }
@@ -5182,7 +5004,6 @@
   // =========================================================================
   function init() {
     initTheme();
-    updateSidebarChecklistBadge();
     try {
       localStorage.removeItem(OLD_GEMINI_KEY);
     } catch (_) {}

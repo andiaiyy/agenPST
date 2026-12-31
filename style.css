@@ -1393,117 +1393,6 @@ mark.search-mark {
 }
 
 /* ==========================================================================
-   Special Lampiran 59: Interactive Daily Checklist
-   ========================================================================== */
-.checklist-panel {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--bg-surface);
-}
-
-.checklist-header {
-  padding: 16px 20px;
-  background: var(--bg-subtle);
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.checklist-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.checklist-progress-label {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.checklist-date {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.checklist-bar-track {
-  height: 7px;
-  background: var(--border-color);
-  width: 100%;
-}
-
-.checklist-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--bps-navy) 0%, var(--bps-green) 100%);
-  width: 0%;
-  transition: width 0.25s ease;
-}
-
-.checklist-list {
-  list-style: none;
-  margin: 0;
-  padding: 8px 12px;
-}
-
-.checklist-item {
-  border-bottom: 1px solid var(--border-color);
-}
-
-.checklist-item:last-child {
-  border-bottom: none;
-}
-
-.checklist-label {
-  display: flex;
-  align-items: flex-start;
-  gap: 13px;
-  padding: 13px 10px;
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-  transition: background-color 0.14s;
-  user-select: none;
-}
-
-.checklist-label:hover {
-  background: var(--bg-hover);
-}
-
-.checklist-checkbox {
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  accent-color: var(--bps-navy);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.checklist-text {
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  transition: color 0.15s;
-}
-
-.checklist-item.checked .checklist-text {
-  text-decoration: line-through;
-  color: var(--text-muted);
-}
-
-.checklist-complete-banner {
-  padding: 12px 20px;
-  background: var(--badge-faq-bg);
-  color: var(--badge-faq-text);
-  font-size: 0.88rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ==========================================================================
    Beranda / Pengantar Page
    ========================================================================== */
 .hero-banner {
@@ -2768,8 +2657,7 @@ mark.search-mark {
   .copy-btn,
   .mode-switcher,
   .reading-progress-track,
-  .chart-download-btn,
-  .checklist-header button {
+  .chart-download-btn {
     display: none !important;
   }
 
@@ -2809,8 +2697,7 @@ mark.search-mark {
   .topic-card,
   .info-card,
   .template-card,
-  .letter-sheet,
-  .checklist-panel {
+  .letter-sheet {
     border: none !important;
     box-shadow: none !important;
     background: #ffffff !important;

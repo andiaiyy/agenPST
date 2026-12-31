@@ -3,7 +3,7 @@
  * "SOP & FAQ Pelayanan Statistik Terpadu (PST) BPS Kabupaten Bone - Edisi Desember 2026"
  *
  * Diekstrak utuh dari dokumen sumber: SOP & FAQ Agent PST.docx
- * Struktur: 11 Bagian (01–11) dan 60 Pokok Bahasan bernomor (01–60) beserta Pengantar.
+ * Struktur: 11 Bagian (01–11) dan 59 Pokok Bahasan bernomor (01–60, tanpa 59) beserta Pengantar.
  * Seluruh pasal, angka, tabel, template, penanda "(Konfirmasi ...)", dan kolom "[isi]" dipertahankan utuh.
  */
 window.PST_HANDBOOK_DATA = {
@@ -13,7 +13,7 @@ window.PST_HANDBOOK_DATA = {
                  "subjudul":  "Panduan Petugas Front Line PST · Edisi Desember 2026",
                  "edisi":  "Edisi Desember 2026",
                  "totalBagian":  11,
-                 "totalTopik":  60
+                 "totalTopik":  59
              },
     "pengantar":  {
                       "title":  "SOP \u0026 FAQ",
@@ -262,8 +262,7 @@ window.PST_HANDBOOK_DATA = {
                                                                           "Siapkan buku tamu elektronik atau tautan registrasi, serta lembar SKD/SKM bila masih dipakai.",
                                                                           "Rapikan rak publikasi dan pastikan publikasi terbaru (misalnya Kabupaten Bone Dalam Angka dan Kecamatan Dalam Angka) sudah dipajang.",
                                                                           "Cek ponsel atau WhatsApp layanan PST dan email, balas pesan yang masuk di luar jam layanan.",
-                                                                          "Pastikan papan informasi berisi jam layanan, alur layanan, tarif, dan maklumat pelayanan terpasang jelas.",
-                                                                          "Isi checklist harian petugas (lihat Lampiran 59)."
+                                                                          "Pastikan papan informasi berisi jam layanan, alur layanan, tarif, dan maklumat pelayanan terpasang jelas."
                                                                       ]
                                                         },
                                                         {
@@ -273,7 +272,7 @@ window.PST_HANDBOOK_DATA = {
                                                             "plain":  "Jam layanan: Senin sampai Jumat pukul 08.30 sampai 15.30 WITA, istirahat 12.00 sampai 13.00 WITA, kecuali hari libur nasional dan cuti bersama."
                                                         }
                                                     ],
-                                         "plainText":  "Tujuan: ruang PST siap melayani tepat saat jam layanan dibuka.\nDatang paling lambat 15 menit sebelum jam layanan dibuka.\nNyalakan komputer layanan, cek koneksi internet, dan pastikan bisa membuka bonekab.bps.go.id, pst.bps.go.id, dan silastik.bps.go.id.\nSiapkan buku tamu elektronik atau tautan registrasi, serta lembar SKD/SKM bila masih dipakai.\nRapikan rak publikasi dan pastikan publikasi terbaru (misalnya Kabupaten Bone Dalam Angka dan Kecamatan Dalam Angka) sudah dipajang.\nCek ponsel atau WhatsApp layanan PST dan email, balas pesan yang masuk di luar jam layanan.\nPastikan papan informasi berisi jam layanan, alur layanan, tarif, dan maklumat pelayanan terpasang jelas.\nIsi checklist harian petugas (lihat Lampiran 59).\nJam layanan: Senin sampai Jumat pukul 08.30 sampai 15.30 WITA, istirahat 12.00 sampai 13.00 WITA, kecuali hari libur nasional dan cuti bersama."
+                                         "plainText":  "Tujuan: ruang PST siap melayani tepat saat jam layanan dibuka.\nDatang paling lambat 15 menit sebelum jam layanan dibuka.\nNyalakan komputer layanan, cek koneksi internet, dan pastikan bisa membuka bonekab.bps.go.id, pst.bps.go.id, dan silastik.bps.go.id.\nSiapkan buku tamu elektronik atau tautan registrasi, serta lembar SKD/SKM bila masih dipakai.\nRapikan rak publikasi dan pastikan publikasi terbaru (misalnya Kabupaten Bone Dalam Angka dan Kecamatan Dalam Angka) sudah dipajang.\nCek ponsel atau WhatsApp layanan PST dan email, balas pesan yang masuk di luar jam layanan.\nPastikan papan informasi berisi jam layanan, alur layanan, tarif, dan maklumat pelayanan terpasang jelas.\nJam layanan: Senin sampai Jumat pukul 08.30 sampai 15.30 WITA, istirahat 12.00 sampai 13.00 WITA, kecuali hari libur nasional dan cuti bersama."
                                      },
                                      {
                                          "id":  "bab-02-05",
@@ -1764,58 +1763,6 @@ window.PST_HANDBOOK_DATA = {
                                                         }
                                                     ],
                                          "plainText":  "Nomor: [nomor surat]\nLampiran: [jumlah] berkas\nHal: Jawaban Permintaan Data\nYth. [jabatan dan nama instansi pemohon]\nMenindaklanjuti surat Bapak/Ibu Nomor [nomor] tanggal [tanggal] perihal permintaan data [topik], bersama ini kami sampaikan data yang diminta sebagaimana terlampir. Data bersumber dari [judul publikasi/tabel] BPS Kabupaten Bone. Data yang tidak tersedia di BPS adalah [daftar], dan dapat diperoleh dari [instansi rujukan].\nDalam penggunaan data, mohon mencantumkan BPS Kabupaten Bone sebagai sumber. Atas perhatian dan kerja samanya, kami ucapkan terima kasih.\n[Kepala BPS Kabupaten Bone, tanda tangan, nama, NIP]"
-                                     },
-                                     {
-                                         "id":  "bab-11-59",
-                                         "nomor":  "59",
-                                         "bagianNomor":  "11",
-                                         "bagianJudul":  "Lampiran",
-                                         "jenis":  "Lampiran",
-                                         "judul":  "Checklist harian petugas",
-                                         "special":  "checklist",
-                                         "blocks":  [
-                                                        {
-                                                            "type":  "checklist",
-                                                            "items":  [
-                                                                          {
-                                                                              "id":  "check-59-1",
-                                                                              "text":  "Ruang PST bersih, rapi, dan papan informasi terpasang.",
-                                                                              "plain":  "Ruang PST bersih, rapi, dan papan informasi terpasang."
-                                                                          },
-                                                                          {
-                                                                              "id":  "check-59-2",
-                                                                              "text":  "Komputer layanan menyala dan internet lancar.",
-                                                                              "plain":  "Komputer layanan menyala dan internet lancar."
-                                                                          },
-                                                                          {
-                                                                              "id":  "check-59-3",
-                                                                              "text":  "Website BPS, PST online, dan Silastik bisa dibuka.",
-                                                                              "plain":  "Website BPS, PST online, dan Silastik bisa dibuka."
-                                                                          },
-                                                                          {
-                                                                              "id":  "check-59-4",
-                                                                              "text":  "Buku tamu elektronik dan tautan SKD/SKM siap.",
-                                                                              "plain":  "Buku tamu elektronik dan tautan SKD/SKM siap."
-                                                                          },
-                                                                          {
-                                                                              "id":  "check-59-6",
-                                                                              "text":  "WhatsApp layanan dan email sudah dicek.",
-                                                                              "plain":  "WhatsApp layanan dan email sudah dicek."
-                                                                          },
-                                                                          {
-                                                                              "id":  "check-59-7",
-                                                                              "text":  "Rekap harian terisi sebelum layanan ditutup.",
-                                                                              "plain":  "Rekap harian terisi sebelum layanan ditutup."
-                                                                          },
-                                                                          {
-                                                                              "id":  "check-59-8",
-                                                                              "text":  "Pesan online yang belum selesai sudah ditandai.",
-                                                                              "plain":  "Pesan online yang belum selesai sudah ditandai."
-                                                                          }
-                                                                      ]
-                                                        }
-                                                    ],
-                                         "plainText":  "Ruang PST bersih, rapi, dan papan informasi terpasang.\nKomputer layanan menyala dan internet lancar.\nWebsite BPS, PST online, dan Silastik bisa dibuka.\nBuku tamu elektronik dan tautan SKD/SKM siap.\nWhatsApp layanan dan email sudah dicek.\nRekap harian terisi sebelum layanan ditutup.\nPesan online yang belum selesai sudah ditandai."
                                      },
                                      {
                                          "id":  "bab-11-60",
