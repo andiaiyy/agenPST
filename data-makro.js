@@ -4231,7 +4231,7 @@ window.PST_MAKRO_DATA = {
               "tone": "a2"
             }
           ],
-          "note": "Tanda - (tamu asing 2021–2022) tidak digambar."
+          "note": "Tanda - berarti tidak ada tamu asing tercatat di survei hotel pada 2021 dan 2022, jadi tidak digambar."
         }
       ],
       "templatePenjelasan": "Jumlah kunjungan wisatawan di Kabupaten Bone tahun 2025 tercatat sebanyak 117.824 kunjungan (70.657 lokal, 47.105 domestik, dan 62 mancanegara; meningkat dari 48.767 kunjungan pada 2020), bersumber dari Dinas Pariwisata Kabupaten Bone yang turut dimuat di Publikasi Kabupaten Bone Dalam Angka 2026. Sementara itu, data Tingkat Penghunian Kamar (TPK) hotel dan Rata-rata Lama Menginap Tamu (RLMT) bersumber dari Survei TPK Hotel (VHTS) BPS, dengan catatan khusus bahwa TPK hotel berbintang tahun 2025 berstatus tidak bisa rilis."
