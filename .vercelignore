@@ -7,6 +7,7 @@
 !data-makro.js
 !data-interpretasi.js
 !viz-core.js
+!buku-tamu-core.js
 !vendor/
 !vendor/chart.umd.js
 !assets/
