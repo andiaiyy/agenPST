@@ -5113,7 +5113,6 @@ body.medit-open { overflow: hidden; }
 .sopnav-sum::-webkit-details-marker { display: none; }
 .sopnav-sum:hover { background: var(--bg-hover); }
 .sopnav-sum:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -2px; border-radius: 14px; }
-.sopnav-bnum { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; color: var(--text-muted); }
 .sopnav-btitle { flex: 1; min-width: 0; }
 .sopnav-count {
   font-size: 0.74rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;

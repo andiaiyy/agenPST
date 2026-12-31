@@ -2053,7 +2053,6 @@
           <details class="sopnav-item" data-bagian-id="${bag.id}"${open ? " open" : ""}>
             <summary class="sopnav-sum">
               ${treeIcon(bag.kategori)}
-              <span class="sopnav-bnum">${bag.nomor}</span>
               <span class="sopnav-btitle">${escapeHtml(bag.judul)}</span>
               <span class="sopnav-count">${topics.length}</span>
               <span class="sopnav-chev">${DROP_CHEVRON}</span>
