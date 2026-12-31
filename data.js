@@ -983,12 +983,12 @@ window.PST_HANDBOOK_DATA = {
                                                             "items":  [
                                                                           "Pastikan setiap konsumen tercatat di buku tamu elektronik.",
                                                                           "Rekap harian: jumlah konsumen, jenis layanan, kanal (datang langsung, WhatsApp, email, online), dan status perolehan data.",
-                                                                          "Rekap bulanan disampaikan ke supervisor PST paling lambat hari kerja kelima bulan berikutnya. (Konfirmasi tenggat internal.)",
+                                                                          "Rekap bulanan disampaikan ke supervisor PST paling lambat hari kerja kelima bulan berikutnya.",
                                                                           "Catat permintaan data yang sering muncul tetapi belum tersedia sebagai bahan usulan publikasi atau tabel baru."
                                                                       ]
                                                         }
                                                     ],
-                                         "plainText":  "Tujuan: kinerja PST terukur dan bisa dievaluasi.\nPastikan setiap konsumen tercatat di buku tamu elektronik.\nRekap harian: jumlah konsumen, jenis layanan, kanal (datang langsung, WhatsApp, email, online), dan status perolehan data.\nRekap bulanan disampaikan ke supervisor PST paling lambat hari kerja kelima bulan berikutnya. (Konfirmasi tenggat internal.)\nCatat permintaan data yang sering muncul tetapi belum tersedia sebagai bahan usulan publikasi atau tabel baru."
+                                         "plainText":  "Tujuan: kinerja PST terukur dan bisa dievaluasi.\nPastikan setiap konsumen tercatat di buku tamu elektronik.\nRekap harian: jumlah konsumen, jenis layanan, kanal (datang langsung, WhatsApp, email, online), dan status perolehan data.\nRekap bulanan disampaikan ke supervisor PST paling lambat hari kerja kelima bulan berikutnya.\nCatat permintaan data yang sering muncul tetapi belum tersedia sebagai bahan usulan publikasi atau tabel baru."
                                      },
                                      {
                                          "id":  "bab-05-27",
@@ -1078,7 +1078,7 @@ window.PST_HANDBOOK_DATA = {
                                                                          [
                                                                              "Perpustakaan",
                                                                              "Saat itu juga, sesuai antrean",
-                                                                             "Target internal PST (konfirmasi)"
+                                                                             "Target internal PST"
                                                                          ],
                                                                          [
                                                                              "Konsultasi datang langsung",
@@ -1102,13 +1102,13 @@ window.PST_HANDBOOK_DATA = {
                                                                          ],
                                                                          [
                                                                              "Surat permintaan data dari instansi",
-                                                                             "Sesuai ketentuan persuratan kantor",
-                                                                             "Konfirmasi tenggat internal"
+                                                                             "Paling lama 5 hari kerja",
+                                                                             "Dihitung sejak surat diterima dan didisposisi"
                                                                          ]
                                                                      ]
                                                         }
                                                     ],
-                                         "plainText":  "Jenis layanan | Waktu layanan | Keterangan\nPerpustakaan | Saat itu juga, sesuai antrean | Target internal PST (konfirmasi)\nKonsultasi datang langsung | Saat itu juga, sesuai antrean | Pertanyaan teknis diteruskan ke subject matter\nKonsultasi online | Mulai direspons paling lambat 1 x 24 jam | Penyelesaian tergantung materi yang dikonsultasikan\nPenjualan publikasi, data mikro, dan peta digital | Paling lama 10 hari kerja | Dihitung setelah permintaan jelas dan persyaratan lengkap\nRekomendasi kegiatan statistik | Hasil pemeriksaan paling lama 15 hari kerja | Dihitung sejak formulir terekam lengkap di Romantik\nSurat permintaan data dari instansi | Sesuai ketentuan persuratan kantor | Konfirmasi tenggat internal"
+                                         "plainText":  "Jenis layanan | Waktu layanan | Keterangan\nPerpustakaan | Saat itu juga, sesuai antrean | Target internal PST\nKonsultasi datang langsung | Saat itu juga, sesuai antrean | Pertanyaan teknis diteruskan ke subject matter\nKonsultasi online | Mulai direspons paling lambat 1 x 24 jam | Penyelesaian tergantung materi yang dikonsultasikan\nPenjualan publikasi, data mikro, dan peta digital | Paling lama 10 hari kerja | Dihitung setelah permintaan jelas dan persyaratan lengkap\nRekomendasi kegiatan statistik | Hasil pemeriksaan paling lama 15 hari kerja | Dihitung sejak formulir terekam lengkap di Romantik\nSurat permintaan data dari instansi | Paling lama 5 hari kerja | Dihitung sejak surat diterima dan didisposisi"
                                      },
                                      {
                                          "id":  "bab-05-30",
