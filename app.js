@@ -421,6 +421,12 @@
       '<a href="mailto:$1" class="ext-link">$1</a>'
     );
 
+    // 5b. Nomor WhatsApp (+62 ...) jadi tautan wa.me
+    html = html.replace(/\+62[\s-]?\d{3}-\d{4}-\d{3,4}\b/g, (num) => {
+      const digits = num.replace(/\D/g, "");
+      return `<a href="https://wa.me/${digits}" target="_blank" rel="noopener noreferrer" class="ext-link" title="Chat WhatsApp layanan PST">${num}</a>`;
+    });
+
     // 6. Official domain links
     html = html.replace(
       /\b((?:bonekab|pst|silastik|perpustakaan|pengaduan)\.bps\.go\.id|romantik\.web\.bps\.go\.id|lapor\.go\.id)\b/g,

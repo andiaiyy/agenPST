@@ -609,11 +609,11 @@ window.PST_HANDBOOK_DATA = {
                                                                           "Praktikkan pencarian dengan kata kunci dari kebutuhan konsumen sendiri.",
                                                                           "Tunjukkan cara mengunduh tabel ke Excel dan publikasi ke PDF.",
                                                                           "Kenalkan aplikasi AllStat BPS di ponsel (Android dan iOS) untuk akses cepat.",
-                                                                          "Tutup dengan memberikan kontak WhatsApp layanan bila konsumen menemui kesulitan."
+                                                                          "Tutup dengan memberikan kontak WhatsApp layanan (+62 851-6607-7311) bila konsumen menemui kesulitan."
                                                                       ]
                                                         }
                                                     ],
-                                         "plainText":  "Tujuan: konsumen bisa mencari data sendiri di kunjungan berikutnya. Ini penting karena di SKD 2025 BPS Kabupaten Bone, akses produk statistik lewat website adalah layanan yang paling banyak dipakai konsumen (31,25 persen), setara dengan konsultasi statistik.\nBuka bonekab.bps.go.id bersama konsumen di layar yang bisa dilihat berdua.\nTunjukkan tiga menu utama: Tabel Statistik (tabel statis dan dinamis), Publikasi, dan Berita Resmi Statistik.\nPraktikkan pencarian dengan kata kunci dari kebutuhan konsumen sendiri.\nTunjukkan cara mengunduh tabel ke Excel dan publikasi ke PDF.\nKenalkan aplikasi AllStat BPS di ponsel (Android dan iOS) untuk akses cepat.\nTutup dengan memberikan kontak WhatsApp layanan bila konsumen menemui kesulitan."
+                                         "plainText":  "Tujuan: konsumen bisa mencari data sendiri di kunjungan berikutnya. Ini penting karena di SKD 2025 BPS Kabupaten Bone, akses produk statistik lewat website adalah layanan yang paling banyak dipakai konsumen (31,25 persen), setara dengan konsultasi statistik.\nBuka bonekab.bps.go.id bersama konsumen di layar yang bisa dilihat berdua.\nTunjukkan tiga menu utama: Tabel Statistik (tabel statis dan dinamis), Publikasi, dan Berita Resmi Statistik.\nPraktikkan pencarian dengan kata kunci dari kebutuhan konsumen sendiri.\nTunjukkan cara mengunduh tabel ke Excel dan publikasi ke PDF.\nKenalkan aplikasi AllStat BPS di ponsel (Android dan iOS) untuk akses cepat.\nTutup dengan memberikan kontak WhatsApp layanan (+62 851-6607-7311) bila konsumen menemui kesulitan."
                                      },
                                      {
                                          "id":  "bab-03-15",
@@ -1152,11 +1152,11 @@ window.PST_HANDBOOK_DATA = {
                                          "blocks":  [
                                                         {
                                                             "type":  "paragraph",
-                                                            "text":  "Senin sampai Jumat, pukul 08.00 sampai 15.30 WITA dengan istirahat 12.00 sampai 13.00 WITA. PST tutup pada hari libur nasional dan cuti bersama. Di luar jam itu, Bapak/Ibu tetap bisa mengirim pertanyaan lewat WhatsApp layanan, email bps7311@bps.go.id, atau pst.bps.go.id. (Konfirmasi jam dengan maklumat pelayanan terbaru.)",
-                                                            "plain":  "Senin sampai Jumat, pukul 08.00 sampai 15.30 WITA dengan istirahat 12.00 sampai 13.00 WITA. PST tutup pada hari libur nasional dan cuti bersama. Di luar jam itu, Bapak/Ibu tetap bisa mengirim pertanyaan lewat WhatsApp layanan, email bps7311@bps.go.id, atau pst.bps.go.id. (Konfirmasi jam dengan maklumat pelayanan terbaru.)"
+                                                            "text":  "Senin sampai Jumat, pukul 08.00 sampai 15.30 WITA dengan istirahat 12.00 sampai 13.00 WITA. PST tutup pada hari libur nasional dan cuti bersama. Di luar jam itu, Bapak/Ibu tetap bisa mengirim pertanyaan lewat WhatsApp layanan +62 851-6607-7311, email bps7311@bps.go.id, atau pst.bps.go.id. (Konfirmasi jam dengan maklumat pelayanan terbaru.)",
+                                                            "plain":  "Senin sampai Jumat, pukul 08.00 sampai 15.30 WITA dengan istirahat 12.00 sampai 13.00 WITA. PST tutup pada hari libur nasional dan cuti bersama. Di luar jam itu, Bapak/Ibu tetap bisa mengirim pertanyaan lewat WhatsApp layanan +62 851-6607-7311, email bps7311@bps.go.id, atau pst.bps.go.id. (Konfirmasi jam dengan maklumat pelayanan terbaru.)"
                                                         }
                                                     ],
-                                         "plainText":  "Senin sampai Jumat, pukul 08.00 sampai 15.30 WITA dengan istirahat 12.00 sampai 13.00 WITA. PST tutup pada hari libur nasional dan cuti bersama. Di luar jam itu, Bapak/Ibu tetap bisa mengirim pertanyaan lewat WhatsApp layanan, email bps7311@bps.go.id, atau pst.bps.go.id. (Konfirmasi jam dengan maklumat pelayanan terbaru.)"
+                                         "plainText":  "Senin sampai Jumat, pukul 08.00 sampai 15.30 WITA dengan istirahat 12.00 sampai 13.00 WITA. PST tutup pada hari libur nasional dan cuti bersama. Di luar jam itu, Bapak/Ibu tetap bisa mengirim pertanyaan lewat WhatsApp layanan +62 851-6607-7311, email bps7311@bps.go.id, atau pst.bps.go.id. (Konfirmasi jam dengan maklumat pelayanan terbaru.)"
                                      },
                                      {
                                          "id":  "bab-06-32",
@@ -1220,11 +1220,11 @@ window.PST_HANDBOOK_DATA = {
                                          "blocks":  [
                                                         {
                                                             "type":  "paragraph",
-                                                            "text":  "Bisa. Kirimkan kebutuhan data Bapak/Ibu (topik, wilayah, tahun) ke WhatsApp layanan atau email bps7311@bps.go.id. Petugas akan membalas dengan tautan atau file data pada jam layanan.",
-                                                            "plain":  "Bisa. Kirimkan kebutuhan data Bapak/Ibu (topik, wilayah, tahun) ke WhatsApp layanan atau email bps7311@bps.go.id. Petugas akan membalas dengan tautan atau file data pada jam layanan."
+                                                            "text":  "Bisa. Kirimkan kebutuhan data Bapak/Ibu (topik, wilayah, tahun) ke WhatsApp layanan +62 851-6607-7311 atau email bps7311@bps.go.id. Petugas akan membalas dengan tautan atau file data pada jam layanan.",
+                                                            "plain":  "Bisa. Kirimkan kebutuhan data Bapak/Ibu (topik, wilayah, tahun) ke WhatsApp layanan +62 851-6607-7311 atau email bps7311@bps.go.id. Petugas akan membalas dengan tautan atau file data pada jam layanan."
                                                         }
                                                     ],
-                                         "plainText":  "Bisa. Kirimkan kebutuhan data Bapak/Ibu (topik, wilayah, tahun) ke WhatsApp layanan atau email bps7311@bps.go.id. Petugas akan membalas dengan tautan atau file data pada jam layanan."
+                                         "plainText":  "Bisa. Kirimkan kebutuhan data Bapak/Ibu (topik, wilayah, tahun) ke WhatsApp layanan +62 851-6607-7311 atau email bps7311@bps.go.id. Petugas akan membalas dengan tautan atau file data pada jam layanan."
                                      }
                                  ]
                    },
