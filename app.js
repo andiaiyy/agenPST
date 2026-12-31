@@ -3345,6 +3345,14 @@
   // Interpretasi per grafik: muncul saat kursor di atas judul grafik (desktop) atau judul diketuk (HP)
   const TAFSIR = window.PST_MAKRO_TAFSIR || null;
 
+  // Sensus/survei yang menghasilkan data indikator, periode rilis, dan catatan teknisnya
+  function sumberDataHtml(id) {
+    const d = TAFSIR && TAFSIR.sumberData && TAFSIR.sumberData(id);
+    if (!d) return "";
+    const notes = d.catatan.length ? `<ul class="viz-sdata-note">${d.catatan.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : "";
+    return `<h3>Sensus/survei sumber</h3><p class="viz-sdata">${escapeHtml(d.nama)}<span class="viz-sdata-rilis">Rilis: ${escapeHtml(d.rilis)}</span></p>${notes}`;
+  }
+
   function vizTitleHtml(ch) {
     const t = TAFSIR && TAFSIR.charts && TAFSIR.charts[ch.id];
     const title = escapeHtml(ch.title);
@@ -3357,6 +3365,7 @@
         <div class="qr-help-pop viz-tafsir-pop" id="${id}" role="dialog" aria-label="Interpretasi: ${title}" hidden>
           <p class="viz-tafsir-head">${title}</p>
           <p>${escapeHtml(t.tafsir)}</p>
+          ${sumberDataHtml(ch.id)}
           <h3>Sumber</h3><ul>${src.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
         </div>
       </div>`;
@@ -3370,6 +3379,7 @@
     return `
       <section class="vizx-tafsir" aria-label="Interpretasi grafik">
         <p>${escapeHtml(t.tafsir)}</p>
+        ${sumberDataHtml(spec.id)}
         <h3>Sumber</h3><ul>${src.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
       </section>`;
   }

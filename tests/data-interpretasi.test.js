@@ -43,3 +43,37 @@ test("interpretasi: ikut di-upload ke Vercel", () => {
   const ignore = fs.readFileSync(path.join(root, ".vercelignore"), "utf8").split(/\r?\n/);
   assert.ok(ignore.includes("!data-interpretasi.js"), ".vercelignore belum mengizinkan data-interpretasi.js");
 });
+
+// Sensus/survei sumber per indikator (dokumen "Sumber Indikator Makro.docx")
+test("sensus/survei sumber: setiap grafik punya kegiatan statistik dan periode rilis", () => {
+  assert.equal(typeof T.sumberData, "function", "PST_MAKRO_TAFSIR.sumberData belum ada");
+  for (const id of chartIds) {
+    const d = T.sumberData(id);
+    assert.ok(d && typeof d.nama === "string" && d.nama.length > 10, `${id}: kegiatan sumber kosong`);
+    assert.ok(typeof d.rilis === "string" && d.rilis.length > 3, `${id}: periode rilis kosong`);
+    assert.ok(Array.isArray(d.catatan), `${id}: catatan harus array`);
+  }
+});
+
+test("sensus/survei sumber: indikator dalam satu bagian bisa berbeda sumber", () => {
+  const nama = (id) => T.sumberData(id).nama;
+  assert.match(nama("ch-01-001"), /SP2020/);
+  assert.match(nama("ch-03-001"), /Sakernas/);
+  assert.match(nama("ch-04-003"), /kependudukan/i); // UHH
+  assert.match(nama("ch-04-005"), /Susenas/); // RLS
+  assert.match(nama("ch-08-001"), /Survei Harga Konsumen/);
+  assert.match(nama("ch-09-001"), /Dinas Pariwisata/); // kunjungan wisatawan
+  assert.match(nama("ch-09-003"), /Penghunian Kamar/); // TPK hotel
+  assert.match(nama("ch-10-001"), /Kerangka Sampel Area/);
+  assert.match(nama("ch-10-004"), /ATR\/BPN/); // lahan baku sawah
+});
+
+test("sensus/survei sumber: catatan teknis ikut ke indikator yang relevan", () => {
+  const cat = (id) => T.sumberData(id).catatan.join(" ");
+  assert.match(cat("ch-01-002"), /SP2010/); // cara hitung LPP
+  assert.match(cat("ch-01-003"), /4\.567,36/); // perubahan luas wilayah
+  assert.match(cat("ch-08-003"), /tahun dasar/i);
+  assert.match(cat("ch-06-007"), /q-to-q/);
+  assert.match(cat("ch-05-001"), /angka sangat sementara/);
+  assert.equal(cat("ch-03-001").includes("belum tersedia"), false, "catatan TPT/TPAK JK 2026 sudah usang");
+});

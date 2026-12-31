@@ -749,3 +749,65 @@ window.PST_MAKRO_TAFSIR = {
     }
   }
 };
+
+// Sensus/survei sumber tiap indikator, dari dokumen "Sumber Indikator Makro" (cheat sheet Agen PST):
+// kegiatan statistik yang menghasilkan datanya, periode rilis, dan catatan teknis yang relevan.
+(function (T) {
+  const KEG = {
+    SP: { nama: "Sensus Penduduk 2020 (SP2020) dan Proyeksi Penduduk hasil SP2020", rilis: "10 tahunan (sensus), tahunan (proyeksi)" },
+    SUSENAS: { nama: "Survei Sosial Ekonomi Nasional (Susenas)", rilis: "Tahunan untuk kabupaten, kondisi Maret" },
+    SAKERNAS: { nama: "Survei Angkatan Kerja Nasional (Sakernas)", rilis: "Tahunan untuk kabupaten, kondisi Agustus" },
+    IPM: { nama: "Kompilasi: UHH dari data sensus/proyeksi kependudukan; HLS, RLS, dan pengeluaran per kapita dari Susenas", rilis: "Tahunan" },
+    UHH: { nama: "Data sensus dan proyeksi kependudukan (dimensi kesehatan IPM)", rilis: "Tahunan" },
+    PENDIDIKAN: { nama: "Survei Sosial Ekonomi Nasional (Susenas), dimensi pendidikan IPM", rilis: "Tahunan" },
+    PPP: { nama: "Survei Sosial Ekonomi Nasional (Susenas), dimensi standar hidup layak IPM", rilis: "Tahunan" },
+    GENDER: { nama: "Kompilasi dari berbagai sensus, survei (terutama Susenas), dan sumber lain", rilis: "Tahunan" },
+    NERACA: { nama: "Neraca Wilayah: kompilasi berbagai sensus, survei khusus, data sekunder kementerian/lembaga, dan instansi terkait", rilis: "Tahunan" },
+    NERACA_TW: { nama: "Neraca Wilayah: kompilasi berbagai sensus, survei khusus, data sekunder kementerian/lembaga, dan instansi terkait", rilis: "Triwulanan" },
+    SHK: { nama: "Survei Harga Konsumen (SHK)", rilis: "Bulanan" },
+    VHTS: { nama: "Survei Tingkat Penghunian Kamar Hotel (VHTS), BPS", rilis: "Bulanan / tahunan" },
+    DISPAR: { nama: "Kompilasi produk administrasi Dinas Pariwisata Kabupaten Bone", rilis: "Tahunan" },
+    KSA: { nama: "Survei Kerangka Sampel Area (KSA) untuk luas panen, dipadukan dengan Survei Ubinan untuk produktivitas", rilis: "Bulanan / tahunan (angka sementara)" },
+    LBS: { nama: "Penetapan Luas Lahan Baku Sawah oleh Kementerian ATR/BPN bersama instansi terkait", rilis: "Mengikuti penetapan (data 2019 dan 2024)" }
+  };
+  const PER_BAGIAN = { "01": "SP", "02": "SUSENAS", "03": "SAKERNAS", "04": "GENDER", "05": "NERACA", "06": "NERACA_TW", "07": "NERACA_TW", "08": "SHK", "09": "VHTS", "10": "KSA" };
+  const PER_GRAFIK = {
+    "ch-04-001": "IPM", "ch-04-002": "IPM", "ch-04-003": "UHH", "ch-04-004": "PENDIDIKAN", "ch-04-005": "PENDIDIKAN", "ch-04-006": "PPP",
+    "ch-09-001": "DISPAR", "ch-09-002": "DISPAR", "ch-10-004": "LBS"
+  };
+
+  const BINTANG = "Perhatikan tanda bintang pada tahun: * angka sementara, ** angka sangat sementara, *** angka sangat-sangat sementara.";
+  const QTQ = "q-to-q: triwulan berjalan dibanding triwulan sebelumnya.";
+  const YOY = "y-on-y: triwulan berjalan dibanding triwulan yang sama tahun sebelumnya.";
+  const CTC = "c-to-c: kumulatif sampai triwulan berjalan dibanding kumulatif periode yang sama tahun sebelumnya.";
+  const CATATAN_BAGIAN = {
+    "01": ["Data 2020 hasil pencacahan SP2020 (kondisi September); 2021 ke atas angka proyeksi penduduk pertengahan tahun (Juni) dari publikasi Proyeksi Penduduk Kabupaten/Kota Provinsi Sulawesi Selatan 2020–2035 Hasil SP2020."],
+    "02": ["Susenas adalah survei rutin BPS yang mengumpulkan data pengeluaran/konsumsi rumah tangga."],
+    "03": ["Sakernas menjadi rujukan tunggal untuk statistik ketenagakerjaan."],
+    "05": [BINTANG],
+    "06": [BINTANG],
+    "08": ["Inflasi Kabupaten Bone diwakili oleh pemantauan harga di Watampone."],
+    "10": ["Tanda * pada angka 2026 menandakan angka sementara."]
+  };
+  const CATATAN_GRAFIK = {
+    "ch-01-002": ["LPP 2020 membandingkan SP2020 (September) dengan SP2010 (Mei); LPP 2021 ke atas membandingkan proyeksi Juni dengan SP2020 (September)."],
+    "ch-01-003": ["Luas wilayah acuan berubah: 4.559 km² (2021 ke bawah), 4.571,03 km² (2022), dan 4.567,36 km² (2023 ke atas)."],
+    "ch-04-001": ["IPM adalah indeks komposit, bukan hasil satu survei: dimensi kesehatan (UHH) dari data sensus/proyeksi kependudukan, dimensi pendidikan (HLS dan RLS) dan standar hidup layak (pengeluaran per kapita) dari Susenas."],
+    "ch-04-009": ["IDG 2025 tingkat kabupaten belum rilis."],
+    "ch-08-003": ["Pada Januari 2024 tahun dasar IHK berganti, sehingga indeks tampak turun dari 115,77 (Desember 2023) ke 104,35 (Januari 2024). Itu pergantian seri, bukan deflasi."],
+    "ch-09-001": ["Untuk jumlah kunjungan wisatawan, rujukannya Dinas Pariwisata Kabupaten Bone (juga dimuat di Kabupaten Bone Dalam Angka)."],
+    "ch-09-002": ["Untuk jumlah kunjungan wisatawan, rujukannya Dinas Pariwisata Kabupaten Bone (juga dimuat di Kabupaten Bone Dalam Angka)."],
+    "ch-09-003": ["TPK hotel berbintang tahun 2025 berstatus tidak bisa rilis."]
+  };
+  const tambah = (ids, teks) => ids.forEach((id) => (CATATAN_GRAFIK[id] = (CATATAN_GRAFIK[id] || []).concat(teks)));
+  tambah(["ch-06-007", "ch-06-008", "ch-06-009", "ch-06-010", "ch-06-024", "ch-06-025", "ch-06-026", "ch-06-027", "ch-07-007", "ch-07-015"], QTQ);
+  tambah(["ch-06-011", "ch-06-012", "ch-06-013", "ch-06-014", "ch-06-028", "ch-06-029", "ch-06-030", "ch-06-031", "ch-07-008", "ch-07-010", "ch-07-016", "ch-07-018"], YOY);
+  tambah(["ch-06-015", "ch-06-016", "ch-06-017", "ch-06-018", "ch-06-032", "ch-06-033", "ch-06-034", "ch-06-035", "ch-07-009", "ch-07-011", "ch-07-017", "ch-07-019"], CTC);
+
+  T.sumberData = function (id) {
+    const bagian = (/^ch-(\d\d)-/.exec(id) || [])[1];
+    const k = KEG[PER_GRAFIK[id] || PER_BAGIAN[bagian]];
+    if (!k) return null;
+    return { nama: k.nama, rilis: k.rilis, catatan: (CATATAN_BAGIAN[bagian] || []).concat(CATATAN_GRAFIK[id] || []) };
+  };
+})(window.PST_MAKRO_TAFSIR);

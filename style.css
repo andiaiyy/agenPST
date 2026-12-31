@@ -5664,6 +5664,10 @@ body.medit-open { overflow: hidden; }
 }
 .vizx-tafsir p { margin: 0 0 10px; font-size: 0.88rem; line-height: 1.6; color: var(--text-primary); }
 .vizx-tafsir ul { margin: 0; padding-left: 18px; font-size: 0.76rem; line-height: 1.45; color: var(--text-muted); }
+/* Sensus/survei sumber di bawah interpretasi (pop-up judul grafik dan tampilan besar) */
+.viz-tafsir-pop .viz-sdata, .vizx-tafsir .viz-sdata { margin: 0 0 6px; font-size: 0.78rem; line-height: 1.5; color: var(--text-primary); }
+.viz-sdata-rilis { display: block; color: var(--text-muted); }
+.viz-tafsir-pop .viz-sdata-note, .vizx-tafsir .viz-sdata-note { margin: 0 0 10px; padding-left: 18px; font-size: 0.74rem; line-height: 1.45; color: var(--text-secondary); }
 
 /* Kunci kata sandi Edit Data */
 .medit.medit-pass { width: min(380px, calc(100vw - 32px)); height: auto; max-height: none; }
