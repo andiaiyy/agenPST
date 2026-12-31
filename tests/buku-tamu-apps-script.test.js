@@ -134,3 +134,11 @@ test("PIN belum diatur di Script Properties: daftar ditolak", () => {
   const g = load(), s = fakeStore();
   assert.equal(g.handleRequest_({ action: "daftar", pin: "" }, s, { pin: "", now: new Date() }).error, "PIN salah");
 });
+
+test("daftar: awalan ' pelindung rumus tidak ikut ditampilkan", () => {
+  const g = load(), s = fakeStore();
+  g.handleRequest_({ action: "tambah", id: "x10", data: { ...guest, nama: "=Andi" } }, s, props());
+  const t = g.handleRequest_({ action: "daftar", pin: "1234" }, s, props()).tamu[0];
+  assert.equal(t.hp, "+6285166077311");
+  assert.equal(t.nama, "=Andi");
+});

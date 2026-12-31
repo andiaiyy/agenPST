@@ -30,6 +30,11 @@ function teks_(v) {
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
+function tampil_(v) {
+  var s = v == null ? "" : String(v);
+  return /^'[=+\-@]/.test(s) ? s.slice(1) : s;
+}
+
 function ambil_(data, keys) {
   var out = {};
   for (var i = 0; i < keys.length; i++) out[keys[i]] = teks_(data && data[keys[i]]);
@@ -73,10 +78,9 @@ function handleRequest_(body, store, props) {
     var tamu = store.rows().filter(function (r) {
       return r.status === "Menunggu" && r.tanggal === hariIni;
     }).map(function (r) {
-      return {
-        id: r.id, waktu: r.waktu, nama: r.nama, hp: r.hp, instansi: r.instansi,
-        jk: r.jk, pekerjaan: r.pekerjaan, tujuan: r.tujuan, dicari: r.dicari,
-      };
+      var o = { id: r.id, waktu: r.waktu };
+      for (var j = 0; j < KOLOM_TAMU.length; j++) o[KOLOM_TAMU[j]] = tampil_(r[KOLOM_TAMU[j]]);
+      return o;
     });
     return { ok: true, tamu: tamu };
   }
