@@ -39,7 +39,11 @@ function fakeStore() {
 
 const guest = { nama: "Andi", hp: "+6285166077311", instansi: "Unhas", dicari: "Penduduk 2025", jk: "Laki-laki", pekerjaan: "", tujuan: "" };
 const service = { layanan: "Konsultasi statistik", kanal: "Datang langsung", statusData: "Belum diperoleh", petugas: "Ryanda", catatan: "" };
-const props = (iso = "2026-12-31T02:00:00Z") => ({ pin: "1234", now: new Date(iso) });
+function fakeCache() {
+  const m = new Map();
+  return { get: (k) => (m.has(k) ? m.get(k) : null), put: (k, v) => m.set(k, String(v)), remove: (k) => m.delete(k) };
+}
+const props = (iso = "2026-12-31T02:00:00Z", cache = fakeCache()) => ({ pin: "1234", now: new Date(iso), cache });
 
 test("tambah dua kali dengan id sama: satu baris, kedua duplicate", () => {
   const g = load(), s = fakeStore();
@@ -51,9 +55,9 @@ test("tambah dua kali dengan id sama: satu baris, kedua duplicate", () => {
   assert.equal(s.data[0].status, "Menunggu");
 });
 
-test("hp_trap terisi: tidak disimpan", () => {
+test("jebakan spam (website) terisi: tidak disimpan", () => {
   const g = load(), s = fakeStore();
-  assert.equal(g.handleRequest_({ action: "tambah", id: "x2", data: guest, hp_trap: "bot" }, s, props()).ok, true);
+  assert.equal(g.handleRequest_({ action: "tambah", id: "x2", data: guest, website: "bot" }, s, props()).ok, true);
   assert.equal(s.data.length, 0);
 });
 
@@ -141,4 +145,44 @@ test("daftar: awalan ' pelindung rumus tidak ikut ditampilkan", () => {
   const t = g.handleRequest_({ action: "daftar", pin: "1234" }, s, props()).tamu[0];
   assert.equal(t.hp, "+6285166077311");
   assert.equal(t.nama, "=Andi");
+});
+
+test("HP disimpan sebagai angka saja tanpa awalan ' (M-1), ditampilkan dengan +", () => {
+  const g = load(), s = fakeStore();
+  g.handleRequest_({ action: "tambah", id: "h1", data: guest }, s, props());
+  assert.equal(s.data[0].hp, "6285166077311");
+  assert.equal(g.handleRequest_({ action: "daftar", pin: "1234" }, s, props()).tamu[0].hp, "+6285166077311");
+});
+
+test("HP boleh kosong (tamu email)", () => {
+  const g = load(), s = fakeStore();
+  g.handleRequest_({ action: "tambah", id: "h2", data: { ...guest, hp: "" } }, s, props());
+  assert.equal(s.data[0].hp, "");
+  assert.equal(g.handleRequest_({ action: "daftar", pin: "1234" }, s, props()).tamu[0].hp, "");
+});
+
+test("PIN salah 5 kali: dikunci walau PIN berikutnya benar (M-4)", () => {
+  const g = load(), s = fakeStore(), c = fakeCache();
+  for (let i = 0; i < 5; i++) assert.equal(g.handleRequest_({ action: "daftar", pin: "0" }, s, props(undefined, c)).error, "PIN salah");
+  const r = g.handleRequest_({ action: "daftar", pin: "1234" }, s, props(undefined, c));
+  assert.equal(r.ok, false);
+  assert.match(r.error, /Terlalu banyak/);
+  assert.equal("tamu" in r, false);
+});
+
+test("PIN benar sebelum batas: hitungan direset", () => {
+  const g = load(), s = fakeStore(), c = fakeCache();
+  for (let i = 0; i < 4; i++) g.handleRequest_({ action: "daftar", pin: "0" }, s, props(undefined, c));
+  assert.equal(g.handleRequest_({ action: "daftar", pin: "1234" }, s, props(undefined, c)).ok, true);
+  for (let i = 0; i < 4; i++) g.handleRequest_({ action: "daftar", pin: "0" }, s, props(undefined, c));
+  assert.equal(g.handleRequest_({ action: "daftar", pin: "1234" }, s, props(undefined, c)).ok, true);
+});
+
+test("galat server sementara: balasan retry (I-2)", () => {
+  const g = load();
+  const broken = { rows: () => { throw new Error("Service timed out"); }, append() {}, update() { return false; } };
+  const r = g.respond_({ action: "tambah", id: "z", data: guest }, () => broken, props());
+  assert.equal(r.ok, false);
+  assert.equal(r.retry, true);
+  assert.doesNotMatch(r.error, /timed out/);
 });

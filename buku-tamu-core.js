@@ -47,8 +47,9 @@
     if (value[key] && !options.includes(value[key])) errors[key] = "Pilih salah satu pilihan yang tersedia.";
   }
 
-  function validateGuest(f) {
+  function validateGuest(f, opts) {
     const src = f || {};
+    const hpOptional = Boolean(opts && opts.hpOptional);
     const value = {
       nama: clean(src.nama),
       hp: clean(src.hp),
@@ -63,7 +64,7 @@
     checkRequired(value, errors, "instansi", "Instansi/asal");
     checkRequired(value, errors, "dicari", "Data yang dicari");
     if (!value.hp) {
-      errors.hp = "No. HP/WhatsApp wajib diisi.";
+      if (!hpOptional) errors.hp = "No. HP/WhatsApp wajib diisi.";
     } else {
       const hp = normalizeHp(value.hp);
       if (hp) value.hp = hp;
@@ -111,6 +112,27 @@
     return (Array.isArray(queue) ? queue : []).filter((e) => e.id !== id);
   }
 
+  // Kirim antrean satu per satu. Antrean dibaca ulang sebelum tiap penghapusan supaya entri yang
+  // masuk selama pengiriman tidak tertimpa. Galat jaringan atau balasan {retry:true}: berhenti, entri tetap.
+  // Balasan ok atau galat permanen (data rusak): entri dikeluarkan.
+  async function flushQueue(io) {
+    const result = { sent: 0, dropped: 0, left: 0 };
+    for (const entry of io.read()) {
+      let reply;
+      try {
+        reply = await io.send(entry);
+      } catch (_) {
+        break;
+      }
+      if (!reply || reply.retry) break;
+      if (reply.ok) result.sent += 1;
+      else result.dropped += 1;
+      io.write(queueRemove(io.read(), entry.id));
+    }
+    result.left = io.read().length;
+    return result;
+  }
+
   const api = {
     JENIS_KELAMIN,
     PEKERJAAN,
@@ -124,6 +146,7 @@
     newId,
     queueAdd,
     queueRemove,
+    flushQueue,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.PSTBukuTamu = api;

@@ -73,3 +73,49 @@ test("queueAdd/queueRemove: murni dan tanpa duplikat", () => {
   assert.deepEqual(B.queueRemove(q3, "a").map((x) => x.id), ["b"]);
   assert.equal(q3.length, 2);
 });
+
+function memQueue(initial) {
+  let q = initial.slice();
+  return { read: () => q.slice(), write: (v) => { q = v.slice(); }, get: () => q };
+}
+
+test("flushQueue: tamu yang masuk antrean saat pengiriman tidak hilang (I-1)", async () => {
+  const m = memQueue([{ id: "a", action: "tambah", data: {} }]);
+  await B.flushQueue({
+    read: m.read,
+    write: m.write,
+    send: async () => {
+      m.write(B.queueAdd(m.read(), { id: "x", action: "tambah", data: {} }));
+      return { ok: true };
+    },
+  });
+  assert.deepEqual(m.get().map((e) => e.id), ["x"]);
+});
+
+test("flushQueue: balasan retry menyimpan entri dan berhenti (I-2)", async () => {
+  const m = memQueue([{ id: "a" }, { id: "b" }]);
+  const sent = [];
+  await B.flushQueue({ read: m.read, write: m.write, send: async (e) => { sent.push(e.id); return { ok: false, retry: true, error: "Server sibuk" }; } });
+  assert.deepEqual(m.get().map((e) => e.id), ["a", "b"]);
+  assert.deepEqual(sent, ["a"]);
+});
+
+test("flushQueue: galat jaringan menyimpan entri", async () => {
+  const m = memQueue([{ id: "a" }]);
+  await B.flushQueue({ read: m.read, write: m.write, send: async () => { throw new Error("offline"); } });
+  assert.deepEqual(m.get().map((e) => e.id), ["a"]);
+});
+
+test("flushQueue: ok dan galat permanen dikeluarkan, hasil dihitung", async () => {
+  const m = memQueue([{ id: "a" }, { id: "b" }, { id: "c" }]);
+  const r = await B.flushQueue({ read: m.read, write: m.write, send: async (e) => (e.id === "b" ? { ok: false, error: "Data tidak lengkap" } : { ok: true }) });
+  assert.deepEqual(m.get(), []);
+  assert.deepEqual(r, { sent: 2, dropped: 1, left: 0 });
+});
+
+test("validateGuest: hpOptional membolehkan HP kosong tapi tetap menolak HP salah (M-8)", () => {
+  const g = { nama: "Bu Rina", instansi: "Bappeda", dicari: "PDRB" };
+  assert.equal(B.validateGuest(g, { hpOptional: true }).ok, true);
+  assert.equal(B.validateGuest({ ...g, hp: "123" }, { hpOptional: true }).ok, false);
+  assert.equal(B.validateGuest(g).ok, false);
+});

@@ -5022,12 +5022,16 @@
   const BT = window.PSTBukuTamu;
   const BT_KEYS = {
     QUEUE: "pst_bone_bukutamu_queue",
-    PIN: "pst_bone_bukutamu_pin",
     PETUGAS: "pst_bone_petugas",
   };
-  const BT_TIMEOUT_MS = 12000;
+  const BT_TIMEOUT_MS = 20000;
+  const BT_RETRY_MS = 30000;
   let btFlushing = false;
   let btNoticeTimer = null;
+  let btRetryTimer = null;
+  // PIN petugas hanya di memori: hilang saat panel Petugas ditutup atau halaman ditinggalkan,
+  // supaya tamu berikutnya di tablet bersama tidak bisa melihat daftar tamu.
+  let btPin = "";
 
   function bukuTamuUrl() {
     return window.BUKU_TAMU_URL_OVERRIDE || BUKU_TAMU_URL;
@@ -5049,44 +5053,67 @@
     } catch (_) {}
   }
 
-  // Galat jaringan (fetch gagal, timeout, HTTP bukan 2xx) dilempar; balasan {ok:false} dikembalikan apa adanya.
+  // Galat dilempar dengan err.kind: "network" (fetch gagal, timeout) atau "reply" (HTTP bukan 2xx,
+  // balasan bukan JSON, mis. halaman izin Google karena deployment salah atur). Balasan {ok:false} dikembalikan.
   async function sendBukuTamu(action, payload) {
     const url = bukuTamuUrl();
-    if (!url) throw new Error("Buku tamu belum terhubung");
+    if (!url) throw Object.assign(new Error("Buku tamu belum terhubung"), { kind: "config" });
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), BT_TIMEOUT_MS);
+    let res;
     try {
-      const res = await fetch(url, {
+      res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ ...payload, action }),
         signal: ctrl.signal,
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
+    } catch (err) {
+      throw Object.assign(new Error("Tidak bisa terhubung"), { kind: "network" });
     } finally {
       clearTimeout(timer);
     }
+    if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { kind: "reply" });
+    try {
+      return await res.json();
+    } catch (_) {
+      throw Object.assign(new Error("Balasan bukan JSON"), { kind: "reply" });
+    }
+  }
+
+  function btQueue() {
+    return btRead(localStorage, BT_KEYS.QUEUE, []);
+  }
+
+  function btQueueWrite(queue) {
+    btWrite(localStorage, BT_KEYS.QUEUE, queue.length ? queue : null);
+    updateBtPending();
   }
 
   async function flushBukuTamuQueue() {
-    if (btFlushing || !bukuTamuUrl()) return;
+    if (btFlushing || !bukuTamuUrl() || !btQueue().length) return;
     btFlushing = true;
     try {
-      let queue = btRead(localStorage, BT_KEYS.QUEUE, []);
-      for (const entry of queue.slice()) {
-        try {
-          await sendBukuTamu(entry.action, entry.data);
-        } catch (_) {
-          break; // masih offline: coba lagi nanti
-        }
-        // Terkirim, atau ditolak server (data rusak): keluarkan dari antrean supaya tidak macet.
-        queue = BT.queueRemove(queue, entry.id);
-        btWrite(localStorage, BT_KEYS.QUEUE, queue.length ? queue : null);
-      }
+      await BT.flushQueue({ read: btQueue, write: btQueueWrite, send: (e) => sendBukuTamu(e.action, e.data) });
     } finally {
       btFlushing = false;
+      scheduleBtRetry();
     }
+  }
+
+  // Selama masih ada isian tertunda, coba kirim tiap 30 detik (timeout tidak memicu event "online").
+  function scheduleBtRetry() {
+    clearTimeout(btRetryTimer);
+    if (btQueue().length && bukuTamuUrl()) btRetryTimer = setTimeout(flushBukuTamuQueue, BT_RETRY_MS);
+  }
+
+  function updateBtPending() {
+    const box = document.getElementById("btPending");
+    if (!box) return;
+    const n = btQueue().length;
+    box.hidden = n === 0;
+    const label = box.querySelector("[data-bt-pending-n]");
+    if (label) label.textContent = String(n);
   }
 
   function btOptions(list, selected, placeholder) {
@@ -5171,6 +5198,7 @@
   }
 
   function renderBukuTamu() {
+    btPin = "";
     const connected = Boolean(bukuTamuUrl());
     dom.readerContainer.innerHTML = `
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -5192,7 +5220,7 @@
           <p class="bt-notice" id="btNotice" role="status" aria-live="polite" hidden></p>
           <form id="btGuestForm" class="bt-form" novalidate autocomplete="off">
             ${btGuestFieldsHtml("btg")}
-            <input class="sr-only" type="text" name="hp_trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input class="sr-only" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="bt-actions bt-wide">
               <span class="bt-hint"><span class="bt-req" aria-hidden="true">*</span> wajib diisi</span>
               <button type="submit" class="btn-primary" id="btGuestSubmit"${connected ? "" : " disabled"}>Kirim</button>
@@ -5209,7 +5237,13 @@
   }
 
   function btStaffPin() {
-    return btRead(sessionStorage, BT_KEYS.PIN, "") || "";
+    return btPin;
+  }
+
+  function btErrorText(err) {
+    if (err && err.kind === "config") return "Buku tamu belum terhubung ke Google Sheet (lihat README).";
+    if (err && err.kind === "reply") return "Balasan Google Sheet tidak dikenali. Periksa pengaturan deployment Apps Script (lihat README).";
+    return "Tidak bisa terhubung. Periksa koneksi internet.";
   }
 
   function renderBtStaff() {
@@ -5242,8 +5276,13 @@
         ${btServiceFieldsHtml("bto", { kanal: "WhatsApp" })}
         <div class="bt-actions bt-wide"><button type="submit" class="btn-primary">Simpan tamu</button></div>
       </form>
+      <p class="bt-notice bt-notice-warn bt-pending" id="btPending" hidden>
+        <span><strong data-bt-pending-n>0</strong> isian tamu belum terkirim dari perangkat ini.</span>
+        <button type="button" class="btn-outline btn-sm" id="btSendNow">Kirim sekarang</button>
+      </p>
       <p class="bt-notice" id="btStaffNotice" role="status" aria-live="polite" hidden></p>
       <div class="bt-list" id="btList"><p class="bt-empty">Memuat…</p></div>`;
+    updateBtPending();
     loadBtList();
   }
 
@@ -5254,12 +5293,12 @@
     let res;
     try {
       res = await sendBukuTamu("daftar", { pin: btStaffPin() });
-    } catch (_) {
-      list.innerHTML = `<p class="bt-empty">Daftar tamu tidak bisa dimuat. Periksa koneksi internet, lalu klik Muat ulang.</p>`;
+    } catch (err) {
+      list.innerHTML = `<p class="bt-empty">Daftar tamu tidak bisa dimuat. ${escapeHtml(btErrorText(err))}</p>`;
       return;
     }
     if (!res || !res.ok) {
-      btWrite(sessionStorage, BT_KEYS.PIN, null);
+      btPin = "";
       renderBtStaff();
       const err = document.getElementById("btPinErr");
       if (err) {
@@ -5286,7 +5325,7 @@
             </summary>
             <div class="bt-guest-body">
               <p class="bt-guest-need"><strong>Data dicari:</strong> ${escapeHtml(t.dicari)}</p>
-              <p class="bt-guest-meta">${escapeHtml(t.hp)}${info ? ` · ${info}` : ""}</p>
+              <p class="bt-guest-meta">${[escapeHtml(t.hp || ""), info].filter(Boolean).join(" · ") || "Tanpa No. HP"}</p>
               <form class="bt-form bt-service" novalidate autocomplete="off">
                 ${btServiceFieldsHtml(`bts${i}`, { kanal: "Datang langsung" })}
                 <div class="bt-actions bt-wide"><button type="submit" class="btn-primary">Selesai dilayani</button></div>
@@ -5317,22 +5356,29 @@
       submit.disabled = true;
       submit.textContent = "Mengirim…";
       const entry = { id: BT.newId(), action: "tambah", data: null };
-      entry.data = { id: entry.id, data: check.value, hp_trap: raw.hp_trap || "" };
+      entry.data = { id: entry.id, data: check.value, website: raw.website || "" };
       const thanks = `Terima kasih, <strong>${escapeHtml(check.value.nama)}</strong>. Silakan menunggu, petugas akan segera melayani.`;
+      const queueIt = () => {
+        btQueueWrite(BT.queueAdd(btQueue(), entry));
+        scheduleBtRetry();
+        btNotice(notice, "warn", `${thanks}<br />Isian tersimpan di perangkat ini, akan dikirim otomatis saat internet kembali.`, 8000);
+        form.reset();
+        btShowErrors(form, {});
+      };
       try {
         const res = await sendBukuTamu("tambah", entry.data);
         if (res && res.ok) {
           btNotice(notice, "ok", thanks, 6000);
           form.reset();
           btShowErrors(form, {});
+          flushBukuTamuQueue();
+        } else if (res && res.retry) {
+          queueIt();
         } else {
           btNotice(notice, "err", escapeHtml((res && res.error) || "Isian belum tersimpan. Coba lagi."));
         }
       } catch (_) {
-        btWrite(localStorage, BT_KEYS.QUEUE, BT.queueAdd(btRead(localStorage, BT_KEYS.QUEUE, []), entry));
-        btNotice(notice, "warn", `${thanks}<br />Isian tersimpan di perangkat ini, akan dikirim otomatis saat internet kembali.`, 8000);
-        form.reset();
-        btShowErrors(form, {});
+        queueIt();
       } finally {
         sending = false;
         submit.disabled = false;
@@ -5345,6 +5391,10 @@
       const open = staff.hidden;
       staff.hidden = !open;
       staffBtn.setAttribute("aria-expanded", String(open));
+      if (!open) {
+        btPin = "";
+        staff.innerHTML = "";
+      }
       if (open) {
         renderBtStaff();
         const pin = document.getElementById("btPin");
@@ -5364,8 +5414,8 @@
         let res;
         try {
           res = await sendBukuTamu("daftar", { pin });
-        } catch (_) {
-          err.textContent = "Tidak bisa terhubung. Periksa koneksi internet.";
+        } catch (e2) {
+          err.textContent = btErrorText(e2);
           err.hidden = false;
           return;
         }
@@ -5375,7 +5425,7 @@
           input.select();
           return;
         }
-        btWrite(sessionStorage, BT_KEYS.PIN, pin);
+        btPin = pin;
         renderBtStaff();
         return;
       }
@@ -5385,20 +5435,24 @@
       if (btn.disabled) return;
       const raw = btFormValues(f);
       const svc = BT.validateService(raw);
-      const guest = isOnline ? BT.validateGuest(raw) : { ok: true, errors: {}, value: {} };
+      // Tamu lewat email/online boleh tanpa No. HP.
+      const hpOptional = raw.kanal === "Email" || raw.kanal === "Online";
+      const guest = isOnline ? BT.validateGuest(raw, { hpOptional }) : { ok: true, errors: {}, value: {} };
       btShowErrors(f, { ...guest.errors, ...svc.errors });
       if (!svc.ok || !guest.ok) return;
       btWrite(localStorage, BT_KEYS.PETUGAS, svc.value.petugas);
       const staffNotice = document.getElementById("btStaffNotice");
       btn.disabled = true;
       let res;
+      // Id dibuat sekali per isian dan dipakai ulang saat dicoba lagi, supaya tidak dobel di Sheet.
+      if (isOnline && !f.dataset.btId) f.dataset.btId = BT.newId();
       try {
         res = isOnline
-          ? await sendBukuTamu("tambah", { id: BT.newId(), pin: btStaffPin(), data: { ...guest.value, ...svc.value } })
+          ? await sendBukuTamu("tambah", { id: f.dataset.btId, pin: btStaffPin(), data: { ...guest.value, ...svc.value } })
           : await sendBukuTamu("lengkapi", { id: f.closest("[data-bt-id]").getAttribute("data-bt-id"), pin: btStaffPin(), data: svc.value });
-      } catch (_) {
+      } catch (err) {
         btn.disabled = false;
-        btNotice(staffNotice, "err", "Gagal terkirim. Periksa koneksi internet, lalu coba lagi.");
+        btNotice(staffNotice, "err", `Gagal terkirim. ${escapeHtml(btErrorText(err))} Coba lagi.`);
         return;
       }
       btn.disabled = false;
@@ -5408,6 +5462,7 @@
       }
       if (isOnline) {
         f.reset();
+        delete f.dataset.btId;
         btShowErrors(f, {});
         f.hidden = true;
         document.getElementById("btAddOnline").setAttribute("aria-expanded", "false");
@@ -5422,8 +5477,9 @@
       const t = e.target.closest("button");
       if (!t) return;
       if (t.id === "btReload") loadBtList();
+      if (t.id === "btSendNow") flushBukuTamuQueue().then(updateBtPending);
       if (t.id === "btLogout") {
-        btWrite(sessionStorage, BT_KEYS.PIN, null);
+        btPin = "";
         renderBtStaff();
       }
       if (t.id === "btAddOnline") {
@@ -5448,6 +5504,9 @@
     handleRouteChange();
     // Buku Tamu: kirim isian yang tertunda saat internet kembali atau saat situs dibuka
     window.addEventListener("online", flushBukuTamuQueue);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") flushBukuTamuQueue();
+    });
     flushBukuTamuQueue();
     // Transisi ikon baru aktif setelah frame pertama (tidak berkedip saat muat)
     requestAnimationFrame(() =>

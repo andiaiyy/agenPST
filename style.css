@@ -5743,3 +5743,4 @@ select.bt-input { appearance: auto; cursor: pointer; }
 }
 
 @media print { .bt-staff-btn, .bt-staff, .bt-actions { display: none !important; } }
+.bt-pending { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
