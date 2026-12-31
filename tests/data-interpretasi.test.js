@@ -77,3 +77,12 @@ test("sensus/survei sumber: catatan teknis ikut ke indikator yang relevan", () =
   assert.match(cat("ch-05-001"), /angka sangat sementara/);
   assert.equal(cat("ch-03-001").includes("belum tersedia"), false, "catatan TPT/TPAK JK 2026 sudah usang");
 });
+
+test("sumber: setiap rujukan (kecuali angka grafik) punya tautan ke halaman BPS", () => {
+  assert.ok(T.tautan, "PST_MAKRO_TAFSIR.tautan belum ada");
+  for (const key of Object.keys(T.sumber)) {
+    if (key === "DATA") continue;
+    assert.match(T.tautan[key] || "", /^https:\/\/[a-z.]*bps\.go\.id\//, `${key}: tautan kosong atau bukan situs BPS`);
+  }
+  for (const key of Object.keys(T.tautan)) assert.ok(T.sumber[key], `tautan untuk kode sumber tak dikenal: ${key}`);
+});

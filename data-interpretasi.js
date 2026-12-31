@@ -17,6 +17,23 @@ window.PST_MAKRO_TAFSIR = {
     INF25: "Inflasi Watampone 2025, BPS Kabupaten Bone",
     INF11: "BRS No. 16/12/7311, Perkembangan Indeks Harga Konsumen Watampone November 2026 (1 Desember 2026)"
   },
+  // Halaman resmi tiap rujukan (BRS dan publikasi di bonekab.bps.go.id); DATA tidak bertautan
+  tautan: {
+    KONSEP: "https://sirusa.web.bps.go.id/metadata/",
+    SD: "https://bonekab.bps.go.id/id/publication/2026/12/21/0635d3e05c29b35c241368de/statistik-daerah-kabupaten-bone-2026.html",
+    IPM: "https://bonekab.bps.go.id/id/pressrelease/2026/11/23/184749/indeks-pembangunan-manusia--ipm--kabupaten-bone-tahun-2026-mencapai-72-60.html",
+    PDRB: "https://bonekab.bps.go.id/id/pressrelease/2026/03/05/177546/pertumbuhan-ekonomi-kabupaten-bone-tahun-2025-mencapai-6-03-persen.html",
+    TW3: "https://bonekab.bps.go.id/id/pressrelease/2026/12/07/191011/pertumbuhan-ekonomi-kabupaten-bone-triwulan-iii-2026-mencapai-5-23-persen--y-on-y-.html",
+    TPT: "https://bonekab.bps.go.id/id/pressrelease/2026/12/15/191331/agustus-2026--tingkat-pengangguran-terbuka--tpt--kabupaten-bone-sebesar-2-40-persen.html",
+    INF: "https://bonekab.bps.go.id/id/pressrelease/2026/11/02/173708/pada-oktober-2026-terjadi-inflasi-year-on-year--y-on-y--watampone-sebesar-3-63--persen-dengan-indeks-harga-konsumen--ihk--sebesar-111-98.html",
+    PADI: "https://bonekab.bps.go.id/id/publication/2026/12/21/bf3af2bcec4362378a470bdf/luas-panen-dan-produksi-padi-kabupaten-bone-2026--angka-sementara-.html",
+    BDA: "https://bonekab.bps.go.id/id/publication/2026/02/27/1a2fc40956ffc9670e1b4534/kabupaten-bone-dalam-angka-2026.html",
+    IMSE25: "https://bonekab.bps.go.id/id/publication/2026/09/25/345318b921561e79b6d1f085/indikator-makro-sosial-ekonomi-kabupaten-bone-2025.html",
+    PDRBLU: "https://bonekab.bps.go.id/id/publication/2026/04/06/dae092fbac7a3c59cf05cc62/produk-domestik-regional-bruto-kabupaten-bone-menurut-lapangan-usaha-2021-2025.html",
+    PDRBP: "https://bonekab.bps.go.id/id/publication/2026/04/30/113ebeca88e3ca88f68237ca/produk-domestik-regional-bruto-kabupaten-bone-menurut-pengeluaran-2021-2025.html",
+    INF25: "https://bonekab.bps.go.id/id/publication/2026/06/02/6a0baeec2c8f1e47b82f560f/inflasi-watampone-2025.html",
+    INF11: "https://bonekab.bps.go.id/id/pressrelease/2026/12/01/173886/pada-november-2026-terjadi-inflasi-year-on-year--y-on-y--watampone-sebesar-3-47--persen-dengan-indeks-harga-konsumen--ihk--sebesar-111-51.html"
+  },
   charts: {
     // 01 Kependudukan
     "ch-01-001": {

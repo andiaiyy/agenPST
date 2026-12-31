@@ -3345,6 +3345,16 @@
   // Interpretasi per grafik: muncul saat kursor di atas judul grafik (desktop) atau judul diketuk (HP)
   const TAFSIR = window.PST_MAKRO_TAFSIR || null;
 
+  // Daftar rujukan; yang punya halaman resmi BPS ditautkan (tab baru)
+  function sumberListHtml(t) {
+    const items = (t.src || []).map((k) => {
+      const name = escapeHtml((TAFSIR.sumber && TAFSIR.sumber[k]) || k);
+      const url = TAFSIR.tautan && TAFSIR.tautan[k];
+      return url ? `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${name}</a></li>` : `<li>${name}</li>`;
+    });
+    return `<h3>Sumber</h3><ul>${items.join("")}</ul>`;
+  }
+
   // Sensus/survei yang menghasilkan data indikator, periode rilis, dan catatan teknisnya
   function sumberDataHtml(id) {
     const d = TAFSIR && TAFSIR.sumberData && TAFSIR.sumberData(id);
@@ -3358,7 +3368,6 @@
     const title = escapeHtml(ch.title);
     if (!t) return `<h3 class="viz-title" title="${title}">${title}</h3>`;
     const id = `tafsir-${ch.id}`;
-    const src = (t.src || []).map((k) => (TAFSIR.sumber && TAFSIR.sumber[k]) || k);
     return `
       <div class="qr-help-wrap viz-tafsir js-tafsir">
         <h3 class="viz-title"><button type="button" class="viz-tafsir-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="${id}">${title}</button></h3>
@@ -3366,7 +3375,7 @@
           <p class="viz-tafsir-head">${title}</p>
           <p>${escapeHtml(t.tafsir)}</p>
           ${sumberDataHtml(ch.id)}
-          <h3>Sumber</h3><ul>${src.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
+          ${sumberListHtml(t)}
         </div>
       </div>`;
   }
@@ -3375,12 +3384,11 @@
   function vizxTafsirHtml(spec) {
     const t = TAFSIR && TAFSIR.charts && TAFSIR.charts[spec.id];
     if (!t) return "";
-    const src = (t.src || []).map((k) => (TAFSIR.sumber && TAFSIR.sumber[k]) || k);
     return `
       <section class="vizx-tafsir" aria-label="Interpretasi grafik">
         <p>${escapeHtml(t.tafsir)}</p>
         ${sumberDataHtml(spec.id)}
-        <h3>Sumber</h3><ul>${src.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+        ${sumberListHtml(t)}
       </section>`;
   }
 
