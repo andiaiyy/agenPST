@@ -819,6 +819,7 @@ window.PST_MAKRO_TAFSIR = {
     "ch-04-001": ["IPM adalah indeks komposit, bukan hasil satu survei: dimensi kesehatan (UHH) dari data sensus/proyeksi kependudukan, dimensi pendidikan (HLS dan RLS) dan standar hidup layak (pengeluaran per kapita) dari Susenas."],
     "ch-04-009": ["IDG 2025 tingkat kabupaten belum rilis: per 31 Desember 2026 tabel IDG BPS pusat dan BPS Sulawesi Selatan masih sampai 2024 (diperbarui 25 April 2025). Jangan diisi perkiraan, dan jangan disamakan dengan IPG atau IKG yang angka 2025-nya sudah ada."],
     "ch-08-003": ["Pada Januari 2024 tahun dasar IHK berganti, sehingga indeks tampak turun dari 115,77 (Desember 2023) ke 104,35 (Januari 2024). Itu pergantian seri, bukan deflasi."],
+    "ch-09-003": ["TPK hotel berbintang 2025 berstatus NA di Kabupaten Bone Dalam Angka 2026 (Tabel 7.3, hal. 290). TPK gabungan 2021–2024 tidak tersedia. Keduanya tidak boleh dihitung dari angka lain: jumlah kamar hotel berbintang dan nonbintang berbeda, jadi gabungan bukan rata-rata keduanya."],
     "ch-09-001": ["Untuk jumlah kunjungan wisatawan, rujukannya Dinas Pariwisata Kabupaten Bone (juga dimuat di Kabupaten Bone Dalam Angka)."],
     "ch-09-002": ["Untuk jumlah kunjungan wisatawan, rujukannya Dinas Pariwisata Kabupaten Bone (juga dimuat di Kabupaten Bone Dalam Angka)."],
     "ch-09-003": ["TPK hotel berbintang tahun 2025 berstatus tidak bisa rilis."]
