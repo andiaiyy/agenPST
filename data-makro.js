@@ -3976,7 +3976,7 @@ window.PST_MAKRO_DATA = {
           "id": "ch-08-013",
           "better": "down",
           "group": "Tabel 6.5 · Inflasi y-to-d menurut kelompok pengeluaran, 2026",
-          "title": "Inflasi bulanan 2026 · kelompok penggerak",
+          "title": "Inflasi y-on-y 2026 · kelompok penggerak",
           "unit": "%",
           "decimals": 2,
           "kind": "line",
@@ -3987,12 +3987,12 @@ window.PST_MAKRO_DATA = {
           "datasets": [
             {
               "label": "Umum",
-              "data": [4.33, 5.87, 4.7, 3.54, 3.53, 3.76, 2.5, 2.71, 3.34, 3.49],
+              "data": [4.33, 5.87, 4.7, 3.54, 3.53, 3.76, 2.5, 2.71, 3.34, 3.63],
               "tone": "ink"
             },
             {
               "label": "Makanan, minuman & tembakau",
-              "data": [3.95, 5.82, 5.56, 6.01, 6.12, 6.49, 3.11, 3.81, 5.6, 6.98],
+              "data": [3.95, 5.82, 5.56, 6.01, 6.12, 6.49, 3.11, 3.81, 5.6, 6.9],
               "tone": "a"
             },
             {
@@ -4002,16 +4002,16 @@ window.PST_MAKRO_DATA = {
             },
             {
               "label": "Perawatan pribadi & jasa lainnya",
-              "data": [16.45, 16.02, 14.6, 11.35, 9.82, 9.48, 8.52, 7.67, 6.44, 2.07],
+              "data": [16.45, 16.02, 14.6, 11.35, 9.82, 9.48, 8.52, 7.67, 6.44, 3.73],
               "tone": "mute"
             },
             {
               "label": "Transportasi",
-              "data": [0.79, 0.71, 0.63, 0.55, 0.74, 1.52, 1.86, 1.87, 1.87, 2.04],
+              "data": [0.79, 0.71, 0.63, 0.55, 0.74, 1.52, 1.86, 1.87, 1.87, 2.15],
               "tone": "a3"
             }
           ],
-          "note": "Januari–September berupa inflasi y-on-y, Oktober berupa y-to-d (sesuai dokumen sumber)."
+          "note": "Seluruh angka inflasi y-on-y. Oktober dari BRS No. 14/11/7311 (Tabel 1); angka per kelompok November belum tersedia."
         },
         {
           "id": "ch-08-014",
@@ -4032,6 +4032,25 @@ window.PST_MAKRO_DATA = {
             }
           ],
           "note": "Subkelompok bernilai 0,00 tidak ditampilkan."
+        },
+        {
+          "id": "ch-08-017",
+          "group": "Andil inflasi y-on-y per kelompok pengeluaran, November 2026 (persen poin)",
+          "title": "Andil inflasi y-on-y per kelompok, November 2026",
+          "unit": "persen poin",
+          "decimals": 2,
+          "kind": "hbar",
+          "span": 2,
+          "height": 330,
+          "labels": ["Umum", "Makanan, minuman & tembakau", "Pakaian & alas kaki", "Perumahan, air, listrik & BBRT", "Perlengkapan & pemeliharaan RT", "Kesehatan", "Transportasi", "Informasi, komunikasi & jasa keuangan", "Rekreasi, olahraga & budaya", "Pendidikan", "Penyediaan makanan & minuman/restoran", "Perawatan pribadi & jasa lainnya"],
+          "datasets": [
+            {
+              "label": "Andil y-on-y Nov 2026",
+              "data": [3.47, 2.61, 0.1, 0.1, 0.07, 0.01, 0.25, 0.02, 0.03, 0.02, 0.14, 0.12],
+              "tone": "a"
+            }
+          ],
+          "note": "Andil (sumbangan) tiap kelompok terhadap inflasi y-on-y umum 3,47%, bukan tingkat inflasi kelompok. Sumber: BRS No. 16/12/7311."
         },
         {
           "id": "ch-08-015",

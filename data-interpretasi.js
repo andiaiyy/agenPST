@@ -701,14 +701,19 @@ window.PST_MAKRO_TAFSIR = {
       src: ["INF", "DATA"]
     },
     "ch-08-013": {
-      arti: "Perkembangan inflasi bulanan 2026 untuk kelompok-kelompok penggerak.",
-      tafsir: "Kelompok perumahan, air, listrik, dan bahan bakar sempat tinggi di awal 2026 (sampai 21,58% di Februari) karena efek basis: pada awal 2025 kelompok ini turun tajam akibat diskon tarif listrik, lalu normal sejak April. Kelompok makanan kembali naik ke 6,98% di Oktober.",
+      arti: "Perkembangan inflasi y-on-y 2026 setiap bulan untuk kelompok-kelompok penggerak.",
+      tafsir: "Kelompok perumahan, air, listrik, dan bahan bakar sempat tinggi di awal 2026 (sampai 21,58% di Februari) karena efek basis: pada awal 2025 kelompok ini turun tajam akibat diskon tarif listrik, lalu normal sejak April. Kelompok makanan kembali naik ke 6,90% di Oktober.",
       src: ["DATA", "INF25"]
     },
     "ch-08-014": {
-      arti: "Inflasi y-on-y per subkelompok pengeluaran, Oktober 2026.",
+      arti: "Inflasi y-to-d (tahun kalender) per subkelompok pengeluaran, Oktober 2026.",
       tafsir: "Subkelompok jasa lainnya naik paling tinggi (17,16%), disusul layanan rekreasi dan olahraga (8,45%) serta makanan (8,22%). Hanya pemeliharaan dan keamanan perumahan yang turun (−0,08%).",
       src: ["INF", "DATA"]
+    },
+    "ch-08-017": {
+      arti: "Andil (sumbangan, persen poin) setiap kelompok pengeluaran terhadap inflasi y-on-y umum, November 2026. Jumlah andil semua kelompok sama dengan inflasi umum.",
+      tafsir: "Dari inflasi y-on-y 3,47% pada November 2026, kelompok makanan, minuman, dan tembakau menyumbang 2,61 poin, sekitar tiga perempat dari seluruh inflasi. Transportasi (0,25 poin) dan penyediaan makanan dan minuman/restoran (0,14 poin) menyusul; kelompok lain masing-masing di bawah 0,15 poin.",
+      src: ["INF11", "DATA"]
     },
     "ch-08-015": {
       arti: "Sumbangan (persen poin) komoditas terhadap inflasi y-on-y; positif = pendorong, negatif = penahan (data November 2026).",
