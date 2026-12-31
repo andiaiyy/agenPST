@@ -15,7 +15,8 @@ window.PST_MAKRO_TAFSIR = {
     PDRBLU: "PDRB Kabupaten Bone Menurut Lapangan Usaha 2021–2025, BPS Kabupaten Bone",
     PDRBP: "PDRB Kabupaten Bone Menurut Pengeluaran 2021–2025, BPS Kabupaten Bone",
     INF25: "Inflasi Watampone 2025, BPS Kabupaten Bone",
-    INF11: "BRS No. 16/12/7311, Perkembangan Indeks Harga Konsumen Watampone November 2026 (1 Desember 2026)"
+    INF11: "BRS No. 16/12/7311, Perkembangan Indeks Harga Konsumen Watampone November 2026 (1 Desember 2026)",
+    IDG: "Tabel Indeks Pemberdayaan Gender (IDG) menurut kabupaten/kota, BPS Provinsi Sulawesi Selatan"
   },
   // Halaman resmi tiap rujukan (BRS dan publikasi di bonekab.bps.go.id); DATA tidak bertautan
   tautan: {
@@ -32,7 +33,8 @@ window.PST_MAKRO_TAFSIR = {
     PDRBLU: "https://bonekab.bps.go.id/id/publication/2026/04/06/dae092fbac7a3c59cf05cc62/produk-domestik-regional-bruto-kabupaten-bone-menurut-lapangan-usaha-2021-2025.html",
     PDRBP: "https://bonekab.bps.go.id/id/publication/2026/04/30/113ebeca88e3ca88f68237ca/produk-domestik-regional-bruto-kabupaten-bone-menurut-pengeluaran-2021-2025.html",
     INF25: "https://bonekab.bps.go.id/id/publication/2026/06/02/6a0baeec2c8f1e47b82f560f/inflasi-watampone-2025.html",
-    INF11: "https://bonekab.bps.go.id/id/pressrelease/2026/12/01/173886/pada-november-2026-terjadi-inflasi-year-on-year--y-on-y--watampone-sebesar-3-47--persen-dengan-indeks-harga-konsumen--ihk--sebesar-111-51.html"
+    INF11: "https://bonekab.bps.go.id/id/pressrelease/2026/12/01/173886/pada-november-2026-terjadi-inflasi-year-on-year--y-on-y--watampone-sebesar-3-47--persen-dengan-indeks-harga-konsumen--ihk--sebesar-111-51.html",
+    IDG: "https://sulsel.bps.go.id/id/statistics-table/2/MTY4MCMy/indeks-pemberdayaan-gender--idg-.html"
   },
   charts: {
     // 01 Kependudukan
@@ -280,7 +282,7 @@ window.PST_MAKRO_TAFSIR = {
     "ch-04-009": {
       arti: "Ukuran peran aktif perempuan dalam politik dan ekonomi: keterwakilan di parlemen, tenaga profesional, dan sumbangan pendapatan.",
       tafsir: "IDG naik 4,47 poin menjadi 63,08 pada 2024, tertinggi dalam periode ini. Data 2025 belum tersedia.",
-      src: ["DATA", "KONSEP"]
+      src: ["DATA", "KONSEP", "IDG"]
     },
 
     // 05 Pertumbuhan Ekonomi & PDRB Tahunan
@@ -815,7 +817,7 @@ window.PST_MAKRO_TAFSIR = {
     "ch-01-002": ["LPP 2020 membandingkan SP2020 (September) dengan SP2010 (Mei); LPP 2021 ke atas membandingkan proyeksi Juni dengan SP2020 (September)."],
     "ch-01-003": ["Luas wilayah acuan berubah: 4.559 km² (2021 ke bawah), 4.571,03 km² (2022), dan 4.567,36 km² (2023 ke atas)."],
     "ch-04-001": ["IPM adalah indeks komposit, bukan hasil satu survei: dimensi kesehatan (UHH) dari data sensus/proyeksi kependudukan, dimensi pendidikan (HLS dan RLS) dan standar hidup layak (pengeluaran per kapita) dari Susenas."],
-    "ch-04-009": ["IDG 2025 tingkat kabupaten belum rilis."],
+    "ch-04-009": ["IDG 2025 tingkat kabupaten belum rilis: per 31 Desember 2026 tabel IDG BPS pusat dan BPS Sulawesi Selatan masih sampai 2024 (diperbarui 25 April 2025). Jangan diisi perkiraan, dan jangan disamakan dengan IPG atau IKG yang angka 2025-nya sudah ada."],
     "ch-08-003": ["Pada Januari 2024 tahun dasar IHK berganti, sehingga indeks tampak turun dari 115,77 (Desember 2023) ke 104,35 (Januari 2024). Itu pergantian seri, bukan deflasi."],
     "ch-09-001": ["Untuk jumlah kunjungan wisatawan, rujukannya Dinas Pariwisata Kabupaten Bone (juga dimuat di Kabupaten Bone Dalam Angka)."],
     "ch-09-002": ["Untuk jumlah kunjungan wisatawan, rujukannya Dinas Pariwisata Kabupaten Bone (juga dimuat di Kabupaten Bone Dalam Angka)."],
