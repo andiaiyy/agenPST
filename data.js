@@ -259,7 +259,7 @@ window.PST_HANDBOOK_DATA = {
                                                             "items":  [
                                                                           "Datang paling lambat 15 menit sebelum jam layanan dibuka.",
                                                                           "Nyalakan komputer layanan, cek koneksi internet, dan pastikan bisa membuka bonekab.bps.go.id, pst.bps.go.id, dan silastik.bps.go.id.",
-                                                                          "Siapkan buku tamu elektronik atau tautan registrasi, serta lembar SKD/SKM bila masih dipakai.",
+                                                                          "Buka halaman Buku Tamu di situs ini pada perangkat layanan dan siapkan lembar SKD/SKM.",
                                                                           "Rapikan rak publikasi dan pastikan publikasi terbaru (misalnya Kabupaten Bone Dalam Angka dan Kecamatan Dalam Angka) sudah dipajang.",
                                                                           "Cek ponsel atau WhatsApp layanan PST dan email, balas pesan yang masuk di luar jam layanan.",
                                                                           "Pastikan papan informasi berisi jam layanan, alur layanan, tarif, dan maklumat pelayanan terpasang jelas."
@@ -272,7 +272,7 @@ window.PST_HANDBOOK_DATA = {
                                                             "plain":  "Jam layanan: Senin sampai Jumat pukul 08.30 sampai 15.30 WITA, istirahat 12.00 sampai 13.00 WITA, kecuali hari libur nasional dan cuti bersama."
                                                         }
                                                     ],
-                                         "plainText":  "Tujuan: ruang PST siap melayani tepat saat jam layanan dibuka.\nDatang paling lambat 15 menit sebelum jam layanan dibuka.\nNyalakan komputer layanan, cek koneksi internet, dan pastikan bisa membuka bonekab.bps.go.id, pst.bps.go.id, dan silastik.bps.go.id.\nSiapkan buku tamu elektronik atau tautan registrasi, serta lembar SKD/SKM bila masih dipakai.\nRapikan rak publikasi dan pastikan publikasi terbaru (misalnya Kabupaten Bone Dalam Angka dan Kecamatan Dalam Angka) sudah dipajang.\nCek ponsel atau WhatsApp layanan PST dan email, balas pesan yang masuk di luar jam layanan.\nPastikan papan informasi berisi jam layanan, alur layanan, tarif, dan maklumat pelayanan terpasang jelas.\nJam layanan: Senin sampai Jumat pukul 08.30 sampai 15.30 WITA, istirahat 12.00 sampai 13.00 WITA, kecuali hari libur nasional dan cuti bersama."
+                                         "plainText":  "Tujuan: ruang PST siap melayani tepat saat jam layanan dibuka.\nDatang paling lambat 15 menit sebelum jam layanan dibuka.\nNyalakan komputer layanan, cek koneksi internet, dan pastikan bisa membuka bonekab.bps.go.id, pst.bps.go.id, dan silastik.bps.go.id.\nBuka halaman Buku Tamu di situs ini pada perangkat layanan dan siapkan lembar SKD/SKM.\nRapikan rak publikasi dan pastikan publikasi terbaru (misalnya Kabupaten Bone Dalam Angka dan Kecamatan Dalam Angka) sudah dipajang.\nCek ponsel atau WhatsApp layanan PST dan email, balas pesan yang masuk di luar jam layanan.\nPastikan papan informasi berisi jam layanan, alur layanan, tarif, dan maklumat pelayanan terpasang jelas.\nJam layanan: Senin sampai Jumat pukul 08.30 sampai 15.30 WITA, istirahat 12.00 sampai 13.00 WITA, kecuali hari libur nasional dan cuti bersama."
                                      },
                                      {
                                          "id":  "bab-02-05",
@@ -332,7 +332,7 @@ window.PST_HANDBOOK_DATA = {
                                                             "type":  "ol",
                                                             "items":  [
                                                                           "Sapa konsumen: \"Selamat pagi, Bapak/Ibu. Selamat datang di PST BPS Kabupaten Bone. Ada yang bisa kami bantu?\"",
-                                                                          "Persilakan duduk dan minta konsumen mengisi buku tamu elektronik. Bantu bila konsumen kesulitan.",
+                                                                          "Persilakan duduk dan minta konsumen mengisi Buku Tamu di situs ini (tombol Buku Tamu di halaman SOP & FAQ). Bantu bila konsumen kesulitan.",
                                                                           "Minta konsumen menunjukkan kartu identitas yang masih berlaku dan alamat email aktif (dibutuhkan untuk layanan lanjutan dan pengiriman data).",
                                                                           "Tanyakan keperluan secara singkat, lalu tentukan jenis layanan: perpustakaan, konsultasi, pembelian produk, atau rekomendasi kegiatan statistik.",
                                                                           "Jika ada antrean, berikan nomor antrean dan perkiraan waktu tunggu.",
@@ -340,7 +340,7 @@ window.PST_HANDBOOK_DATA = {
                                                                       ]
                                                         }
                                                     ],
-                                         "plainText":  "Tujuan: setiap konsumen tercatat dan diarahkan ke layanan yang tepat.\nSapa konsumen: \"Selamat pagi, Bapak/Ibu. Selamat datang di PST BPS Kabupaten Bone. Ada yang bisa kami bantu?\"\nPersilakan duduk dan minta konsumen mengisi buku tamu elektronik. Bantu bila konsumen kesulitan.\nMinta konsumen menunjukkan kartu identitas yang masih berlaku dan alamat email aktif (dibutuhkan untuk layanan lanjutan dan pengiriman data).\nTanyakan keperluan secara singkat, lalu tentukan jenis layanan: perpustakaan, konsultasi, pembelian produk, atau rekomendasi kegiatan statistik.\nJika ada antrean, berikan nomor antrean dan perkiraan waktu tunggu.\nLayani sendiri bila permintaan sederhana, atau antarkan ke petugas konsultasi bila perlu penanganan teknis."
+                                         "plainText":  "Tujuan: setiap konsumen tercatat dan diarahkan ke layanan yang tepat.\nSapa konsumen: \"Selamat pagi, Bapak/Ibu. Selamat datang di PST BPS Kabupaten Bone. Ada yang bisa kami bantu?\"\nPersilakan duduk dan minta konsumen mengisi Buku Tamu di situs ini (tombol Buku Tamu di halaman SOP & FAQ). Bantu bila konsumen kesulitan.\nMinta konsumen menunjukkan kartu identitas yang masih berlaku dan alamat email aktif (dibutuhkan untuk layanan lanjutan dan pengiriman data).\nTanyakan keperluan secara singkat, lalu tentukan jenis layanan: perpustakaan, konsultasi, pembelian produk, atau rekomendasi kegiatan statistik.\nJika ada antrean, berikan nomor antrean dan perkiraan waktu tunggu.\nLayani sendiri bila permintaan sederhana, atau antarkan ke petugas konsultasi bila perlu penanganan teknis."
                                      },
                                      {
                                          "id":  "bab-03-07",
@@ -980,14 +980,14 @@ window.PST_HANDBOOK_DATA = {
                                                         {
                                                             "type":  "ol",
                                                             "items":  [
-                                                                          "Pastikan setiap konsumen tercatat di buku tamu elektronik.",
+                                                                          "Pastikan setiap konsumen tercatat di Buku Tamu. Tamu lewat WhatsApp atau email dicatat petugas lewat tombol Petugas di halaman Buku Tamu.",
                                                                           "Rekap harian: jumlah konsumen, jenis layanan, kanal (datang langsung, WhatsApp, email, online), dan status perolehan data.",
                                                                           "Rekap bulanan disampaikan ke supervisor PST paling lambat hari kerja kelima bulan berikutnya.",
                                                                           "Catat permintaan data yang sering muncul tetapi belum tersedia sebagai bahan usulan publikasi atau tabel baru."
                                                                       ]
                                                         }
                                                     ],
-                                         "plainText":  "Tujuan: kinerja PST terukur dan bisa dievaluasi.\nPastikan setiap konsumen tercatat di buku tamu elektronik.\nRekap harian: jumlah konsumen, jenis layanan, kanal (datang langsung, WhatsApp, email, online), dan status perolehan data.\nRekap bulanan disampaikan ke supervisor PST paling lambat hari kerja kelima bulan berikutnya.\nCatat permintaan data yang sering muncul tetapi belum tersedia sebagai bahan usulan publikasi atau tabel baru."
+                                         "plainText":  "Tujuan: kinerja PST terukur dan bisa dievaluasi.\nPastikan setiap konsumen tercatat di Buku Tamu. Tamu lewat WhatsApp atau email dicatat petugas lewat tombol Petugas di halaman Buku Tamu.\nRekap harian: jumlah konsumen, jenis layanan, kanal (datang langsung, WhatsApp, email, online), dan status perolehan data.\nRekap bulanan disampaikan ke supervisor PST paling lambat hari kerja kelima bulan berikutnya.\nCatat permintaan data yang sering muncul tetapi belum tersedia sebagai bahan usulan publikasi atau tabel baru."
                                      },
                                      {
                                          "id":  "bab-05-27",
